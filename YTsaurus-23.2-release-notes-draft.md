@@ -115,10 +115,6 @@ Scheduler - ignat:
 - Hide user tokens in scheduler logs.
 - Support configurable max capacity for pipes between job proxy and user job.
 
-23.2-24.1:
-- Major changes and refactoring of config and orchid in exec-nodes
-- Synchronously waiting for the first dynamic config (переформулировать, для всех нод)
-
 
 Proxy - Nadya:
 - Early implementation of arrow format to read/write tables
