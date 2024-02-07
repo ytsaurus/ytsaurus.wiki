@@ -1,7 +1,7 @@
 YTsaurus 23.2 release notes:
 
 
-=== Scheduler
+### Scheduler
 
 Many inner changes driven by developing new scheduling mechanics that splits jobs and allocations. These changes include modification of protocol between scheduler, controller agents and exec nodes, and adding tons of new logic for introducing allocations in exec nodes, controller agents and schedulers.
 
