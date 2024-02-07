@@ -1,5 +1,29 @@
 YTsaurus 23.2 release notes:
 
+
+=== Scheduler
+
+Many inner changes driven by developing new scheduling mechanics that splits jobs and allocations. These changes include modification of protocol between scheduler, controller agents and exec nodes, and adding tons of new logic for introducing allocations in exec nodes, controller agents and schedulers.
+
+List of significant changes and fixes: 
+  - Optimize performance of scheduler's Control and NodeShard threads.
+  - Optimize performance of the core scheduling algorithm by considering only a subset of operations in most node heartbeats.
+  - Optimize operation launch time overhead by not creating debug transaction if neither stderr or core table have been specified.
+  - Add priority scheduling for pools with resource guarantees.
+  - Consider disk usage in job preemption algorithm.
+  - Add operation module assignment preemption in GPU segments scheduling algorithm.
+  - Add fixes for GPU scheduling algorithms.
+  - Add node heartbeat throttling by scheduling complexity.
+  - Add concurrent schedule job exec duration throttling.
+  - Reuse job monitoring descriptors within a single operation.
+  - Support monitoring descriptors in map operations.
+  - Support filtering jobs with monitoring descriptors in `list_jobs` command.
+  - Fix displaying jobs which disappear due to a node failure as running and "stale" in UI.
+  - Improve ephemeral subpools configuration.
+  - Hide user tokens in scheduler and job proxy logs.
+  - Support configurable max capacity for pipes between job proxy and user job.
+
+
 Misc psushin/ignat:
 - Add rpc server config dynamization
 - Add support for peer alternative hostname for Bus TLS (server interconnect)
@@ -95,26 +119,6 @@ MapReduce - psushin:
 - Add support for external docker images in CRI job environment
 - Support GPU resource in exec-nodes and schedulers (Refactor GPU info providers and make nvidia-smi GPU info provider opensource)
 - Add support for arrow as input/output format for MapReduce
-
-Scheduler - ignat:
-- Change scheduler, controller agents and exec nodes interaction protocal as a part of the "Job Allocations" project (todo: нужна ссылка на описание, что это такое). In particular, rework job revival protocol significantly.
-- Optimize performance of scheduler's Control and NodeShard threads.
-- Optimize performance of the core scheduling algorithm by considering only a subset of operations in most node heartbeats.
-- Optimize operation launch time overhead by not creating debug transaction if neither stderr or core table have been specified.
-- Add priority scheduling for pools with resource guarantees.
-- Consider disk usage in job preemption algorithm.
-- Add fixes for GPU scheduling algorithms.
-- Add operation module assignment preemption in GPU segments scheduling algorithm.
-- Add node heartbeat throttling by scheduling complexity.
-- Add concurrent schedule job exec duration throttling.
-- Reuse job monitoring descriptors within a single operation.
-- Support monitoring descriptors in map operations.
-- Support filtering jobs with monitoring descriptors in `list_jobs` command.
-- Fix displaying jobs which disappear due to a node failure as running and "stale" in UI.
-- Improve ephemeral subpools configuration.
-- Hide user tokens in scheduler logs.
-- Support configurable max capacity for pipes between job proxy and user job.
-
 
 Proxy - Nadya:
 - Early implementation of arrow format to read/write tables
