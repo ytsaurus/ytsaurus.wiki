@@ -3,7 +3,7 @@ YTsaurus 23.2 release notes:
 
 ### Scheduler
 
-Many inner changes driven by developing new scheduling mechanics that splits jobs and allocations. These changes include modification of protocol between scheduler, controller agents and exec nodes, and adding tons of new logic for introducing allocations in exec nodes, controller agents and schedulers.
+Many internal changes driven by developing new scheduling mechanics that separate jobs from resource allocations at exec nodes. These changes include modification of the protocol of interaction between schedulers, controller agents and exec nodes, and adding tons of new logic for introducing allocations in exec nodes, controller agents and schedulers.
 
 List of significant changes and fixes: 
   - Optimize performance of scheduler's Control and NodeShard threads.
