@@ -23,6 +23,32 @@ List of significant changes and fixes:
   - Hide user tokens in scheduler and job proxy logs.
   - Support configurable max capacity for pipes between job proxy and user job.
 
+### Queue Agent
+Features: 
+- Support chaos replicated tables as queues and consumers.
+- Support snapshot exports from queues into static tables.
+- Support queues and consumers that are symbolic links for other queues and consumers.
+- Support trimming of rows in queues by lifetime duration.
+- Support for registering and unregistering of consumer to queue from different cluster.
+
+Fixes:
+- Trim queues by its `object_id`, not by `path`.
+- Fix metrics of read rows data weight via consumer.
+- Fix handling frozen tablets in queue.
+
+### Proxy
+Features:
+- Add ability to call `pull_consumer` without specifying `offset`, it will be taken from `consumer` table.
+- Add `advance_consumer` handler for queues.
+- Early implementation of `arrow` format to read/write static tables.
+- Support type conversions for inner fields in complex types.
+- Add new per user memory usage monitoring sensors in RPC proxies.
+- Use ACO for RPC proxies permission management.
+- Introduce TCP Proxies for SPYT.
+- Support of OAuth authorisation.
+
+Fixes:
+- Fix returning requested system columns in `web_json` format.
 
 Misc psushin/ignat:
 - Add rpc server config dynamization
@@ -80,20 +106,6 @@ Master - Amir:
 - Add cache-related options to MasterReadOptions in Go YT API.
 - Optimize automaton thread CPU consumption by offloading setting response keeper's promises (and some more) to a non-automaton thread.
 
-
-Queue Agent - Nadia/Andrey:
-- Add support for exporting chaos replicated tables as queues and consumers
-- Add exports from queues into static tables (YT-19517)
-- Add option to export queue to several directories with different settings
-- Add ability to call pull_consumer without specifying offset
-- Fix metrics of readed rows data weight via consumer
-- Add trimming of queue by its object_id
-- Support for queues and consumers that are symbolic links for other queues and consumers
-- Add support for trimming of rows in queues by lifetime duration
-- Fix queue agent handling frozen tablets in queue
-- Support for registering and unregistering of consumer to queue from different cluster
-
-
 DynTables - Ivan:
 - DynTables Query language improvments:
     - New range inferrer
@@ -119,13 +131,3 @@ MapReduce - psushin:
 - Add support for external docker images in CRI job environment
 - Support GPU resource in exec-nodes and schedulers (Refactor GPU info providers and make nvidia-smi GPU info provider opensource)
 - Add support for arrow as input/output format for MapReduce
-
-Proxy - Nadya:
-- Early implementation of arrow format to read/write tables
-- Add support for type conversion for inner fields in complex types
-- Add new per user memory usage monitoring sensors in RPC proxies
-- Use ACO for RPC proxies permission management
-- Introduce TCP Proxies for SPYT
-- Add support of OAuth authorization
-- Fix returning requested system columns in web_json format
-- Add advance_consumer handler for queues
