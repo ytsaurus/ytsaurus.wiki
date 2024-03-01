@@ -51,7 +51,8 @@ Fixes:
 - Fix returning requested system columns in `web_json` format.
 
 
-### Dynamic Tables:
+### Dynamic Tables
+Features:
 - DynTables Query language improvments:
     - New range inferrer.
     - Add various SQL operators (<>, string length, ||, yson_length, argmin, argmax, coalesce).
