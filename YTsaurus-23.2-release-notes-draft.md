@@ -50,6 +50,19 @@ Features:
 Fixes:
 - Fix returning requested system columns in `web_json` format.
 
+
+### Dynamic Tables:
+- DynTables Query language improvments:
+    - New range inferrer.
+    - Add various SQL operators (<>, string length, ||, yson_length, argmin, argmax, coalesce).
+- Add backups for tables with hunks.
+- New fair share threadpool for select operator and network.
+- Add partial key filtering for range selects.
+- Add overload controller.
+- Distribute load among rpc proxies more evenly.
+- Add per-table size metrics.
+- Store heavy chunk meta in blocks.
+
 Misc psushin/ignat:
 - Add rpc server config dynamization
 - Add support for peer alternative hostname for Bus TLS (server interconnect)
@@ -105,19 +118,6 @@ Master - Amir:
 - Attribute-based access control (ABAC): from now on, a user may be annotated with a set of tags, while an access-control entry (ACE) may be annotated with a tag filter.
 - Add cache-related options to MasterReadOptions in Go YT API.
 - Optimize automaton thread CPU consumption by offloading setting response keeper's promises (and some more) to a non-automaton thread.
-
-DynTables - Ivan/savrus:
-- DynTables Query language improvments:
-    - New range inferrer
-    - Add various SQL operators (<>, string length, ||, yson_length, argmin, argmax, coalesce)
-- Add backups for tables with hunks
-- New fair share threadpool for select operator and network
-- Add partial key filtering for range selects
-- Improve chaos administrability
-- Add overload controller
-- Distribute load among rpc proxies more evenly
-- Add per-table size metrics
-- Store heavy chunk meta in blocks
 
 
 MapReduce - psushin:
