@@ -106,7 +106,7 @@ Master - Amir:
 - Add cache-related options to MasterReadOptions in Go YT API.
 - Optimize automaton thread CPU consumption by offloading setting response keeper's promises (and some more) to a non-automaton thread.
 
-DynTables - Ivan:
+DynTables - Ivan/savrus:
 - DynTables Query language improvments:
     - New range inferrer
     - Add various SQL operators (<>, string length, ||, yson_length, argmin, argmax, coalesce)
