@@ -24,6 +24,9 @@ List of significant changes and fixes:
   - Support configurable max capacity for pipes between job proxy and user job.
 
 ### Queue Agent
+
+Aside small improvements, the most significant features include the ability to configure periodic exports of partitioned data from queues into  static tables and the support for using replicated and chaos dynamic tables as queues and consumers.
+
 Features: 
 - Support chaos replicated tables as queues and consumers.
 - Support snapshot exports from queues into static tables.
