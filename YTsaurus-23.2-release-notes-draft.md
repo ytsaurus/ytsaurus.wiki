@@ -82,54 +82,33 @@ Enhancements:
 - Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
 - Rework memory acccounting in controller agents.
 
+### Master Server
 
-Master - Amir:
-- Execute reads from master in multithreaded manner by default (Enable local read executor by default)
-- Add support for mirroring chunk replica location info to Dynamic Tables (Sequoia replicas)
-- [?] Introduce helper script for enabling/disabling master chunk merger
-- [?] Report cluster node state changes from secondary to primary masters immediately
-- Add support for non-voting peers to master configs
-- [?] Remove previously deprecated Hydra v1 
-- Enable persistent response keeper by default
-- Add support for resource_limits_overrides in node's dynconfig
-- Make @chunk_merger_mode transactional
-- Introduce @last_seen for user object, [?] add script to cleanup long inactive users
-- Improve limits and accounting for chunk merger
-- [?] In chunk service, introduce individual methods that previously have been a part of execute_batch call
-- [?] Replace batching chunk service (to be removed later) with proxying chunk service 
-- Fix copy-on-write optimization for TMapNode
-- Introduce @effective_expiration_time & @effective_expiration_timeout for cypress nodes
-- Introduce @pending_restart attribute for cluster nodes
-- Add support for updating cluster without read downtime, make read-only mode persistent, introduce master-exit-read-only command to yt-
-- Load chunks and chunklists from snapshot in parallel, tweak snapshot format
-- Optimize removal jobs on data nodes
-- Add individual snapshot checksums for automaton parts 
-- Fix negative master memory usage 
-- Use new RPC request compression format, the old format is deprecared and will be removed in the next release
-- Fix table statistics being inconsitent on native and external cells when a table has been copied mid statistics update
-- Various fixes related to master table schemas
-- Chunk metadata now include schemas
-- Introduce new transaction object types: system transaction, nested system transaction. Support for transaction actions in regular Cypress transactions is now deprecated. Introduce Cypress transaction service, regular Cypress transactions from now on should be started via this service.
-- read_table command no longer updates the table's access time when suppress_access_tracking is specified.
-- Cell tag 0 is now banned.
-- Transactions now have sane ACLs by default.
-- @resource_limits is now present on offline cluster nodes.
-- Data node heartbeat size has been reduced
-- Introduce single_dc parameter to medium balancer's config.
-- Add a histogram of chunks by creation time.
-- Rework accounting code to properly handle unlimited quotas (especially relevant in the context of per-cell limits).
-- Add various monitoring sensors.
-- Support add_maintenance command for http- and rpc-proxies.
-- Deprecate list_nodes. The users are advised to use document nodes instead.
-- Fix excessive memory consumption in multicell configuration.
-- Introduce new 'ex_transaction_coordinator' master cell role to support deprecating transaction coordinators. These cells are still synced with but no longer manage transaction lifetimes.
-- Introduce 'max_erasure_journal_replicas_per_rack' parameter to media configs.
-- Fix leaking request processing callbacks in rpc request queue.
-- Introduce two new master server-related dashboard to dashboard generator.
-- Fix a potential crash in snapshot loading related to zombie access_control_objects and access_control_object_namespaces.
-- Attribute-based access control (ABAC): from now on, a user may be annotated with a set of tags, while an access-control entry (ACE) may be annotated with a tag filter.
-- Add cache-related options to MasterReadOptions in Go YT API.
-- Optimize automaton thread CPU consumption by offloading setting response keeper's promises (and some more) to a non-automaton thread.
+Noticeable/Potentially Breaking Changes:
+  - Read requests are now processed in a multithreaded manner by default.
+  - Read-only mode now persists between restarts. `yt-admin master-exit-read-only` command should be used to leave it.
+  - `list_node` type has been deprecated. Users are advised to use `map_node`s or `document`s instead.
+  - `ChunkService::ExecuteBatch` RPC call has been deprecated and split into individual calls. Batching chunk service has been superseded by proxying chunk service.
+  - New transaction object types: `system_transaction`, `nested_system_transaction`. Support for transaction actions in regular Cypress transactions is now deprecated.
+  - Previously deprecated version 1 of the Hydra library has been removed for good.
+
+Features:
+  - It is now possible to update master-servers with no read downtime via leaving non-voting peers to serve read requests while the main quorum is under maintenance.
+  - A data node can now be marked as pending restart, hinting the replicator to ignore its absence for a set amount of time to avoid needless replication bursts.
+  - The `add_maintenance` command now supports HTTP- and RPC-proxies.
+  - Attribute-based access control: a user may now be annotated with a set of tags, while an access-control entry (ACE) may be annotated with a tag filter.
+
+Optimizations & Fixes:
+  - Response keeper is now persistent. No warm-up period is required before a peer may begin leading.
+  - Chunk metadata now include schemas. This opens up a way to a number of significant optimizations.
+  - Removal jobs on data nodes have been sped up.
+  - Data node heartbeat size has been reduced.
+  - Chunks and chunk lists are now loaded from snapshot in parallel.
+  - Fixed excessive memory consumption in multicell configurations.
+  - Fixed table statistics being inconsistent between native and external cells after copying the table mid statistics update.
+  - Accounting code has been improved to properly handle unlimited quotas and avoid negative master memory usage.
+
+Additionally, advancements have been made in the Sequoia project dedicated to scaling master server by offloading certain parts of its state to dynamic tables. (This is far from being production-ready yet.)
 
 ### Misc
 
