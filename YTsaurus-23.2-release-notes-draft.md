@@ -82,20 +82,6 @@ Enhancements:
 - Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
 - Rework memory acccounting in controller agents.
 
-### MapReduce
-
-Features:
-- RemoteСopy now supports cypress file objects, in addition to tables.
-- Add support for per job experiments.
-- Early implementation of CRI (container runtime interface) job environment & support for external docker images.
-- New live preview for MapReduce output tables.
-- Add support for arrow as an input format for MapReduce.
-- Support GPU resource in exec-nodes and schedulers.
-
-Enhancements:
-- Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
-- Rework memory acccounting in controller agents.
-
 
 ### MapReduce
 
