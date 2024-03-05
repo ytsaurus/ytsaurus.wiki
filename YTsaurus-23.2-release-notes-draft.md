@@ -67,13 +67,50 @@ Features:
 - Add per-table size metrics.
 - Store heavy chunk meta in blocks.
 
-Misc psushin/ignat:
-- Add rpc server config dynamization
-- Add support for peer alternative hostname for Bus TLS (server interconnect)
-- Properly handle Content-Encoding in monitoring web-server
-- Bring back "host" attribute to errors
-- Add support for --version option in ytserver binaries
-- Add additional metainformation in yson/json server log format (fiberId, traceId, sourceFile)
+
+### MapReduce
+
+Features:
+- RemoteСopy now supports cypress file objects, in addition to tables.
+- Add support for per job experiments.
+- Early implementation of CRI (container runtime interface) job environment & support for external docker images.
+- New live preview for MapReduce output tables.
+- Add support for arrow as an input format for MapReduce.
+- Support GPU resource in exec-nodes and schedulers.
+
+Enhancements:
+- Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
+- Rework memory acccounting in controller agents.
+
+### MapReduce
+
+Features:
+- RemoteСopy now supports cypress file objects, in addition to tables.
+- Add support for per job experiments.
+- Early implementation of CRI (container runtime interface) job environment & support for external docker images.
+- New live preview for MapReduce output tables.
+- Add support for arrow as an input format for MapReduce.
+- Support GPU resource in exec-nodes and schedulers.
+
+Enhancements:
+- Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
+- Rework memory acccounting in controller agents.
+
+
+### MapReduce
+
+Features:
+- RemoteСopy now supports cypress file objects, in addition to tables.
+- Add support for per job experiments.
+- Early implementation of CRI (container runtime interface) job environment & support for external docker images.
+- New live preview for MapReduce output tables.
+- Add support for arrow as an input format for MapReduce.
+- Support GPU resource in exec-nodes and schedulers.
+
+Enhancements:
+- Improve memory tracking in data nodes (master jobs, blob write sessions, p2p tracking).
+- Rework memory acccounting in controller agents.
+
 
 Master - Amir:
 - Execute reads from master in multithreaded manner by default (Enable local read executor by default)
@@ -123,15 +160,12 @@ Master - Amir:
 - Add cache-related options to MasterReadOptions in Go YT API.
 - Optimize automaton thread CPU consumption by offloading setting response keeper's promises (and some more) to a non-automaton thread.
 
+### Misc
 
-MapReduce - psushin:
-- Remote copy now supports cypress file objects
-- Improve memory tracking in data nodes (master jobs memory usage, blob write sessions, p2p tracking)
-- Comparator codegeneration for simple sort and partition sort jobs
-- Rework memory acccounting in controller agents
-- Add support for per job experiments
-- Decreasing load on master with new live preview for MapReduce output tables
-- Early implementation of CRI (container runtime interface) job environment
-- Add support for external docker images in CRI job environment
-- Support GPU resource in exec-nodes and schedulers (Refactor GPU info providers and make nvidia-smi GPU info provider opensource)
-- Add support for arrow as input/output format for MapReduce
+Enhancements:
+- Add rpc server config dynamization.
+- Add support for peer alternative hostname for Bus TLS.
+- Properly handle Content-Encoding in monitoring web-server.
+- Bring back "host" attribute to errors.
+- Add support for --version option in ytserver binaries.
+- Add additional metainformation in yson/json server log format (fiberId, traceId, sourceFile).
