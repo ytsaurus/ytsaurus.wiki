@@ -101,11 +101,9 @@ Features:
 Optimizations & Fixes:
   - Response keeper is now persistent. No warm-up period is required before a peer may begin leading.
   - Chunk metadata now include schemas. This opens up a way to a number of significant optimizations.
-  - Removal jobs on data nodes have been sped up.
   - Data node heartbeat size has been reduced.
   - Chunks and chunk lists are now loaded from snapshot in parallel.
   - Fixed excessive memory consumption in multicell configurations.
-  - Fixed table statistics being inconsistent between native and external cells after copying the table mid statistics update.
   - Accounting code has been improved to properly handle unlimited quotas and avoid negative master memory usage.
 
 Additionally, advancements have been made in the Sequoia project dedicated to scaling master server by offloading certain parts of its state to dynamic tables. (This is far from being production-ready yet.)
