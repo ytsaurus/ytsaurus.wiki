@@ -90,7 +90,7 @@ Noticeable/Potentially Breaking Changes:
   - `list_node` type has been deprecated. Users are advised to use `map_node`s or `document`s instead.
   - `ChunkService::ExecuteBatch` RPC call has been deprecated and split into individual calls. Batching chunk service has been superseded by proxying chunk service.
   - New transaction object types: `system_transaction`, `nested_system_transaction`. Support for transaction actions in regular Cypress transactions is now deprecated.
-  - Previously deprecated version 1 of the Hydra library has been removed for good.
+  - Version 2 of the Hydra library is now enabled by default. Version 1 is officially deprecated.
 
 Features:
   - It is now possible to update master-servers with no read downtime via leaving non-voting peers to serve read requests while the main quorum is under maintenance.
