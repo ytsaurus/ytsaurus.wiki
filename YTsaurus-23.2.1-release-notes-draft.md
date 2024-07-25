@@ -20,6 +20,7 @@ Features:
   * RPC proxy API for Query Tracker.
   * Changed format and added metadata for issued user tokens.
   * Support rotating TLS certificates for HTTP proxies.
+  * Compatibility with recent Query Tracker release.
 
 Fixes:
   * Do not retry on Read-Only response error.
