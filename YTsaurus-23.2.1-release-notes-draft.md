@@ -1,43 +1,82 @@
 YTsaurus 23.2.1 release notes:
+YTsaurus 23.2.1 release notes:
 
 ### Scheduler
-
-Features: 
+Features:
+  * Disable //sys/scheduler/event_log by default.
 
 Fixes:
+  * Fix profiling total_resource_usage and total_resource_limits.
+
 
 ### Queue Agent
-
-Features: 
-
+Features:
+ 
 Fixes:
+  * Normalize cluster name in queue consumer registration.
 
 ### Proxy
-
-Features: 
+Features:
+  * RPC proxy API for Query Tracker.
+  * Changed format and added metadata for issued user tokens.
+  * Support rotating TLS certificates for HTTP proxies.
 
 Fixes:
+  * Do not retry on Read-Only response error.
+  * Fix standalone authentication token revokation.
+  * Fix per-user memory tracking (propagate allocation tags to child context).
+
 
 ### Dynamic Tables
-
-Features: 
+Features:
+  * Shared write locks.
+  * Increased maximum number of key columns to 128.
+  * Implemented array join in YT QL.
 
 Fixes:
-
+  * Cap replica lag time for tables that are rarely written to.
+  * Fix possible journal record loss during journal session abort.
+  * Fix in backup manager.
+  * Fix some bugs in chaos dynamic table replication.
+  
 ### MapReduce
-
-Features: 
+Features:
+  * Combined per-locaiton throttlers limiting total in+out bandwidth.
+  * Options in operation spec to force memory limits on user job containers.
+  * Use codegen comparator in SimpleSort & PartitionSort if possible.
+  * 
 
 Fixes:
+  * Better profiling tags for job proxy metrics.
+  * Fixes for remote copy with erasure repair.
+  * Fix any_to_composite converter when multiple schemas have similarly named composite columns.
+  * Fixes for partition_table API method.
+  * Fixes in new live preview.
+  * Do not fail jobs with supervisor communication failures.
+  * Multiple retries added in CRI executor/docker image integration.
+  * Cleaned up job memory statistics collection, renamed some statistics.
 
 ### Master Server
-
-Features: 
+Features:
+  * Parallelize and offload virtual map reads.
+  * Emergency flag to disable attribute-based access control.
+  * Improved performance of transaction commit/abort.
 
 Fixes:
+  * Fixes and optimizations for Sequoia chunk replica management.
+  * Fix multiple possible master crashes.
+  * Fixes for master update with read-only availability.
+  * Fixes for jammed incremental hearbeats and lost replica update on disabled locations.
+  * Fix per-account sensors on new account creation.
 
 ### Misc
-
-Features: 
+Features:
+  * Config exposure via orchid became optional.
+  * Support some c-ares options in YT config.
+  * Support IP addresses in RPC TLS certificate verification.
 
 Fixes:
+   * Fix connection counter leak in http server.
+   * Track and limit memory used by queued RPC requests.
+   * Better memory tracking for RPC connection buffers.
+   * Fix address resolver configuration.
