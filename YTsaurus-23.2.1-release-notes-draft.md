@@ -1,17 +1,24 @@
 YTsaurus 23.2.1 release notes:
 YTsaurus 23.2.1 release notes:
 
-### Scheduler
+### Scheduler and GPU
 Features:
-  * Disable //sys/scheduler/event_log by default.
+  * Disable writing `//sys/scheduler/event_log` by default.
+  * Add lightweight running operations.
+  * Throttle job scheduling based on scheduling duration in controller.
+  * Consider disk quota in job preemption.
+  * Support user job monitoring for map operations.
+  * Support preempting operations from scheduling segment modules.
 
 Fixes:
-  * Fix profiling total_resource_usage and total_resource_limits.
+  * Fix total resource usage and limits profiling.
+  * Do not account job preparation time in GPU statistics.
+  * Fix node crash in case of GPU slot acquisition failure.
 
 
 ### Queue Agent
 Features:
- 
+
 Fixes:
   * Normalize cluster name in queue consumer registration.
 
@@ -45,7 +52,6 @@ Features:
   * Combined per-locaiton throttlers limiting total in+out bandwidth.
   * Options in operation spec to force memory limits on user job containers.
   * Use codegen comparator in SimpleSort & PartitionSort if possible.
-  * 
 
 Fixes:
   * Better profiling tags for job proxy metrics.
