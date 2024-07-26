@@ -1,5 +1,4 @@
 YTsaurus 23.2.1 release notes:
-YTsaurus 23.2.1 release notes:
 
 ### Scheduler and GPU
 Features:
