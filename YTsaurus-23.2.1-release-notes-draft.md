@@ -27,7 +27,7 @@ Fixes:
   * Do not retry on Read-Only response error.
   * Fix standalone authentication token revokation.
   * Fix per-user memory tracking (propagate allocation tags to child context).
-
+  * Fix arrow format for optional types.
 
 ### Dynamic Tables
 Features:
@@ -62,6 +62,7 @@ Features:
   * Parallelize and offload virtual map reads.
   * Emergency flag to disable attribute-based access control.
   * Improved performance of transaction commit/abort.
+  * Enable snapshot loading by default.
 
 Fixes:
   * Fixes and optimizations for Sequoia chunk replica management.
