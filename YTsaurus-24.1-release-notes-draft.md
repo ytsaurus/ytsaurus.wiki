@@ -8,13 +8,34 @@ Fixes:
 
 ### Queue Agent
 Features:
+- Treat static queue export the same way as vital consumer during queues trimming, so not exported rows will not be trimmed.
+- Add functionality for banning queue agent instances via cypress attribute.
+- Take cumulative data weight and timestamp from consumer meta for consumer metrics.
+
 
 Fixes:
+- Fix bug in handling of queues/consumers with invalid attributes (e.g. `auto_trim_config`).
+- Fix alerts visibility from `@queue_status` attribute.
+- Don't ignore consumers higher than queue size.
+- Rename `write_registration_table_mapping` -> `write_replicated_table_mapping` in dynamic config.
+- Take shared lock instead of exclusive lock on static export destination directories.
 
 ### Proxy
 Features:
+- Implement queue producer handlers for exactly once pushing in queues (`PushQueueProducer`, `CreateQueueProducerSession`).
+- Add `queue_consumer` and `queue_producer` object type handler, so they can be created without explicitly schema specification. Example: `yt create queue_consumer <path>`.
+- Support retries of cross cell copying.
+- Add float and date types in Arrow format.
+- Add memory tracking for `read_table` requests.
+- Drop heavy requests if there is no more memory.
+- Send `bytes_out` and `bytes_in` metrics during request execution.
+- Store `cumulative_data_weight` and `timestamp` in consumer meta.
+- Rename `PullConsumer` -> `PullQueueConsumer` and `AdvanceConsumer` -> `AdvanceQueueConsumer`. Old handlers continue to exists for now for backward compatibility reasons.
 
 Fixes:
+- Fill dictionary encoding index type in Arrow format.
+- Fix null, void and optional composite columns in Arrow format.
+- Fix `yt.memory.heap_usage` metrics.
 
 ### Dynamic Tables
 Features:
@@ -31,10 +52,13 @@ Features:
 
 
 Fixes:
+- Fix nullptr dereference in resolution of queue agent and yql agent attributes.
+
 
 
 ### Misc
 Features:
+- Add ability to redirect stdout to stderr in user jobs (`redirect_stdout_to_stderr` option in operation spec).
 
 Fixes:
 
