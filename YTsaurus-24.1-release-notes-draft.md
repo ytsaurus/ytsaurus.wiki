@@ -81,6 +81,8 @@ Fixes:
    - Major changes and refactoring of config and orchid in exec nodes
    - Separate jobs from allocations
    - Write interruption info to archive
+   - Implement new mechanism for granular data supply to jobs for more efficient interrupts
+   - Changes in resource usage calculating model, aimed to optimize job scheduling.
  - Scheduler changes
    - Finally replace jobs with allocations in scheduler
    - Optimizations in scheduler to improve processing controller agents' heartbeats
