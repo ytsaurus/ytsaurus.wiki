@@ -2,9 +2,21 @@
 YTsaurus 24.1 release notes:
 
 ### Scheduler and GPU
-Features:
+Features and changes:
+- Support prioritization of pools during strong guarantee adjustment due to insufficient total cluster resources.
+- Support prioritization of operations during module assignment stage of the GPU scheduling algorithm.
+- Add pool name validation using a configurable regex.
+- Support job resource demand restrictions per pool tree.
+- Add custom TTL for jobs in operation archive.
+- Add user job trace collection in Trace Event Format.
+- Refactor exec node config and Orchid.
+- Logically separate jobs and allocations.
+- Add configurable input data buffer size in jobs for more efficient interrupts.
 
-Fixes:
+Fixes and optimizations:
+- Fix exec node heartbeat tracing throughout scheduler and controller agents.
+- Optimize general allocation scheduling algorithm and fair share computation.
+- Optimize scheduler <-> CA and exec node <-> CA heartbeats processing.
 
 ### Queue Agent
 Features:
