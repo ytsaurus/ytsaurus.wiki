@@ -60,13 +60,45 @@ Features:
 Fixes:
 
 ### Master Server
-Features:
 
+Features:
+    Tablet cells Hydra persistence data is now primarily stored at the new location //sys/hydra_persistence by default. The duality with the previous location (//sys/tablet_cells) will be resolved in the future releases.
+    Support inheritance of @chunk_merger_mode after copy into directory with set @chunk_merger_mode
+    Add backoff rescheduling for nodes merged by chunk merger in case of a transient failure to merge them
+    Add an option to use the two random choices algorithm when allocating write targets
+    Add the add-maintenance command to CLI
+    Support intra-cell cross-shard link nodes
+    Propagate transaction user to transaction replicas for the sake of proper accounting of the cpu time spent committing or aborting them
+    Propagate knowledge of new master cells dynamically to other cluster components and shorten downtime when adding new master cells
+
+
+Optimizations:
+    Reduce master server memory footprint by reducing the size of table nodes
+    Speed up removal jobs on data nodes
+    Move exec node tracker service away from automaton thread
+    Non-data nodes are now disposed immediately (instead of per location disposal) and independently from data-nodes
+    Offload invoking transaction replication requests from automaton thread
 
 Fixes:
-- Fix nullptr dereference in resolution of queue agent and yql agent attributes.
-
-
+    Fix nullptr dereferencing in resolution of queue agent and yql agent attributes
+    Respect medium override in IO engine on node restart
+    Fix rebalancing mode in table's chunk tree after merging branched tables
+    Fix sanitizing hostnames in errors for cellar nodes
+    Fix losing trace context for some callbacks and rpc calls
+    Fix persistence of @last_seen_time attribute for users
+    Fix handling unknown chunk meta extensions by meta aggregating writer 
+    Fix nodes crashing on heartbeat retries when masters are down for a long time
+    Fix table statistics being inconsistent between native and external cells after copying the table mid statistics update
+    Fix logical request weight being accidentally dropped in proxying chunk service
+    Fix a crash that occasionally occurred when exporting a chunk
+    Fix tablet cell lease transactions getting stuck sometimes
+    Native client retries are now more reliable
+    Fix primary cell chunk hosting for multicell
+    Fix crash related to starting incumbency epoch until recovery is complete
+    Restart elections if changelog store for a voting peer is locked in read-only (Hydra fix for tablet nodes)
+    Fix crashing on missing schema when importing a chunk
+    Fix an epoch restart-related crash in expiration tracker
+    In master cell directory, alert on an unknown cell role instead of crashing
 
 ### Misc
 Features:
