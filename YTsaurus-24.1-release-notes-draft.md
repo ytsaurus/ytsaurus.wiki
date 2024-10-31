@@ -56,8 +56,17 @@ Fixes:
   
 ### MapReduce
 Features:
+- Support input tables from remote clusters in operations.
+- Improve control over how data is split into jobs for ML training applications.
+- Add dynamic tables versioned map reduce read.
+- Allow to bulk insert rows into dynamic tables from map reduce operations.
+- Disclose less configuration information to a potential attacker.
 
 Fixes:
+- Fix teleportation of a single chunk in an unordered pool.
+- Fix agent disconnect on removal of an account.
+- Fix the inference of intermediate schemas for inputs with column filters.
+- Fix controller agent crash on incompatible user statistic paths.
 
 ### Master Server
 
