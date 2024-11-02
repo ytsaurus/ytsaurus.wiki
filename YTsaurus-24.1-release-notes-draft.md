@@ -58,7 +58,7 @@ Fixes:
 Features:
 - Support input tables from remote clusters in operations.
 - Improve control over how data is split into jobs for ML training applications.
-- Add dynamic tables versioned map reduce read.
+- Support read by latest timestamp in MapReduce operations over dynamic tables.
 - Allow to bulk insert rows into dynamic tables from map reduce operations.
 - Disclose less configuration information to a potential attacker.
 
