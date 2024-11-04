@@ -5,7 +5,6 @@ YTsaurus 24.1 release notes:
 Features and changes:
 - Support prioritization of pools during strong guarantee adjustment due to insufficient total cluster resources.
 - Support prioritization of operations during module assignment stage of the GPU scheduling algorithm.
-- Add pool name validation using a configurable regex.
 - Support job resource demand restrictions per pool tree.
 - Add custom TTL for jobs in operation archive.
 - Add user job trace collection in Trace Event Format.
