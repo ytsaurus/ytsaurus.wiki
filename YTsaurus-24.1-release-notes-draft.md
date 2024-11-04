@@ -28,7 +28,7 @@ Features:
 Fixes:
 - Fix bug in handling of queues/consumers with invalid attributes (e.g. `auto_trim_config`).
 - Fix alerts visibility from `@queue_status` attribute.
-- Don't ignore consumers higher than queue size.
+- Do not ignore consumers higher than queue size.
 - Rename `write_registration_table_mapping` -> `write_replicated_table_mapping` in dynamic config.
 - Take shared lock instead of exclusive lock on static export destination directories.
 
