@@ -111,6 +111,7 @@ Fixes:
 ### Misc
 Features:
 - Add ability to redirect stdout to stderr in user jobs (`redirect_stdout_to_stderr` option in operation spec).
+- Add dynamic table log writer.
 
 Fixes:
 
