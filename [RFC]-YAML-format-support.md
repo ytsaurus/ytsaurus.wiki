@@ -138,7 +138,7 @@ On a syntactic level, any value can be prepended with a tag, which defines how a
 
 Type semantics of YAML document is a responsibility of an application, which chooses one of YAML [schemas](https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas). YAML schema defines the set of known tags and the rules of deduction for non-specific tags.
 
-YAML standard defines failsafe schema which treats all scalars as strings and its two extensions - JSON schema and Core schema. From what I see, most applications comply to Core schema, in particular Go and Python standard YAML libraries conform Core schema regexps when parsing YAMLs into native data types.
+YAML standard defines failsafe schema which treats all scalars as strings and its two extensions - JSON schema and Core schema, which define regexps for deducing non-specific tags. From what I see, most applications comply to Core schema, in particular Go and Python standard YAML libraries conform Core schema [regexps](https://yaml.org/spec/1.2.2/#1032-tag-resolution) when parsing YAMLs into native data types.
 
 We would utilize an approach similar to Python and Go YAML libraries:
 * on parsing, deduce non-specific tags using Core schema regexps
