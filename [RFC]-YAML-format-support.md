@@ -59,7 +59,7 @@ Judging by TractoAI experience, users coming from the cloud world are mostly use
 ## Dealing with mismatches between YAML and YSON
 
 **Support of YSON attributes**: attributes are a thing in YSON, but not in YAML.
-**Solution**: similar to YSON -> JSON embedding, stick to $value/$attributes convention.
+**Solution**: similar to YSON -> JSON embedding, stick to $value/$attributes convention. See more details in a separate section dedicated to attribute representation.
 
 In fact, this is the only part of YSON which is not expressible in YAML. As for YAML -> YSON embedding, we propose sticking to compromises that are often utilized by storages with JSON storage and support of YAML as representation format. In essense, these storages render YAML to JSON and forget the original syntactic sugar of YAML; when queried in YAML, they YAML-prettify the stored JSON.
 
@@ -92,6 +92,7 @@ https://yaml.org/ recommends 4 frameworks:
 * under yamaker - contains [patch](https://github.com/ydb-platform/ydb/blob/main/contrib/libs/libfyaml/.yandex_meta/pr0064-remove-gpl-code.patch) from YDB to remove GPL code, though it makes the original code still be exported as a part of YDB repo :) not sure if it helps with the licensing issue
 * the most YAML 1.2 compliant implementation out there
 * present in YDB repo, but not in YTsaurus repo
+* lack of knowledge of YAML schema specification, i.e. treats all scalars as strings
 
 **libyaml**:
 * originally the first implementation
@@ -103,6 +104,7 @@ https://yaml.org/ recommends 4 frameworks:
 * under yamaker
 * already present in YTsaurus repo
 * concise well-documented C-style interface
+* lack of knowledge of YAML schema specification, i.e. treats all scalars as strings
 
 **libcyaml**:
 * YSON struct-like API on top of YAML, not really applicable in our case
@@ -110,7 +112,14 @@ https://yaml.org/ recommends 4 frameworks:
 **yaml-cpp**:
 * lack of documentation in the interface
 * bloated interfaces using C++ streams
+* reportedly bad quality of API: https://www.reddit.com/r/cpp_questions/comments/m7hbvq/modern_yaml_library_with_clear_docs/
 * stream-like public API only for writing, not for parsing
+* knows something YAML schema  foo: !yt/attrnode
+    $attributes:
+      x: 1
+      y: 2
+    $value:
+      bar: 3 specs, i.e. is able to distinguish int from string
 * under yamaker
 
 ----
@@ -119,7 +128,44 @@ Resume: libfyaml and libyaml look like preferable options.
 
 I would start on libyaml considering that it allows fast prototyping and is the most well-tested implementation out there, despite it being less efficient.
 
-If performance ever becomes a bottleneck, we may gradually change our implementation to libfyaml. 
+If performance ever becomes a bottleneck, we may gradually change our implementation to libfyaml, as libfyaml seems to be quite inspired by libyaml.
 
 Also I am not fond of libfyaml's maintainer attitude towards the licensing issue.
 
+## Type system
+
+On a syntactic level, any value can be prepended with a tag, which defines how a value should be interpreted by an application. Though, YAMLs are typically not containing tags for each value, which requires defining the rules of type deduction.
+
+Type semantics of YAML document is a responsibility of an application, which chooses one of YAML [schemas](https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas). YAML schema defines the set of known tags and the rules of deduction for non-specific tags.
+
+YAML standard defines failsafe schema which treats all scalars as strings and its two extensions - JSON schema and Core schema. From what I see, most applications comply to Core schema, in particular Go and Python standard YAML libraries conform Core schema regexps when parsing YAMLs into native data types.
+
+We would utilize an approach similar to Python and Go YAML libraries:
+* on parsing, deduce non-specific tags using Core schema regexps
+* on serializing, omit tags if YSON type coincides with the tag that would be deduced by Core schema regexps.
+
+## Attribute representation
+
+Similar to YT JSON format, we will represent node with attribtues as a map with keys `$attributes` and `$value`.
+
+For the sake of clarity, we will introduce a tag `!yt/attrnode` for the enclosing map.
+
+Example:
+```
+YSON:
+{
+    "foo" = <
+        "x" = 1;
+        "y" = 2;
+    > {
+        "bar" = 3;
+    };
+}
+YAML:
+foo: !yt/attrnode
+  $attributes:
+    x: 1
+    y: 2
+  $value:
+    bar: 3
+```
