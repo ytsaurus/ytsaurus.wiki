@@ -40,7 +40,7 @@ recursive_resource_usage: null
 
 On a storage level, we still store structured information in form of YSON, as it is a foundational concept for YTsaurus. This would inevitably create slight discrepancies between the saved and loaded YAMLs, which are described in more details in a corresponding section of this document.
 
-Optionally, a support of YAML as a tabular streaming format can be introduced, utilizing the multi-document YAML [feature](https://yaml.org/spec/1.2.2/#92-streams), which is similar by its nature to YSON "list fragment" type.
+As a less important but still interesting detail, a support of YAML as a tabular streaming format can be introduced, utilizing the multi-document YAML [feature](https://yaml.org/spec/1.2.2/#92-streams), which is similar by its nature to YSON "list fragment" type.
 
 ## Rationale
 
@@ -114,12 +114,7 @@ https://yaml.org/ recommends 4 frameworks:
 * bloated interfaces using C++ streams
 * reportedly bad quality of API: https://www.reddit.com/r/cpp_questions/comments/m7hbvq/modern_yaml_library_with_clear_docs/
 * stream-like public API only for writing, not for parsing
-* knows something YAML schema  foo: !yt/attrnode
-    $attributes:
-      x: 1
-      y: 2
-    $value:
-      bar: 3 specs, i.e. is able to distinguish int from string
+* knows something YAML schema, i.e. is able to distinguish int from string
 * under yamaker
 
 ----
