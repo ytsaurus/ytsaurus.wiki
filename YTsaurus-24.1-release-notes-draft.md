@@ -74,8 +74,8 @@ Fixes:
 ### Master Server
 
 Features:
-- Tablet cells Hydra persistence data is now primarily stored at the new location //sys/hydra_persistence by default. The duality with the previous location (//sys/tablet_cells) will be resolved in the future releases.
-- Support inheritance of @chunk_merger_mode after copy into directory with set @chunk_merger_mode.
+- Tablet cells Hydra persistence data is now primarily stored at the new location `//sys/hydra_persistence` by default. The duality with the previous location (`//sys/tablet_cells`) will be resolved in the future releases.
+- Support inheritance of `@chunk_merger_mode` after copy into directory with set `@chunk_merger_mode`.
 - Add backoff rescheduling for nodes merged by chunk merger in case of a transient failure to merge them.
 - Add an option to use the two random choices algorithm when allocating write targets.
 - Add the add-maintenance command to CLI.
