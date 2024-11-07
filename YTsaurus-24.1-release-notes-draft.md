@@ -49,9 +49,12 @@ Fixes:
 - Fix `yt.memory.heap_usage` metrics.
 
 ### Dynamic Tables
-Features:
-
-Fixes:
+- Secondary Indexes: basic, partial, list, and unique indexes
+- Optimize queries which group and order by same keys
+- Balance tablets using load factor (requires standalone tablet balancer)
+- Shared write lock - write to same row from different transactions without blocking.
+- Rpc proxy client balancer based on power of two choices algorithm
+- Compression dictionary for Hunks and Hash index
   
 ### MapReduce
 Features:
