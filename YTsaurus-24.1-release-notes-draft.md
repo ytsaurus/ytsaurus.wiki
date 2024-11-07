@@ -96,7 +96,7 @@ Fixes:
 - Fix rebalancing mode in table's chunk tree after merging branched tables.
 - Fix sanitizing hostnames in errors for cellar nodes.
 - Fix losing trace context for some callbacks and rpc calls.
-- Fix persistence of @last_seen_time attribute for users.
+- Fix persistence of `@last_seen_time` attribute for users.
 - Fix handling unknown chunk meta extensions by meta aggregating writer.
 - Fix nodes crashing on heartbeat retries when masters are down for a long time.
 - Fix table statistics being inconsistent between native and external cells after copying the table mid statistics update.
