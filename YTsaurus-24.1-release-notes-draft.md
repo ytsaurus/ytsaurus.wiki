@@ -62,7 +62,6 @@ Features:
 - Support input tables from remote clusters in operations.
 - Improve control over how data is split into jobs for ML training applications.
 - Support read by latest timestamp in MapReduce operations over dynamic tables.
-- Allow to bulk insert rows into dynamic tables from map reduce operations.
 - Disclose less configuration information to a potential attacker.
 
 Fixes:
@@ -70,6 +69,9 @@ Fixes:
 - Fix agent disconnect on removal of an account.
 - Fix the inference of intermediate schemas for inputs with column filters.
 - Fix controller agent crash on incompatible user statistic paths.
+
+Optimizations:
+- Add JobInputCache: in-memory cache on exe nodes, storing data read by multiple jobs running on the same node.
 
 ### Master Server
 
