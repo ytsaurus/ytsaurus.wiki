@@ -59,7 +59,7 @@ Judging by TractoAI experience, users coming from the cloud world are mostly use
 ## Dealing with mismatches between YAML and YSON
 
 **Support of YSON attributes**: attributes are a thing in YSON, but not in YAML.
-**Solution**: similar to YSON -> JSON embedding, stick to $value/$attributes convention. See more details in a separate section dedicated to attribute representation.
+**Solution**: See more details in a separate section dedicated to attribute representation.
 
 In fact, this is the only part of YSON which is not expressible in YAML. As for YAML -> YSON embedding, we propose sticking to compromises that are often utilized by storages with JSON storage and support of YAML as representation format. In essense, these storages render YAML to JSON and forget the original syntactic sugar of YAML; when queried in YAML, they YAML-prettify the stored JSON.
 
@@ -141,9 +141,13 @@ We would utilize an approach similar to Python and Go YAML libraries:
 
 ## Attribute representation
 
-Similar to YT JSON format, we will represent node with attribtues as a map with keys `$attributes` and `$value`.
+Contrary to YT JSON format, we will not represent node with attributes as a map with keys `$attributes` and `$value`. Reason for that is quite tricky.
 
-For the sake of clarity, we will introduce a tag `!yt/attrnode` for the enclosing map.
+In YAML map keys [do not have order](https://yaml.org/spec/1.2.2/#3221-mapping-key-order). It means that, while parsing the YAML input, we may encounter `$value` key before `$attributes`. This turns out to be a serious flaw, as it essentially breaks the possibility of one-pass stream-like convertation, as one must feed attributes strictly before the value to the underlying YSON consumer.
+
+Moreover, JSON format has exactly the same issue, and in our code base JSON -> YSON convertation is done suboptimally via node materialization.
+
+We do not want to avoid this problem from JSON, therefore we will represent node with attributes as a 2-element sequence instead of a mapping. The sequence will be tagged with `!yt/attrnode` tag to distinguish node with attributes from a regular list. 
 
 Example:
 ```
@@ -158,9 +162,12 @@ YSON:
 }
 YAML:
 foo: !yt/attrnode
-  $attributes:
-    x: 1
-    y: 2
-  $value:
-    bar: 3
+- x: 1
+  y: 2
+- bar: 3
 ```
+
+## Revisions
+
+06.11.2024: original version
+08.11.2024: representation of attributes changed 
