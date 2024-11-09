@@ -155,6 +155,8 @@ On writing:
 
 The former is convenient to ease up using 3rd party parsers, as they must be taught how to interpret "!yt/uint" tag. The latter is a convenient way to preserve types when a YAML read from YT gets written back to YT later. 
 
+Why not follow the YT convention of appending the suffix "u" to unsigned integer literals? 3rd party loaders usually do not allow registering custom type handlers based on the content of YAML nodes, but usually allow doing that based on a tag. So, introducing a custom tag looks like a proper way to do.
+
 ## Attribute representation
 
 Contrary to YT JSON format, we will not represent node with attributes as a map with keys `$attributes` and `$value`. Reason for that is quite tricky.
