@@ -72,7 +72,7 @@ Let us highlight a number of YAML features that are not supported in YSON.
 **Discarded alternative sort-of-hacky-solution** -- embed comments as attributes on the YSON node they precede to; this is not an ideal solution and would break various applications that do not expect nodes with attributes here and there. This also contradicts the YAML spec, which [states](https://yaml.org/spec/1.2.2/#66-comments) that comments are a presentation detail and not a part of the content.
 
 **YAML [aliases and anchors](https://yaml.org/spec/1.2.2/#71-alias-nodes)**.
-**Solution**: dereference anchors upon writing.
+**Solution**: see the separate section about that.
 
 ## Implementation notes
 
@@ -137,7 +137,23 @@ YAML standard defines failsafe schema which treats all scalars as strings and it
 
 We would utilize an approach similar to Python and Go YAML libraries:
 * on parsing, deduce non-specific tags using Core schema regexps
-* on serializing, omit tags if YSON type coincides with the tag that would be deduced by Core schema regexps.
+* on writing:
+  * non-string scalars are serialized in plain (unquoted) manner, as all reasonable parsers consider unquoted numbers to be numbers and not string
+  * string scalars are serialize in plain (unquoted) manner if syntactically possible (e.g. no escaping is needed; this part is check by libyaml's emitter) AND the unquoted representation does not fall under a null/bool/int/float regexps. Otherwise, we serialize scalar in quoted form, which should always be treated as a string by YAML standard.
+
+## Signed/unsigned integer handling
+
+YAML spec defines a tag `int` for arbitrary-length integers, and a corresponding regexp: `[-+]?[0-9]+`. To allow explicit signedness for integer literals, we introduce a custom tag `!yt/uint`. We also introduce a format option `write_uint_tag` (False by default) which forces writer to use this tag for all uint64 scalars.
+
+On parsing:
+* If a tag `!yt/uint` is present, we interpret value as an uint64
+* If a tag is missing or is a standard YAML `!int`, we interpret numbers in range [-2^63, 2^63) as int64 and numbers in range [2^63, 2^64) as uint64.
+
+On writing:
+* If `write_uint_tag = %false`, we always output scalars in plain (unquoted) untagged form, which is a typical representation for integers in YAML.
+* If `write_uint_tag = %true`, we output int64 in plain untagged form, and uint64 in plain form with tag `!yt/uint`.
+
+The former is convenient to ease up using 3rd party parsers, as they must be taught how to interpret "!yt/uint" tag. The latter is a convenient way to preserve types when a YAML read from YT gets written back to YT later. 
 
 ## Attribute representation
 
@@ -167,7 +183,38 @@ foo: !yt/attrnode
 - bar: 3
 ```
 
+## Anchors and aliases
+
+[Spec reference](https://yaml.org/spec/1.2.2/#71-alias-nodes).
+
+YAML spec introduces aliases (e.g. `*foo`) to previously constructed parts of the YAML document annotated by an anchor (e.g. `&foo`).
+
+YAML spec explicitly mentions that aliases are allowed only to the anchors defined somewhere before, allowing us to resolve them in one-pass manner by recording YSON fragments and keeping them in memory.
+
+Recursive anchors are not supported, e.g.:
+```
+foo &anc:
+  bar: x
+  bax: *anc
+```
+is invalid, even though some implementations are able to parse that, e.g. PyYAML. Reason is simple - we cannot represent infinite documents in YSON.
+
+Weirdly enough, anchors can be put not only on "nodes", but also on map keys, allowing to reuse string literals between map keys and values. We do not support that, as well as using aliases as map keys.
+
+Finally, contrary to YAML 1.2 spec, we do not support anchor "overriding", i.e. it is required for anchors to be unique. 
+
+**Rationale**: this feature is error-prone, and is probably going to be [removed](https://github.com/yaml/yaml-spec/pull/65) in further versions of YAML spec (if it ever appears).
+
+## Merge operator
+
+There is a vaguely [specified](https://yaml.org/type/merge.html) in YAML 1.1 merge operator ("<<"), which is used to indicate that the current map should be merged with another one (typically, defined by an anchor). 
+
+We do not support this semantics and treat it as a regular scalar key. 
+
+**Rationale**: supporting it in stream-like manner would be too complex, and it is not a part of YAML 1.2.
+
 ## Revisions
 
 06.11.2024: original version
 08.11.2024: representation of attributes changed 
+09.11.2024: added information about int/uint support, anchors and merge operator "<<"; added more details on writing scalars compliant to Core schema.
