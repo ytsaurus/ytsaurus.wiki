@@ -74,7 +74,7 @@ Let us highlight a number of YAML features that are not supported in YSON.
 **YAML [aliases and anchors](https://yaml.org/spec/1.2.2/#71-alias-nodes)**.
 **Solution**: see the separate section about that.
 
-## Implementation notes
+## Choice of a YAML parsing/emitting library
 
 https://yaml.org/ recommends 4 frameworks: 
 - [libfyaml](https://github.com/pantoniou/libfyaml)      # "C" YAML 1.2 processor (YTS)
