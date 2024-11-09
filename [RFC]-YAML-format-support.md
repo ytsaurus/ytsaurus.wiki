@@ -215,6 +215,6 @@ We do not support this semantics and treat it as a regular scalar key.
 
 ## Revisions
 
-06.11.2024: original version
-08.11.2024: representation of attributes changed 
-09.11.2024: added information about int/uint support, anchors and merge operator "<<"; added more details on writing scalars compliant to Core schema.
+- 06.11.2024: original version
+- 08.11.2024: representation of attributes changed 
+- 09.11.2024: added information about int/uint support, anchors and merge operator "<<"; added more details on writing scalars compliant to Core schema.
