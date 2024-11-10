@@ -40,7 +40,7 @@ recursive_resource_usage: null
 
 On a storage level, we still store structured information in form of YSON, as it is a foundational concept for YTsaurus. This would inevitably create slight discrepancies between the saved and loaded YAMLs, which are described in more details in a corresponding section of this document.
 
-As a less important but still interesting detail, a support of YAML as a tabular streaming format can be introduced, utilizing the multi-document YAML [feature](https://yaml.org/spec/1.2.2/#92-streams), which is similar by its nature to YSON "list fragment" type.
+As a less important but still interesting detail, a support of YAML as a tabular streaming format can be introduced, utilizing the multi-document YAML [feature](https://yaml.org/spec/1.2.2/#92-streams), which is similar by its nature to YSON "list fragment" type, but we will not be doing that straight ahead; see the separate section about the tabular data.
 
 ## Rationale
 
@@ -68,7 +68,7 @@ For the reference, see this ChatGPT conversation: https://chatgpt.com/share/672a
 Let us highlight a number of YAML features that are not supported in YSON.
 
 **YAML comments**: similar to k8s over etcd, they are dropped on writing to the storage.
-**Solution**: drop comments, as they are not a part of 
+**Solution**: drop comments, as they are not a part of a node structure of a document. 
 **Discarded alternative sort-of-hacky-solution** -- embed comments as attributes on the YSON node they precede to; this is not an ideal solution and would break various applications that do not expect nodes with attributes here and there. This also contradicts the YAML spec, which [states](https://yaml.org/spec/1.2.2/#66-comments) that comments are a presentation detail and not a part of the content.
 
 **YAML [aliases and anchors](https://yaml.org/spec/1.2.2/#71-alias-nodes)**.
@@ -121,7 +121,7 @@ https://yaml.org/ recommends 4 frameworks:
 
 Resume: libfyaml and libyaml look like preferable options. 
 
-I would start on libyaml considering that it allows fast prototyping and is the most well-tested implementation out there, despite it being less efficient.
+We choose **libyaml** considering that it allows fast prototyping and is the most well-tested implementation out there, despite it being less efficient.
 
 If performance ever becomes a bottleneck, we may gradually change our implementation to libfyaml, as libfyaml seems to be quite inspired by libyaml.
 
@@ -129,33 +129,37 @@ Also I am not fond of libfyaml's maintainer attitude towards the licensing issue
 
 ## Type system
 
-On a syntactic level, any value can be prepended with a tag, which defines how a value should be interpreted by an application. Though, YAMLs are typically not containing tags for each value, which requires defining the rules of type deduction.
+On a syntactic level, any value can be prepended with a tag, which defines how a value should be interpreted by an application. Though, YAMLs are typically not containing tags for each value, therefore making important to define the rules of type deduction.
 
 Type semantics of YAML document is a responsibility of an application, which chooses one of YAML [schemas](https://yaml.org/spec/1.2.2/#chapter-10-recommended-schemas). YAML schema defines the set of known tags and the rules of deduction for non-specific tags.
 
-YAML standard defines failsafe schema which treats all scalars as strings and its two extensions - JSON schema and Core schema, which define regexps for deducing non-specific tags. From what I see, most applications comply to Core schema, in particular Go and Python standard YAML libraries conform Core schema [regexps](https://yaml.org/spec/1.2.2/#1032-tag-resolution) when parsing YAMLs into native data types.
+YAML standard defines failsafe schema which treats all scalars as strings, and also its two extensions - JSON schema and Core schema, which define regexps for deducing non-specific tags. From what I see, most applications comply to Core schema, in particular Go and Python standard YAML libraries conform Core schema [regexps](https://yaml.org/spec/1.2.2/#1032-tag-resolution) when parsing YAMLs into native data types.
 
 We would utilize an approach similar to Python and Go YAML libraries:
-* on parsing, deduce non-specific tags using Core schema regexps
+* on parsing, comply to specific tags and deduce non-specific tags (i.e. untagged values) using Core schema regexps
 * on writing:
-  * non-string scalars are serialized in plain (unquoted) manner, as all reasonable parsers consider unquoted numbers to be numbers and not string
-  * string scalars are serialize in plain (unquoted) manner if syntactically possible (e.g. no escaping is needed; this part is check by libyaml's emitter) AND the unquoted representation does not fall under a null/bool/int/float regexps. Otherwise, we serialize scalar in quoted form, which should always be treated as a string by YAML standard.
+  * non-string scalars are serialized in plain (unquoted) manner, as all reasonable parsers consider unquoted numbers/booleans/nulls to be themselves and not string
+  * string scalars are serialize in plain (unquoted) manner if syntactically possible (e.g. no escaping is needed; this part is checked by libyaml's emitter) AND the unquoted representation does not fall under a null/bool/int/float regexps. Otherwise, we serialize scalar in untagged quoted form, which should always be treated as a string by YAML standard.
 
 ## Signed/unsigned integer handling
 
-YAML spec defines a tag `int` for arbitrary-length integers, and a corresponding regexp: `[-+]?[0-9]+`. To allow explicit signedness for integer literals, we introduce a custom tag `!yt/uint`. We also introduce a format option `write_uint_tag` (False by default) which forces writer to use this tag for all uint64 scalars.
+YAML spec defines a tag `int` for arbitrary-length integers, and corresponding regexps: `[-+]?[0-9]+` for decimal representation and similar regexps for **postivie** hexadecimal/octal representations. 
+
+To allow explicit signedness for integer literals, we introduce a custom tag `!yt/uint`. We also introduce a format option `write_uint_tag` (False by default) which forces writer to use this tag for all uint64 scalars.
 
 On parsing:
 * If a tag `!yt/uint` is present, we interpret value as an uint64
-* If a tag is missing or is a standard YAML `!int`, we interpret numbers in range [-2^63, 2^63) as int64 and numbers in range [2^63, 2^64) as uint64.
+* If a tag is missing or is a standard YAML `!int`:
+  * For decimal form, we interpret numbers in range [-2^63, 2^63) as int64 and numbers in range [2^63, 2^64) as uint64
+  * For hexadecimal/octal form we always interpret value as an uint64, as YAML 1.2 does not allow negative hex/oct literals.
 
 On writing:
 * If `write_uint_tag = %false`, we always output scalars in plain (unquoted) untagged form, which is a typical representation for integers in YAML.
-* If `write_uint_tag = %true`, we output int64 in plain untagged form, and uint64 in plain form with tag `!yt/uint`.
+* If `write_uint_tag = %true`, we output int64 in plain untagged decimal form, and uint64 in plain decimal form with tag `!yt/uint`.
 
 The former is convenient to ease up using 3rd party parsers, as they must be taught how to interpret "!yt/uint" tag. The latter is a convenient way to preserve types when a YAML read from YT gets written back to YT later. 
 
-Why not follow the YT convention of appending the suffix "u" to unsigned integer literals? 3rd party loaders usually do not allow registering custom type handlers based on the content of YAML nodes, but usually allow doing that based on a tag. So, introducing a custom tag looks like a proper way to do.
+Why not follow the YT convention of appending the suffix "u" to unsigned integer literals? 3rd party loaders usually do not allow registering custom type handlers based on the content of YAML nodes, but at the same time allow doing that based on a tag. So, introducing a custom tag looks like a proper way to go.
 
 ## Attribute representation
 
@@ -163,7 +167,7 @@ Contrary to YT JSON format, we will not represent node with attributes as a map 
 
 In YAML map keys [do not have order](https://yaml.org/spec/1.2.2/#3221-mapping-key-order). It means that, while parsing the YAML input, we may encounter `$value` key before `$attributes`. This turns out to be a serious flaw, as it essentially breaks the possibility of one-pass stream-like convertation, as one must feed attributes strictly before the value to the underlying YSON consumer.
 
-Moreover, JSON format has exactly the same issue, and in our code base JSON -> YSON convertation is done suboptimally via node materialization.
+Moreover, JSON format has exactly the same issue, and in our code base JSON -> YSON convertation is done suboptimally via node full materialization.
 
 We do not want to avoid this problem from JSON, therefore we will represent node with attributes as a 2-element sequence instead of a mapping. The sequence will be tagged with `!yt/attrnode` tag to distinguish node with attributes from a regular list. 
 
@@ -213,10 +217,19 @@ There is a vaguely [specified](https://yaml.org/type/merge.html) in YAML 1.1 mer
 
 We do not support this semantics and treat it as a regular scalar key. 
 
-**Rationale**: supporting it in stream-like manner would be too complex, and it is not a part of YAML 1.2.
+**Rationale**: supporting it in stream-like manner would be too complex, and it is not a part of YAML 1.2.cksi
+
+## Tabular data
+
+There is an ideological and a techincal complexity here.
+
+First, we must decide whether YAML should reflect a syntactical YSON tree similar to how JSON does, or if it should be schema-aware (more precisely, type_v3-aware). Note that YAML is a markup language and not an analytic data representation, and that it does not have standardized representations for complex scalar (decimal, date, datetime, ..) and composite (tuple, struct, optional, ...) data types. Considering that, we believe that the former option is better.
+
+Second, the libyaml parser for YAML employs a pull-model, roughly equivalent to function `parse(IInputStream* in) -> stream of SAX events`. Our tabular parsing layer works in opposite direction, requiring to implement an interface `IParser` with a method roughly equivalent to `Read(TStringBuf dataBatch)`, i.e. a push-model is needed. In order to implement a second interface over a first library, it is possible to use a coroutine approach, instantiating a coroutine/fiber executing `parse` and waking it up whenever a new batch of data is fed, but an author of this document prefers doing that as a next step whenever somebody actually wants to write data in YAML. And if we do not provide a way to write in YAML, prohibiting reading in YAML seems like a logical thing to do.
 
 ## Revisions
 
 - 06.11.2024: original version
 - 08.11.2024: representation of attributes changed 
 - 09.11.2024: added information about int/uint support, anchors and merge operator "<<"; added more details on writing scalars compliant to Core schema.
+- 10.11 2024: added section about tabular data, added information about hex/oct uints, minor changes
