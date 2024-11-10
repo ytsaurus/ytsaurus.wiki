@@ -149,7 +149,7 @@ To allow explicit signedness for integer literals, we introduce a custom tag `!y
 
 On parsing:
 * If a tag `!yt/uint` is present, we interpret value as an uint64
-* If a tag is missing or is a standard YAML `!int`:
+* If a tag is missing or is a standard YAML `!!int`:
   * For decimal form, we interpret numbers in range [-2^63, 2^63) as int64 and numbers in range [2^63, 2^64) as uint64
   * For hexadecimal/octal form we always interpret value as an uint64, as YAML 1.2 does not allow negative hex/oct literals.
 
