@@ -42,6 +42,12 @@ Features:
 - Send `bytes_out` and `bytes_in` metrics during request execution.
 - Store `cumulative_data_weight` and `timestamp` in consumer meta.
 - Rename `PullConsumer` -> `PullQueueConsumer` and `AdvanceConsumer` -> `AdvanceQueueConsumer`. Old handlers continue to exists for now for backward compatibility reasons.
+- Add support authorization via X-ClickHouse-Key HTTP-header.
+- Add support sticky query distribution based on session id/sticky cookie.
+- Add a new "/chyt" http handler for chyt queries ("/query" handler is deprecated but still works for backward compatibility).
+- Add ability to allocate a separate port for the new http handler to support queries without a custom URL path.
+- The clique alias may be specified via "chyt.clique_alias" or "user" parameters (only for new handlers).
+- Make HTTP GET requests read-only for compatibility with ClickHouse  (only for new handlers).
 
 Fixes:
 - Fill dictionary encoding index type in Arrow format.
