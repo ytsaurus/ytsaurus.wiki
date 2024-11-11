@@ -42,6 +42,8 @@ Features:
 - Send `bytes_out` and `bytes_in` metrics during request execution.
 - Store `cumulative_data_weight` and `timestamp` in consumer meta.
 - Rename `PullConsumer` -> `PullQueueConsumer` and `AdvanceConsumer` -> `AdvanceQueueConsumer`. Old handlers continue to exists for now for backward compatibility reasons.
+
+CHYT:
 - Add support authorization via X-ClickHouse-Key HTTP-header.
 - Add support sticky query distribution based on session id/sticky cookie.
 - Add a new "/chyt" http handler for chyt queries ("/query" handler is deprecated but still works for backward compatibility).
