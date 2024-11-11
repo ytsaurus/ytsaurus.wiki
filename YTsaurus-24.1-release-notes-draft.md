@@ -44,8 +44,8 @@ Features:
 - Rename `PullConsumer` -> `PullQueueConsumer` and `AdvanceConsumer` -> `AdvanceQueueConsumer`. Old handlers continue to exists for now for backward compatibility reasons.
 
 CHYT:
-- Add support authorization via X-ClickHouse-Key HTTP-header.
-- Add support sticky query distribution based on session id/sticky cookie.
+- Add authorization via X-ClickHouse-Key HTTP-header.
+- Add sticky query distribution based on session id/sticky cookie.
 - Add a new "/chyt" http handler for chyt queries ("/query" handler is deprecated but still works for backward compatibility).
 - Add ability to allocate a separate port for the new http handler to support queries without a custom URL path.
 - The clique alias may be specified via "chyt.clique_alias" or "user" parameters (only for new handlers).
