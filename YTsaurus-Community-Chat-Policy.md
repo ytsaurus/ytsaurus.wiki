@@ -1,6 +1,6 @@
 
 ## 1. Purpose  
-This community chat exists to facilitate knowledge sharing, peer support, and discussion among users. All participation is voluntary and subject to the principles outlined below.
+This community chat exists to facilitate knowledge sharing, peer support, and discussion among users. The participation is voluntary and subject to the principles outlined below.
 
 ---
 
