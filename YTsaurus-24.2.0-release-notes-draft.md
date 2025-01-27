@@ -4,11 +4,8 @@ YTsaurus 24.2.0 release notes:
 
 ### Scheduler and GPU
 Features and changes:
-- ACO в операциях (почти готово, хотим счеррипикать)
-- Перезапуск джобов gang операций
 
 Fixes and optimizations:
-- YT-21062: Move ProcessAgentScheduleAllocationHeartbeat to a separate thread
 
 ### Queue Agent
 Features and changes:
