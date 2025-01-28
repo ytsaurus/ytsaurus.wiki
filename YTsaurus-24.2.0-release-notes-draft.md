@@ -4,8 +4,14 @@ YTsaurus 24.2.0 release notes:
 
 ### Scheduler and GPU
 Features and changes:
+- Support ACO for access control in operations.
+- Add `get_job_trace` method to jobs API.
+- Add option to fail an operation if it is started in a pool which does not exist.
+- Enrich configuration of offloading operations to pool trees.
 
 Fixes and optimizations:
+- Fix scheduling new allocations just after operation suspension.
+- Optimize fair share update in control thread.
 
 ### Queue Agent
 Features and changes:
