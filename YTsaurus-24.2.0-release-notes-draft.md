@@ -15,14 +15,26 @@ Fixes and optimizations:
 
 ### Queue Agent
 Features and changes:
+- Take queue exports into account when trimming for replicated table and chaos replicated table queues.
+- Add sum aggregation for lag metrics for consumer partitions.
 
 Fixes and optimizations:
+- Fix possible queue controller suspension: add timeout on `GetOrderedTabletSafeTrimRowCount` requests.
+- Fix wrong lock options when taking shared lock for export directory.
+- Fix expiration of clients for chaos queues and consumers when cluster connection is changed.
 
 ### Proxy
 Features and changes:
+- Support YAML format for structured data. See more details in RFC: https://github.com/ytsaurus/ytsaurus/wiki/%5BRFC%5D-YAML-format-support.
+- Add a flag `create_user_if_not_exists` in config to disable new user creation during oauth authentication (Issue #930).
+- Add cache_key_mode to control the granularity of credential caching.
+- Add the handler that gets the job’s trace events.
 
 Fixes and optimizations:
-
+- Return error in `discover_proxies` handler if proxy type is `http`.
+- Fix heap buffer overflow in arrow parser.
+- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`).
+- Optimizations in `concatenate` method.
 
 ### Dynamic Tables
 Features and changes:
