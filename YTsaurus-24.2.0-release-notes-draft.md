@@ -33,7 +33,7 @@ Features and changes:
 Fixes and optimizations:
 - Return error in `discover_proxies` handler if proxy type is `http`.
 - Fix heap buffer overflow in arrow parser.
-- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`).
+- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `MemoryPressure`).
 - Optimizations in `concatenate` method.
 
 ### Dynamic Tables
