@@ -36,6 +36,9 @@ Fixes and optimizations:
 - If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `MemoryPressure`).
 - Optimizations in `concatenate` method.
 
+### Kafka proxy
+TODO
+
 ### Dynamic Tables
 Features and changes:
 
