@@ -41,8 +41,11 @@ TODO
 
 ### Dynamic Tables
 Features and changes:
+- Add Versioned Remote Copy for tables with hunks.
 
 Fixes and optimizations:
+- Fix secondary indices for multi-cell clusters (usually very large).
+- Fix chaos replication stability and performance.
   
 ### MapReduce
 Features and changes:
