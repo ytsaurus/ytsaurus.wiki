@@ -49,8 +49,15 @@ Fixes and optimizations:
   
 ### MapReduce
 Features and changes:
+- Disallow cluster_connection in remote copy operations.
+- Introduce single chunk teleportation for auto_merge.
+- Code refactoring as prerequisites for gang operation introduction.
+- Code refactoring as prerequisites for allocation reusing by jobs.
+- Some improvements of mer job directory job-proxy logging mode
 
 Fixes and optimizations:
+- Optimizations of job resource acquisition on node.
+- Fix node metrics loosing in some cases.
 
 ### Master Server
 Features and changes:
