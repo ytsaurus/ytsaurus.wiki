@@ -57,7 +57,7 @@ Features and changes:
 
 Fixes and optimizations:
 - Optimizations of job resource acquisition on node.
-- Fix node metrics loosing in some cases.
+- Fix node metrics loss in some cases.
 
 ### Master Server
 Features:
