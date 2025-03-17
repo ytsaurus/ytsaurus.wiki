@@ -60,9 +60,33 @@ Fixes and optimizations:
 - Fix node metrics loosing in some cases.
 
 ### Master Server
-Features and changes:
+Features:
+- When fetching input / output table schemas, now there is an option to fetch it from external cell + fetch it by schema id.
+- List node type is now deprecated, and it's creation is forbidden.
+- Introduced new write target allocation strategy using two random choices algorithm.
+- Introduced automatic mechanism for disabling replication to data nodes in failing data center. It can be enabled and cofigured in //sys/@config/chunk_manager/data_center_failure_detector
+- Added pessimistic validation for resource usage increase on primary medium change
+- Forbid forbidden erasure codecs for remote copy
+- Added node groups attribute for node
 
-Fixes and optimizations:
+Fixes:
+- Fix for race between tx coordinator tx commit & cell with exported object unref exported object (Commit: 8d6721a16bb6a1bc26c9f0d1dc5506f32635e6b6)
+- Fix manual Cypress node merging for Schduler transactions. (Commit: f87a2ad466c2352be9ba7bfee6e7d93796a9eb6a)
+- Fix master crash on setting YSON dictionary with duplicated keys into custom attribute. (Commit: 0cfad80f415c23233ca748e345cd9af91169f4c3)
+- Fix row comparison in shallow merge validation, so that it does not fail the job (Commit: 3c282d4e9f50aa00d861b7a6f1ca388fea18e51d)
+- Added clear of pending restart containers (Commit: 33a82635a4fc15b208665f3ced468b75bbd7c2ac)
+- Fix crash on reading @local_scan_flags attribute. (Commit: 5b4c954c09ac6e1adc55aa6a5d7baff8f894fb61)
+- Non-deterministic order of YSON struct field loading leads leads to non-deterministic error in case of absence of two or more required fields. Since error message is a part of response for master mutation this could lead to "state hashes differ" alert on master. (Commit: 0553e2182a0df502592abdd1fcd8ac3c6afd64ad)
+- Fixed an issue, when nodes, held by transactions, would interfere with expiration_time cleanup.
+- Fix account metrics breaking when adding a new account.
+- Fixed a bug in attribute based access control, that resulted in the first entry always being evaluated.
+- Fix Hydra follower being infinitely stuck after a lost mutation
+- Limit chunk list count per chunk merger session to prevent master overload
+- Fix checking node is offline on node removal
+- Report nonexistent chunks removal in incremental heartbeats to prevent chunk being stuck in destroyed queue forever
+- Only call requisition update for chunks than need in in chunk merger to reduce
+
+Extending a cluster with new master cells is temporarily disabled due to a bug. This will be fixed and enabled again in the upcoming 25.1 version.
 
 ### Misc
 Features and changes:
