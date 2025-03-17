@@ -64,14 +64,14 @@ Features:
 - When fetching input / output table schemas, now there is an option to fetch it from external cell + fetch it by schema id.
 - List node type is now deprecated, and it's creation is forbidden.
 - Introduced new write target allocation strategy using two random choices algorithm.
-- Introduced automatic mechanism for disabling replication to data nodes in failing data center. It can be enabled and cofigured in //sys/@config/chunk_manager/data_center_failure_detector
+- Introduced automatic mechanism for disabling replication to data nodes in failing data center. It can be enabled and cofigured in `//sys/@config/chunk_manager/data_center_failure_detector`
 - Added pessimistic validation for resource usage increase on primary medium change
 - Forbid forbidden erasure codecs for remote copy
 - Added node groups attribute for node
 
 Fixes:
 - Fix for race between tx coordinator tx commit & cell with exported object unref exported object (Commit: 8d6721a16bb6a1bc26c9f0d1dc5506f32635e6b6)
-- Fix manual Cypress node merging for Schduler transactions. (Commit: f87a2ad466c2352be9ba7bfee6e7d93796a9eb6a)
+- Fix manual Cypress node merging for Scheduler transactions. (Commit: f87a2ad466c2352be9ba7bfee6e7d93796a9eb6a)
 - Fix master crash on setting YSON dictionary with duplicated keys into custom attribute. (Commit: 0cfad80f415c23233ca748e345cd9af91169f4c3)
 - Fix row comparison in shallow merge validation, so that it does not fail the job (Commit: 3c282d4e9f50aa00d861b7a6f1ca388fea18e51d)
 - Added clear of pending restart containers (Commit: 33a82635a4fc15b208665f3ced468b75bbd7c2ac)
