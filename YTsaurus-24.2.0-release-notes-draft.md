@@ -55,8 +55,8 @@ New Features & Changes:
 - Improved per-job directory logging in job-proxy mode.
 
 Fixes & Optimizations:
-- Optimized job resource acquisition on nodes.
-- Fixed cases where node metrics were lost.
+- Optimized job resource acquisition in exec nodes.
+- Fixed cases of lost metrics in exec nodes.
 
 ### Master Server
 New Features & Changes:
