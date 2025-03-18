@@ -73,14 +73,14 @@ Fixes & Optimizations:
 - Fixed manual Cypress node merging for Scheduler transactions, [f87a2ad](https://github.com/ytsaurus/ytsaurus/commit/f87a2ad466c2352be9ba7bfee6e7d93796a9eb6a).
 - Fixed master crash when setting a YSON dictionary with duplicate keys in a custom attribute, [0cfad80](https://github.com/ytsaurus/ytsaurus/commit/0cfad80f415c23233ca748e345cd9af91169f4c3).
 - Fixed row comparison in shallow merge validation to prevent job failures, [3c282d4](https://github.com/ytsaurus/ytsaurus/commit/3c282d4e9f50aa00d861b7a6f1ca388fea18e51d).
-- Fixed crash when reading `@local_scan_flags` attribute, [5b4c954](https://github.com/ytsaurus/ytsaurus/commit/5b4c954c09ac6e1adc55aa6a5d7baff8f894fb61).
+- Fixed a crash when reading `@local_scan_flags` attribute, [5b4c954](https://github.com/ytsaurus/ytsaurus/commit/5b4c954c09ac6e1adc55aa6a5d7baff8f894fb61).
 - Fixed non-deterministic YSON struct field loading that could cause a “state hashes differ” alert due to inconsistent error messages when multiple required fields were missing, [0553e21](https://github.com/ytsaurus/ytsaurus/commit/0553e2182a0df502592abdd1fcd8ac3c6afd64ad).
 - Fixed an issue where nodes held by transactions interfered with expiration time cleanup.
 - Fixed account metrics breaking when adding a new account.
 - Fixed a bug in attribute-based access control that caused the first entry to always be evaluated.
 - Fixed an issue where Hydra followers could become indefinitely stuck after a lost mutation.
 - Limited chunk list count per chunk merger session to prevent master overload.
-- Fixed checking if a node is offline before removal.
+- Fixed an incorrect check for the state of a node during the removal process.
 - Improved incremental heartbeat reporting to prevent chunks from getting stuck in the destroyed queue.
 - Optimized chunk merger by reducing unnecessary requisition updates.
 
