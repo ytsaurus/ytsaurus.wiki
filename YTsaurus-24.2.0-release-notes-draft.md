@@ -75,7 +75,7 @@ Fixes & Optimizations:
 - Fixed row comparison in shallow merge validation to prevent job failures, [3c282d4](https://github.com/ytsaurus/ytsaurus/commit/3c282d4e9f50aa00d861b7a6f1ca388fea18e51d).
 - Fixed a crash when reading `@local_scan_flags` attribute, [5b4c954](https://github.com/ytsaurus/ytsaurus/commit/5b4c954c09ac6e1adc55aa6a5d7baff8f894fb61).
 - Fixed non-deterministic YSON struct field loading that could cause a “state hashes differ” alert due to inconsistent error messages when multiple required fields were missing, [0553e21](https://github.com/ytsaurus/ytsaurus/commit/0553e2182a0df502592abdd1fcd8ac3c6afd64ad).
-- Fixed an issue where nodes held by transactions interfered with `expiration_time` cleanup.
+- Fixed an issue where nodes held by transactions interfered with cleanup triggered by `expiration_time` attribute.
 - Fixed a bug that caused account metrics to break when adding a new account.
 - Fixed a bug in attribute-based access control that caused the first entry to always be evaluated.
 - Fixed an issue where Hydra followers could become indefinitely stuck after a lost mutation.
