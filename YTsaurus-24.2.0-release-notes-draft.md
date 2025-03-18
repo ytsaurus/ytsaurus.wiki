@@ -1,7 +1,6 @@
 
 YTsaurus 24.2.0 release notes:
 
-
 ### Scheduler and GPU
 Features and changes:
 - Support ACO for access control in operations.
@@ -88,8 +87,14 @@ Fixes:
 
 Extending a cluster with new master cells is temporarily disabled due to a bug. This will be fixed and enabled again in the upcoming 25.1 version.
 
-### Misc
-Features and changes:
+
+
+
+
+
+
+
+
 
 === OLD 24.1.0 VERSION ===
 
