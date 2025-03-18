@@ -36,7 +36,7 @@ Fixes and optimizations:
 - Optimizations in `concatenate` method.
 
 ### Kafka proxy
-TODO
+Introduce a new component: the Kafka Proxy. This MVP version enables integration with YTsaurus queues using the Kafka protocol and Kafka SDK. It currently supports a minimal API for writing to queues and reading with load balancing through consumer groups.
 
 ### Dynamic Tables
 Features and changes:
