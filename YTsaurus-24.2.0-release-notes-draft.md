@@ -1,6 +1,8 @@
 
 YTsaurus 24.2.0 release notes:
 
+_To install YTsaurus Server 24.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.22.0) the k8s-operator to version 0.22.0._
+
 ### Scheduler and GPU
 New Features & Changes:
 - Added support for ACO-based access control in operations.
