@@ -52,6 +52,7 @@ Fixes & Optimizations:
 New Features & Changes:
 - Disallowed cluster_connection in remote copy operations.
 - Introduced single-chunk teleportation for auto-merge operations.
+- Merging of tables with compatible (not necessarily matching) schemas is supported.
 - Refactored code in preparation for gang operation introduction.
 - Refactored code to enable job-level allocation reuse.
 - Improved per-job directory logging in job-proxy mode.
