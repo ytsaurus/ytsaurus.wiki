@@ -6,7 +6,6 @@ _To install YTsaurus Server 24.2.0 [update](https://github.com/ytsaurus/ytsaurus
 ### Scheduler and GPU
 New Features & Changes:
 - Added support for ACO-based access control in operations.
-- Introduced `get_job_trace` method in the jobs API.
 - Added an option to fail an operation if started in a non-existent pool.
 - Enriched configuration options for offloading operations to pool trees.
 
@@ -29,7 +28,6 @@ New Features & Changes:
 - Supported YAML format for structured data. See details in the RFC: [YAML-format support](https://github.com/ytsaurus/ytsaurus/wiki/%5BRFC%5D-YAML-format-support).
 - Introduced create_user_if_not_exists config flag to disable automatic user creation during OAuth authentication. [Issue](https://github.com/ytsaurus/ytsaurus/issues/930).
 - Added `cache_key_mode` parameter for controlling credential caching granularity.
-- Implemented a new handler for retrieving job trace events.
 
 Fixes & Optimizations:
 - The `discover_proxies` handler now returns an error when the proxy type is `http`.
