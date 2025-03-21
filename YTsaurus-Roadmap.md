@@ -80,23 +80,15 @@
 ---
 
 ## UI
-- [X] Improvements on the ACL page: filters and ability to manage ACL from UI
-- [X] Support for Graphana dashboard links in UI
-- [X] Improvements in the queue and consumer objects representation
-- [X] CHYT clique pages
-    - [X] Ability to see all CHYT cliques on the cluster
-    - [X] Ability to create CHYT clique from the UI
-    - [X] Ability to manage ACL of clique from UI
-- [ ] Queries page
-    - Syntax highlighting
-    - Support for autocomplete of paths and function names
-    - Visualization of progress bar for YQL queries
-    - Show statistics for YQL queries
-    - Support for adding files and improvments of settings dialog
-    - Enhancement of tutorials
+- [ ] CHYT Logs in CHYT Interface: Display CHYT logs within the CHYT interface for easier access and monitoring.
 - [ ] New dashboard page - flexible cards which allows you to customize dashboard at your own needs
 - [ ] New page for dynamic table and bundle diagnostics
-
+- [ ] Graphs in OS UI: Support embedding Grafana dashboards directly into the UI for enhanced visualization.
+- [ ] Jobs Timeline Page: Develop a page to display a timeline of jobs for better tracking and management.
+- [ ] UI Support for YT Flow: Implement a user interface for interacting with YT Flow.
+- [ ] Export Queues to Static Tables: Enable the export of queue data to static tables for analysis and archiving.
+- [ ] ChartKit in Query Tracker (QT): Integrate ChartKit into QT for better data visualization capabilities.
+- [ ] New Progress Graph in Query Tracker (QT): Develop a new progress graph for improved tracking of query execution.
 
 ---
 ## K8s-operator
