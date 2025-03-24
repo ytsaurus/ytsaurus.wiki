@@ -18,7 +18,7 @@
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
 
 ## Queues
-- Kafka proxy
+- [ ] Kafka proxy
   - [x] Basic kafka functionality via a single kafka proxy
   - [ ] Opportunity to run more than one kafka proxy
   - [ ] Support transactional producers
