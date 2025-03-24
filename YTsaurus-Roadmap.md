@@ -18,9 +18,12 @@
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
 
 ## Queues
-- [ ] Support for Kafka proxy
-- [ ] Debezium integration
-- [ ] Implement exactly once write semantics for YT queues
+- Kafka proxy
+  - [x] Basic kafka functionality via a single kafka proxy
+  - [ ] Opportunity to run more than one kafka proxy
+  - [ ] Support transactional producers
+- [x] Implement exactly once write semantics for YTsaurus queues
+- [x] Refactor queue exports: add retries and rate limiting
 
 ## Dynamic Tables
 - [ ] **Seamless Tablet Migration **: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
@@ -36,8 +39,6 @@
 - [ ] Chaos
 
 
-
-
 ## Query Tracker
 - [X] Support for SparkSQL in Query Tracker
 - [ ] CHYT integration: support for multiple queries
@@ -47,7 +48,7 @@
 
 
 ## CHYT
-- [ ] Improvments in YT transaction support
+- [ ] Improvements in YTsaurus transaction support
 - [ ] Update ClickHouse version to 24.8
 
 ## YQL
@@ -58,7 +59,7 @@
 - [ ] Support of https in python and CLI
 - [ ] Support for descending sort order in python SDK
 - [ ] Add retries on write in Python dataclass-api
-- [ ] Support for  BigDate and BigTimestamp types
+- [ ] Support for BigDate and BigTimestamp types
 - [ ] **Go Diagnostic Tools**: Enhance logging, tracing, and metrics for better diagnostics.
 - [ ] **RPC Security in Go SDK**: Explore RPC encryption for enhanced security.
 - [ ] **RPC Streaming in Go SDK**: Evaluate and potentially implement RPC streaming.
@@ -71,11 +72,8 @@
 - [ ] Open Source Release of Access Log Viewer: Enables viewing of all operations on objects in the UI.
 
 ## Other
-- [ ] Airflow provider
-
-
-
-
+- [x] Airflow provider
+- [ ] Debezium integration
 
 ---
 
@@ -94,9 +92,9 @@
 ## K8s-operator
 - [ ] Support of update scenario through snapshots and deleting tablet cells
 - [ ] Support of some cluster reconfiguration scenarios (change volume mounts, instances count, etc)
-- [+] Ability to configure logs in Ytsaurus spec
-- [ ] Logs rotation
-- [+] Ability to create instance groups of proxies with different specification
+- [x] Ability to configure logs in Ytsaurus spec
+- [x] Logs rotation
+- [x] Ability to create instance groups of proxies with different specification
 - [ ] Ability to create instance groups of nodes with different specification
 - [ ] Namespace-scoped deploy mode
 - [ ] Support of the porto job environment
