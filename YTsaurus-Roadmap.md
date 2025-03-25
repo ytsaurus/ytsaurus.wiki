@@ -12,9 +12,9 @@
 - [ ] Support of gang operations for distributed ML workloads (25.1)
 - [ ] API and UI of jobs timeline for Vanilla operations (25.1)
 - [ ] New strategy for GPU workloads with explicit plan of allocation scheduling (25.2+)
-– [ ] Flexible ACL management for pools
-– [ ] Renewal of documentation
-– [ ] Improved fair share distribution algorithm for gang operations
+- [ ] Flexible ACL management for pools
+- [ ] Renewal of documentation
+- [ ] Improved fair share distribution algorithm for gang operations
 
 ## MapReduce
 - [ ] **API for Modifying Operation Parameters**: Develop an API that allows for the modification of operation parameters during execution, enhancing flexibility and control over dynamic operations.
