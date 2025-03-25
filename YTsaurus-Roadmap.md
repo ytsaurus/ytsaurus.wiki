@@ -9,13 +9,19 @@
 
 ## Scheduler
 - [X] Support for ACO in Operations (24.2)
-- ???
+- [ ] Support of gang operations for distributed ML workloads (25.1)
+- [ ] API and UI of jobs timeline for Vanilla operations (25.1)
+- [ ] New strategy for GPU workloads with explicit plan of allocation scheduling (25.2+)
+– [ ] Flexible ACL management for pools
+– [ ] Renewal of documentation
+– [ ] Improved fair share distribution algorithm for gang operations
 
 ## MapReduce
 - [ ] **API for Modifying Operation Parameters**: Develop an API that allows for the modification of operation parameters during execution, enhancing flexibility and control over dynamic operations.
 - [ ] Shuffle service
 - [ ] **Inter-Cluster Bandwidth Limiting Mechanism**: Develop a mechanism to limit inter-cluster bandwidth during operations to optimize network resource usage and prevent overloads.
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
+– [ ] Distributed jobs for data processing: this technology is needed to run GPU batch inference jobs in case of large models that don't fit inside one host.
 
 ## Queues
 - [ ] Kafka proxy
