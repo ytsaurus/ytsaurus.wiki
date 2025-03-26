@@ -22,6 +22,7 @@
 - [ ] **Inter-Cluster Bandwidth Limiting Mechanism**: Develop a mechanism to limit inter-cluster bandwidth during operations to optimize network resource usage and prevent overloads.
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
 - [ ] Distributed jobs for data processing: this technology is needed to run GPU batch inference jobs in case of large models that don't fit inside one host.
+- [ ] Support ARM64 host.
 
 ## Queues
 - [ ] Kafka proxy
@@ -32,8 +33,8 @@
 - [x] Refactor queue exports: add retries and rate limiting
 
 ## Dynamic Tables
-- [ ] **Seamless Tablet Migration**: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
-- [ ] **Dynamic Table Backups Enhancement**: Improve the stability and usability of native backups for dynamic tables, addressing existing issues. 
+- [ ] **Seamless Tablet Migration **: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
+- [ ] **Dynamic Table Backups Enhancement **: Improve the stability and usability of native backups for dynamic tables, addressing existing issues. 
 - [ ] Remote copy support
 - [ ] Bundle Controller available in OS
 - [ ] **Versioned Select/Map-Reduce/Lookup**: Ensure data timestamps are preserved during significant table alterations via map-reduce operations to maintain TTL-based row deletions and support user-specific logic relying on native YT timestamps. This includes enabling different methods to read and write data with timestamps (select-rows, lookup-rows, map-reduce). 
@@ -105,6 +106,7 @@
 - [x] Namespace-scoped deploy mode ([0.18.0](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.18.0))
 - [ ] Support of some cluster reconfiguration scenarios (change volume mounts, instances count, etc)
 - [ ] Support of the porto job environment
+- [ ] Support of CRI-O as CRI service sidecar
 - [ ] Timbertruck Support for YTsaurus Log Delivery: Implement support for timbertruck to facilitate the delivery of YTsaurus logs into YTsaurus queues.
 - [ ] Support partial cluster update with granular component update selectors
 - [ ] Sopport for rolling updates of components
