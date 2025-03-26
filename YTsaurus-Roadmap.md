@@ -98,12 +98,12 @@
 ## K8s-operator
 - [ ] Support of update scenario through snapshots and deleting tablet cells
 - [ ] Support of some cluster reconfiguration scenarios (change volume mounts, instances count, etc)
-- [x] Ability to configure logs in Ytsaurus spec
-- [x] Logs rotation
-- [x] Ability to create instance groups of proxies with different specification
-- [ ] Ability to create instance groups of nodes with different specification
+- [x] Ability to configure logs in Ytsaurus spec ([0.3.1](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.3.1))
+- [x] Logs rotation ([0.3.1](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.3.1))
+- [x] Ability to create instance groups of proxies with different specification ([0.4.0](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.4.0))
+- [x] Ability to create instance groups of nodes with different specification ([0.4.0](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.4.0))
 - [ ] Namespace-scoped deploy mode
 - [ ] Support of the porto job environment
-- [ ] Release SPYT as a separate CRD
+- [x] Release SPYT as a separate CRD ([0.3.1](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.3.1))
 - [ ] Automated end-to-end tests
 - [ ] Timbertruck Support for YTsaurus Log Delivery: Implement support for timbertruck to facilitate the delivery of YTsaurus logs into YTsaurus queues.
