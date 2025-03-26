@@ -32,8 +32,8 @@
 - [x] Refactor queue exports: add retries and rate limiting
 
 ## Dynamic Tables
-- [ ] **Seamless Tablet Migration **: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
-- [ ] **Dynamic Table Backups Enhancement **: Improve the stability and usability of native backups for dynamic tables, addressing existing issues. 
+- [ ] **Seamless Tablet Migration**: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
+- [ ] **Dynamic Table Backups Enhancement**: Improve the stability and usability of native backups for dynamic tables, addressing existing issues. 
 - [ ] Remote copy support
 - [ ] Bundle Controller available in OS
 - [ ] **Versioned Select/Map-Reduce/Lookup**: Ensure data timestamps are preserved during significant table alterations via map-reduce operations to maintain TTL-based row deletions and support user-specific logic relying on native YT timestamps. This includes enabling different methods to read and write data with timestamps (select-rows, lookup-rows, map-reduce). 
