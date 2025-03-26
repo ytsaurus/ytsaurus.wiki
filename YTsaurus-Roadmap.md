@@ -21,7 +21,7 @@
 - [ ] Shuffle service
 - [ ] **Inter-Cluster Bandwidth Limiting Mechanism**: Develop a mechanism to limit inter-cluster bandwidth during operations to optimize network resource usage and prevent overloads.
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
-– [ ] Distributed jobs for data processing: this technology is needed to run GPU batch inference jobs in case of large models that don't fit inside one host.
+- [ ] Distributed jobs for data processing: this technology is needed to run GPU batch inference jobs in case of large models that don't fit inside one host.
 
 ## Queues
 - [ ] Kafka proxy
