@@ -62,7 +62,7 @@
 - [X] Introduced new UDFs in the Open Source version (?)
 
 ## CLI & APIs
-- [ ] Support of https in python and CLI
+- [x] Support of https in python and CLI
 - [ ] Support for descending sort order in python SDK
 - [ ] Add retries on write in Python dataclass-api
 - [ ] Support for BigDate and BigTimestamp types
