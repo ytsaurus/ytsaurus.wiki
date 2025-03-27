@@ -63,7 +63,7 @@
 
 ## Flow
 - [ ] **Flow** to be released in Open Source in 2026
-- [ ] **Exactly once stateful processing**: Store both user-generated state and internal flow messages in dynamic tables to provoide exactly-once guarantee for processing states in presence of worker failures.
+- [ ] **Exactly once stateful processing**: Store both user-generated state and internal flow messages in dynamic tables to provide exactly-once guarantee for processing states in presence of worker failures.
 - [ ] **Watermarks and timers**: Add watermarks and timers to allow trigger-based logic.
 - [ ] **Automatic load balancing:** Automatically reshard and rebalance flow workers to smooth resource utilization and avoid bottlenecks.
 - [ ] **Message congestion control:** Schedule flow messages to avoid congestion and reduce processing lag.
