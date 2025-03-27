@@ -33,18 +33,16 @@
 - [x] Refactor queue exports: add retries and rate limiting
 
 ## Dynamic Tables
+- [ ] **Bundle Controller**: Make our internal dynamic tables resource management tool available in Open Source. Bundle controller allows multi-tennant separation of dynamic tables compute layer (e.g. tablet nodes) between different tennants and provides UI configuration for thread pool sizes and memory categories limitation
+- [ ] **Bundle diagnostics dashboards**: Add several useful diagnostics dashboards to UI in Open Source. With dashboards and diagnostics guide it is much easier to resolve performance issues. 
+- [ ] **Chaos**: Improve stability and performance.
 - [ ] **Seamless Tablet Migration **: Develop and implement a protocol for seamless tablet migration to prevent memory and load imbalances on nodes. The goal is to minimize downtime to a few seconds by maintaining dual copies of tablets with consistent write support during migration. This includes achieving zero-downtime migration, implementing resharding, and devising a strategy for supporting write retries, potentially initiating development in this area.
-- [ ] **Dynamic Table Backups Enhancement **: Improve the stability and usability of native backups for dynamic tables, addressing existing issues. 
-- [ ] Remote copy support
-- [ ] Bundle Controller available in OS
-- [ ] **Versioned Select/Map-Reduce/Lookup**: Ensure data timestamps are preserved during significant table alterations via map-reduce operations to maintain TTL-based row deletions and support user-specific logic relying on native YT timestamps. This includes enabling different methods to read and write data with timestamps (select-rows, lookup-rows, map-reduce). 
+- [ ] **Bulk insert from YQL**: YQL requires special type of bulk insert due to nested user transactions. We enhance bulk insert feature to allow inserting directly from YQL.
+- [ ] **Shared write**: Lockless write mode useful for write-only transactions (also known as blind write). Initial support is already available in recent release but we work on performance and expect much lower latencies for reading values written in shared write mode. 
 - [ ] **Display Dynamic Table Errors in YT Interface**: Implement an interface feature to display errors from dynamic tables with a selectable time range. The initial version is almost ready, and in the upcoming semesters, we will evaluate its performance and incorporate new error types.
-- [ ] **UDF Development**: Enable support for YQL UDFs in dynamic tables, allowing users to leverage existing UDFs. The execution engine will utilize WebAssembly technology to ensure adequate isolation for running arbitrary code.
-- [ ] **Secondary Indexes**: 
-  - Integrate existing secondary indexes into the ORM.
-  - Address technical debt on the master related to Sequoia support.
-- [ ] Chaos
-
+- [ ] **UDF Development** Enable support for YQL UDFs in dynamic tables, allowing users to leverage existing UDFs. The execution engine will utilize WebAssembly technology to ensure adequate isolation for running arbitrary code.
+- [ ] **Secondary Indexes**: Add new types of secondary indices (mostly for ORM use-cases), improve performance and stability
+- [ ] **Nested structures**: We enchance support for nested types in dynamic tables. Our long-term goal is to improve both querying nested values and storage.
 
 ## Query Tracker
 - [X] Support for SparkSQL in Query Tracker
