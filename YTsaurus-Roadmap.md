@@ -3,9 +3,10 @@
 ## Master & Cypress
 - [ ] Sequoia: Cypress metadata in Dynamic Tables.
 - [ ] S3 Support as a Medium: Introduce S3 support as a storage medium, expanding storage flexibility and options.
+- [ ] Support for Apache Parquet/Apache Iceberg file format in S3 as external tables in Cypress.
 - [ ] Develop support for time zones in the YTsaurus type system.
-- [ ] Delta lake
-- [ ] Row Level Security
+- [ ] Delta lake tables.
+- [ ] Row Level Security. 
 
 ## Scheduler
 - [X] Support for ACO in Operations (24.2)
