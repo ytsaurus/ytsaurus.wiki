@@ -49,6 +49,8 @@
 ## Query Tracker
 - [X] Support for SparkSQL in Query Tracker
 - [ ] CHYT integration: support for multiple queries
+- [ ] Improve search filter for queries
+- [ ] Add support for DECLARE construction
 - [X] Autocomplete of paths and function names
 - [X] Added execution progress and timeline tracking in UI
 - [X] Enabled file upload support
@@ -56,6 +58,10 @@
 ## CHYT
 - [ ] Improvements in YTsaurus transaction support
 - [ ] Update ClickHouse version to 24.8
+- [ ] Support for ingestion engines and materialized views
+- [ ] Dynamic distribution of secondary queries
+- [ ] Metadata-based query optimization
+- [ ] Support for clickHouse dictionaries
 
 ## YQL
 - [ ] Push-down predicates into input query
@@ -65,6 +71,7 @@
 - [ ] Support block computation based on arrow input
 - [X] Support for DQ integration
 - [ ] Rework query isolation model to improve robustness
+- [ ] Add federative queries in YQL (S3, HDFS)
 - [X] Introduced new UDFs in the Open Source version (?)
 
 ## Flow
