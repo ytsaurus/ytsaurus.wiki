@@ -59,10 +59,11 @@
 ## YQL
 - [ ] Push-down predicates into input query
 - [ ] Support explicit runtime cluster specification and input tables from remote clusters
-- [ ] Introduce ClickHouse UDF
+- [ ] Introduce ClickHouse UDF in Open-Source release
 - [ ] Support Cost-Based Optimizer
 - [ ] Support block computation based on arrow input
-- [ ] Support for DQ integration
+- [X] Support for DQ integration
+- [ ] Rework query isolation model to improve robustness
 - [X] Introduced new UDFs in the Open Source version (?)
 
 ## Flow
