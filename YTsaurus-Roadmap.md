@@ -24,6 +24,7 @@
 - [ ] **IO Scheduler**: Implement an IO scheduler to optimize input/output operations, improve resource allocation, and enhance overall system performance.
 - [ ] Distributed jobs for data processing: this technology is needed to run GPU batch inference jobs in case of large models that don't fit inside one host.
 - [ ] Support ARM64 host.
+- [ ] Rework sorted chunk pool and make new_sorted_pool default.
 
 ## Queues
 - [ ] Kafka proxy
