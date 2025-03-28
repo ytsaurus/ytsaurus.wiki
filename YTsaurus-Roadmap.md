@@ -84,6 +84,7 @@
 ## Microservices
 - [ ] Open Source Release of Resource Usage: Provides visibility into account resource consumption.
 - [ ] Open Source Release of Access Log Viewer: Enables viewing of all operations on objects in the UI.
+- [ ] Timbertruck: support zstd compression
 
 ## Other
 - [x] Airflow provider
