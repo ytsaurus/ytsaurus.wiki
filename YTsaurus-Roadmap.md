@@ -70,9 +70,8 @@
 
 ## CLI & APIs
 - [x] Support of https in python and CLI
-- [ ] Support for descending sort order in python SDK
-- [ ] Add retries on write in Python dataclass-api
-- [ ] Support for BigDate and BigTimestamp types
+- [ ] Python SDK: support for new types: BigDate, BigTimestamp, Decimal
+- [ ] Python SDK: support using standart dataclasses for table row representation
 - [ ] **Go Diagnostic Tools**: Enhance logging, tracing, and metrics for better diagnostics.
 - [ ] **RPC Security in Go SDK**: Explore RPC encryption for enhanced security.
 - [ ] **RPC Streaming in Go SDK**: Evaluate and potentially implement RPC streaming.
