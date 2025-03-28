@@ -70,9 +70,9 @@
 
 ## CLI & APIs
 - [x] Support of https in python and CLI
-- [ ] Python SDK: support for new types: BigDate, BigTimestamp, Decimal
+- [ ] Python SDK: support more types in dataclasses: BigDate, BigTimestamp, Decimal, Json, Yson
 - [ ] Python SDK: support using standart dataclasses for table row representation
-- [ ] **Go Diagnostic Tools**: Enhance logging, tracing, and metrics for better diagnostics.
+- [ ] Python SDK: support custom column names for dataclass'es
 - [ ] Go SDK: Explore RPC encryption for enhanced security.
 - [ ] Go SDK: Evaluate and potentially implement RPC streaming.
 - [ ] Go SDK: Complex Type Interoperability  
