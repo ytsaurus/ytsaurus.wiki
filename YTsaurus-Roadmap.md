@@ -57,6 +57,11 @@
 - [ ] Update ClickHouse version to 24.8
 
 ## YQL
+- [ ] Push-down predicates into input query
+- [ ] Support explicit runtime cluster specification and input tables from remote clusters
+- [ ] Introduce ClickHouse UDF
+- [ ] Support Cost-Based Optimizer
+- [ ] Support block computation based on arrow input
 - [ ] Support for DQ integration
 - [X] Introduced new UDFs in the Open Source version (?)
 
