@@ -9,13 +9,13 @@
 - [ ] Row Level Security. 
 
 ## Scheduler
-- [X] Support for ACO in Operations (24.2)
-- [ ] Support of gang operations for distributed ML workloads (25.1)
-- [ ] API and UI of jobs timeline for Vanilla operations (25.1)
-- [ ] New strategy for GPU workloads with explicit plan of allocation scheduling (25.2+)
-- [ ] Flexible ACL management for pools
-- [ ] Renewal of documentation
-- [ ] Improved fair share distribution algorithm for gang operations
+- [X] Operation access control via ACOs (24.2).
+- [ ] Gang operations support for distributed ML workloads (25.1).
+- [ ] Jobs Timeline UI for Vanilla operations (25.1).
+- [ ] New allocation scheduling strategy for ML workloads (25.2+).
+- [ ] Flexible ACL management for pools.
+- [ ] Renewal of documentation.
+- [ ] Improved fair share distribution algorithm for gang operations.
 
 ## MapReduce
 - [ ] **API for Modifying Operation Parameters**: Develop an API that allows for the modification of operation parameters during execution, enhancing flexibility and control over dynamic operations.
@@ -51,7 +51,6 @@
 - [X] Autocomplete of paths and function names
 - [X] Added execution progress and timeline tracking in UI
 - [X] Enabled file upload support
-
 
 ## CHYT
 - [ ] Improvements in YTsaurus transaction support
@@ -103,6 +102,7 @@
 - [ ] New Progress Graph in Query Tracker (QT): Develop a new progress graph for improved tracking of query execution.
 
 ---
+
 ## K8s-operator
 - [x] Ability to configure logs in Ytsaurus spec ([0.3.1](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.3.1))
 - [x] Logs rotation ([0.3.1](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.3.1))
