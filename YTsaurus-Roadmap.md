@@ -27,12 +27,13 @@
 - [ ] Rework sorted chunk pool and make new_sorted_pool default.
 
 ## Queues
+- [x] Implement exactly once write semantics for YTsaurus queues
+- [x] Refactor queue exports: add retries and rate limiting
 - [ ] Kafka proxy
   - [x] Basic kafka functionality via a single kafka proxy
   - [ ] Opportunity to run more than one kafka proxy
   - [ ] Support transactional producers
-- [x] Implement exactly once write semantics for YTsaurus queues
-- [x] Refactor queue exports: add retries and rate limiting
+
 
 ## Dynamic Tables
 - [ ] **Bundle Controller**: Make our internal dynamic tables resource management tool available in Open Source. Bundle controller allows multi-tennant separation of dynamic tables compute layer (e.g. tablet nodes) between different tennants and provides UI configuration for thread pool sizes and memory categories limitation
@@ -47,13 +48,13 @@
 - [ ] **Nested structures**: We enchance support for nested types in dynamic tables. Our long-term goal is to improve both querying nested values and storage.
 
 ## Query Tracker
+- [X] Enabled file upload support
+- [X] Added execution progress and timeline tracking in UI
+- [X] Autocomplete of paths and function names
 - [X] Support for SparkSQL in Query Tracker
 - [ ] CHYT integration: support for multiple queries
 - [ ] Improve search filter for queries
 - [ ] Add support for DECLARE construction
-- [X] Autocomplete of paths and function names
-- [X] Added execution progress and timeline tracking in UI
-- [X] Enabled file upload support
 
 ## CHYT
 - [ ] Improvements in YTsaurus transaction support
@@ -64,15 +65,14 @@
 - [ ] Support for clickHouse dictionaries
 
 ## YQL
+- [X] Support for DQ integration
+- [ ] Introduce ClickHouse UDF in Open-Source release
 - [ ] Push-down predicates into input query
 - [ ] Support explicit runtime cluster specification and input tables from remote clusters
-- [ ] Introduce ClickHouse UDF in Open-Source release
 - [ ] Support Cost-Based Optimizer
 - [ ] Support block computation based on arrow input
-- [X] Support for DQ integration
 - [ ] Rework query isolation model to improve robustness
 - [ ] Add federative queries in YQL (S3, HDFS)
-- [X] Introduced new UDFs in the Open Source version (?)
 
 ## Flow
 - [ ] **Flow** to be released in Open Source in 2026
