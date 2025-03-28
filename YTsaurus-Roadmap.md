@@ -73,11 +73,11 @@
 - [ ] Python SDK: support for new types: BigDate, BigTimestamp, Decimal
 - [ ] Python SDK: support using standart dataclasses for table row representation
 - [ ] **Go Diagnostic Tools**: Enhance logging, tracing, and metrics for better diagnostics.
-- [ ] **RPC Security in Go SDK**: Explore RPC encryption for enhanced security.
-- [ ] **RPC Streaming in Go SDK**: Evaluate and potentially implement RPC streaming.
-- [ ] **Complex Type Interoperability in Go SDK**: 
-- [ ] **Skiff Support in Go SDK**: Integrate Skiff into supported operations.
-- [ ] **Queue Handling in Go SDK**: Add capabilities to work with queues.
+- [ ] Go SDK: Explore RPC encryption for enhanced security.
+- [ ] Go SDK: Evaluate and potentially implement RPC streaming.
+- [ ] Go SDK: Complex Type Interoperability  
+- [ ] Go SDK: Integrate Skiff into supported operations.
+- [ ] Go SDK: Add capabilities to work with queues.
 
 ## Microservices
 - [ ] Open Source Release of Resource Usage: Provides visibility into account resource consumption.
