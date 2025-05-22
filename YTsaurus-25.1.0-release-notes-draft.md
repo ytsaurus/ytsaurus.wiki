@@ -16,9 +16,7 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 #### New Features & Changes:
 - Added a flag to select the queue export implementation, [1aa6e37](https://github.com/ytsaurus/ytsaurus/commit/1aa6e3749839da9451dadfbc094853810f8e0754).
 - Added `controller_info` field to queue agent Orchid for detecting stuck controller passes and tracking error counters, [74be9b4](https://github.com/ytsaurus/ytsaurus/commit/74be9b4ab44689d56f8110dc2313e1dc7c1e3057).
-- Added sum aggregation for lag metrics in consumer partitions, [e37cd27](https://github.com/ytsaurus/ytsaurus/commit/e37cd2739c99c6a0c6a6f9fde9ca82205328c224).
 - Export progress now includes details about the last export iteration, [6ec743a](https://github.com/ytsaurus/ytsaurus/commit/6ec743a21e4f4ed8e917fc17e822875367709ad3).
-- Queue exports are now considered when trimming replicated and chaos replicated table queues, [c016ca9](https://github.com/ytsaurus/ytsaurus/commit/c016ca9c458fa2cc4f06b93e9ed2db009fc49a6c).
 - Aggregated alert metrics for the queue agent have been added, [d2bf505](https://github.com/ytsaurus/ytsaurus/commit/d2bf505c9b3bafa8f0966cdd0234c4929416c293).
 - Refactored static table export logic:
   - Added retries.
@@ -28,10 +26,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 #### Fixes & Optimizations:
 - Added retry backoffs to avoid overloading in case of misconfigured exports, [ae4ead4](https://github.com/ytsaurus/ytsaurus/commit/ae4ead4a1e9e5b86bbc9ffde2637488fb1dbe6ff).
 - Fixed crash when reusing an export directory after recreating a queue without resetting export progress, [49826ed](https://github.com/ytsaurus/ytsaurus/commit/49826ed8d9872d3d094224e0811335a2647ef7c3).
-- Fixed recreation of federated clients in the queue agent’s client directory, [9d9ce42](https://github.com/ytsaurus/ytsaurus/commit/9d9ce426db65124508f1eb6fc1087f904d22a2bd).
-- Prevented controller suspension by adding timeout to `GetOrderedTabletSafeTrimRowCount` requests, [caf2de5](https://github.com/ytsaurus/ytsaurus/commit/caf2de540183252c620cec1d5e4d23e1c68c30d2).
-- Fixed incorrect lock options used when acquiring shared lock on export directory, [c459746](https://github.com/ytsaurus/ytsaurus/commit/c45974601aa021585eff787235689ea19d9235cd).
-- Fixed expiration of clients in chaos queues and consumers after cluster connection change, [bb42332](https://github.com/ytsaurus/ytsaurus/commit/bb4233226bcdcbc90ee8784dc741b17e6b543794).
 
 ### Proxy
 
@@ -48,7 +42,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 - Added `EnableCookies` option to `PartitionTable` request, which returns an opaque cookie for `CreateTablePartitionReader`, [f2f1ce6](https://github.com/ytsaurus/ytsaurus/commit/f2f1ce6039fd84e6cd13341e90db0a834ea1580e).
 - Added `CreateTablePartitionReader` method to read a table partition without master requests, [f2f1ce6](https://github.com/ytsaurus/ytsaurus/commit/f2f1ce6039fd84e6cd13341e90db0a834ea1580e).
 - Added support for signature validation using Cypress public keys, [12c8532](https://github.com/ytsaurus/ytsaurus/commit/12c85321bfd4fd41f32db7ee356345e0aee9c2b0).
-- Added YAML format support for structured data, [7ac71a0](https://github.com/ytsaurus/ytsaurus/commit/7ac71a0404544f9cfcbf18bade54f0ed4712a612).
 - Added a handler to retrieve job trace events, [8ee855e](https://github.com/ytsaurus/ytsaurus/commit/8ee855ef01ae55a6c500d6ec6029bac3b3c8260c).
 
 #### Fixes & Optimizations:
@@ -56,14 +49,11 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 - Added type compatibility checks in the Arrow parser using YT-specific types, [bd0a6ff](https://github.com/ytsaurus/ytsaurus/commit/bd0a6ff376a1c2ec28e10d4ee4d476d70bb8a131).
 - Introduced `UploadTransactionPingPeriod` config to correctly handle upload transaction timeouts, [f10f749](https://github.com/ytsaurus/ytsaurus/commit/f10f749527d924fece0e52a0248cf0c58ed8d313).
 - Embedded HTTP proxy Arrow writer directly into the Arrow encoder to remove duplication, [99293b6](https://github.com/ytsaurus/ytsaurus/commit/99293b6cf4c9a157209d556bc8e6f128be3832e1).
-- Fixed heap buffer overflow in Arrow parser, [40def56](https://github.com/ytsaurus/ytsaurus/commit/40def5623bcb9880f82c9cac5a6cfe3816146db3).
-- RPC responses now return a retryable `Unavailable` error when memory is low, instead of the non-retryable `*MemoryPressure`, [db04463](https://github.com/ytsaurus/ytsaurus/commit/db04463b87f6e0256d8d61dcd1f453d6897151fe).
 - Enabled reading of Arrow tables with different column counts in chunk metadata, [6210035](https://github.com/ytsaurus/ytsaurus/commit/6210035056c12e3b078f7a3e01b562030f946192).
 - Fixed incorrect data type in driver for `push_queue_producer` input, [ebffb74](https://github.com/ytsaurus/ytsaurus/commit/ebffb746ada4d63b768c7627e9bdee110b686cbd).
 - Decimal improvements:
   - Added support for nested `decimal128` and `decimal256` in Arrow.
   - Fixed incorrect fixed-length encoding of `decimal256(n, p)` for small precisions, now variable length like `decimal128`, [58c6c65](https://github.com/ytsaurus/ytsaurus/commit/58c6c6590919a2bfbb88c9f5b833324b86623ead).
-- Optimized `concatenate` method for better performance, [0f943c5](https://github.com/ytsaurus/ytsaurus/commit/0f943c544db7d09c9a0a30b667e1eaef701121bf).
 
 ### Dynamic Tables
 
