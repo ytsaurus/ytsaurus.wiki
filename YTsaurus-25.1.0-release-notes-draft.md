@@ -17,15 +17,16 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
   - Added `addresses` to job description and use it in `get-job-stderr` and `get-job-spec` [157131f3f80](https://github.com/ytsaurus/ytsaurus/commit/157131f3f80).
   - Added operation incarnations to archive and supported corresponding filter in API [6601c8dbbb1](https://github.com/ytsaurus/ytsaurus/commit/6601c8dbbb1).
 - Added support for managing operations within `manage` right on pool [177380edfed](https://github.com/ytsaurus/ytsaurus/commit/177380edfed). 
-- Dropped some scheduler compats and legacy options.
 - Added option for operations to disable offloading [18ef6ae6758](https://github.com/ytsaurus/ytsaurus/commit/18ef6ae6758).
-- Fixed fair share truncation in FIFO pools for single allocation vanillas [5d8e22b67fa](https://github.com/ytsaurus/ytsaurus/commit/5d8e22b67fa).
 - Added logic to fail operation if specified GPU modules are missing [ceae1bff6e7](https://github.com/ytsaurus/ytsaurus/commit/ceae1bff6e7).
 - Supported new logic for calculating cpu limit overcommit [d6d1d08a91f](https://github.com/ytsaurus/ytsaurus/commit/d6d1d08a91f).
 - Supported functionality to run GPU check in separate volume, added GPU check configuration to operation options.
-- Fixed bug when `offloading` and `schedule_in_single_tree` options specified simultaneously [e36e910b718](https://github.com/ytsaurus/ytsaurus/commit/e36e910b718)
 - Pending trees are considered for operation with specified `schedule_in_single_tree` option [9013b86b176](https://github.com/ytsaurus/ytsaurus/commit/9013b86b176cbc67bd0da25113347e5a9383888d).
 
+#### Fixes & Optimizations:
+- Fixed bug when `offloading` and `schedule_in_single_tree` options specified simultaneously [e36e910b718](https://github.com/ytsaurus/ytsaurus/commit/e36e910b718)
+- Fixed fair share truncation in FIFO pools for single allocation vanillas [5d8e22b67fa](https://github.com/ytsaurus/ytsaurus/commit/5d8e22b67fa).
+- Dropped some scheduler compats and legacy options.
 
 ### Queue Agent
 
