@@ -10,28 +10,21 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 - Added support for generating temporary tokens valid for the duration of an operation, stored in the operation’s secure vault, [c91fd05](https://github.com/ytsaurus/ytsaurus/commit/c91fd057421160254f41d6c394673bf654fc358d).
 - Added an option to only allow gang operations to start in FIFO pools, [edcac9a](https://github.com/ytsaurus/ytsaurus/commit/edcac9a3e348b18fd03cb82fb9e15e782b1b4a58).
 - Implemented permission validation for operations using access control objects, [bd64281](https://github.com/ytsaurus/ytsaurus/commit/bd64281b11d8fef1a8f497c07ee1a0c5372073d9).
-
-TODO: add commits and improve naming
-- Report job's operation incarnation and add corresponding filter to API
-- Drop some scheduler compat and legacy options.
-- Add allocation_id to list_jobs and get_job
-Introducing attributes and events in list_jobs
-- Allow single job large GPU operations in several trees
-- Consider pending trees for single best tree for operation
-- Add \"addresses\" to job description. Use it in get-job-stderr and get-job-spec
-- Fix fair share truncation in FIFO pools for single allocation vanillas
-- Fix GPU statistics computation
-- Close access to operations_archive by default. Use operations archive client for operations archive requests
-- Close access to //sys/operations, use operations archive client in get-job to access it
-- Support formula with minimum for cpu limit overcommit
-- support ability to run GPU check in separate volume, add GPU check configuration to operation options
-- Support environment variables in GPU check
-- Fail operation if specified modules are missing
-- Allow operation access for pool managers
-- Fix core when offloading with schedule_in_single_tree option
-- Option to disable offloading in operation
-- Profile nonintegral pool with integral descendant
-
+- Enhancement of operations/jobs API:
+  - Added `allocation_id` to `list_jobs` and `get_job` [a53d46ff2f0](https://github.com/ytsaurus/ytsaurus/commit/a53d46ff2f0).
+  - Introduced `attributes` and `events` in `list_jobs`  [25a405d0c88](https://github.com/ytsaurus/ytsaurus/commit/25a405d0c88).
+  - Access to operations archive and `//sys/operations` is closed by default.
+  - Added `addresses` to job description and use it in `get-job-stderr` and `get-job-spec` [157131f3f80](https://github.com/ytsaurus/ytsaurus/commit/157131f3f80).
+  - Added operation incarnations to archive and supported corresponding filter in API [6601c8dbbb1](https://github.com/ytsaurus/ytsaurus/commit/6601c8dbbb1).
+- Added support for managing operations within `manage` right on pool [177380edfed](https://github.com/ytsaurus/ytsaurus/commit/177380edfed). 
+- Dropped some scheduler compats and legacy options.
+- Added option for operations to disable offloading [18ef6ae6758](https://github.com/ytsaurus/ytsaurus/commit/18ef6ae6758).
+- Fixed fair share truncation in FIFO pools for single allocation vanillas [5d8e22b67fa](https://github.com/ytsaurus/ytsaurus/commit/5d8e22b67fa).
+- Added logic to fail operation if specified GPU modules are missing [ceae1bff6e7](https://github.com/ytsaurus/ytsaurus/commit/ceae1bff6e7).
+- Supported new logic for calculating cpu limit overcommit [d6d1d08a91f](https://github.com/ytsaurus/ytsaurus/commit/d6d1d08a91f).
+- Supported functionality to run GPU check in separate volume, added GPU check configuration to operation options.
+- Fixed bug when `offloading` and `schedule_in_single_tree` options specified simultaneously [e36e910b718](https://github.com/ytsaurus/ytsaurus/commit/e36e910b718)
+- Pending trees are considered for operation with specified `schedule_in_single_tree` option [9013b86b176](https://github.com/ytsaurus/ytsaurus/commit/9013b86b176cbc67bd0da25113347e5a9383888d).
 
 
 ### Queue Agent
