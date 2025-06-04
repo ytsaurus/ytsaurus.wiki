@@ -15,11 +15,8 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
   - Access to operations archive and `//sys/operations` is closed by default.
   - Added operation incarnations to archive and supported corresponding filter in API [6601c8dbbb1](https://github.com/ytsaurus/ytsaurus/commit/6601c8dbbb1).
 - Added support for managing operations within `manage` right on pool [177380edfed](https://github.com/ytsaurus/ytsaurus/commit/177380edfed). 
-- Added option for operations to disable offloading [18ef6ae6758](https://github.com/ytsaurus/ytsaurus/commit/18ef6ae6758).
-- Added logic to fail operation if specified GPU modules are missing [ceae1bff6e7](https://github.com/ytsaurus/ytsaurus/commit/ceae1bff6e7).
 - Supported new logic for calculating cpu limit overcommit [d6d1d08a91f](https://github.com/ytsaurus/ytsaurus/commit/d6d1d08a91f).
-- Supported functionality to run GPU check in separate volume, added GPU check configuration to operation options.
-- Pending trees are considered for operation with specified `schedule_in_single_tree` option [9013b86b176](https://github.com/ytsaurus/ytsaurus/commit/9013b86b176cbc67bd0da25113347e5a9383888d).
+- Added ability to run GPU checks in isolated volumes and configure them via operation options, [631f328](https://github.com/ytsaurus/ytsaurus/commit/631f3288fa3eb07176c777c93bcf3afddfaf30dc).
 
 #### Fixes & Optimizations:
 - Fixed bug when `offloading` and `schedule_in_single_tree` options specified simultaneously [e36e910b718](https://github.com/ytsaurus/ytsaurus/commit/e36e910b718)
@@ -110,7 +107,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 ### MapReduce
 
 #### New Features & Changes:
-- Added ability to run GPU checks in isolated volumes and configure them via operation options, [631f328](https://github.com/ytsaurus/ytsaurus/commit/631f3288fa3eb07176c777c93bcf3afddfaf30dc).
 - Added various job splitter options to operation specs, [e2998a4](https://github.com/ytsaurus/ytsaurus/commit/e2998a41e1794bfc139709f1df6cfd282cf82e33).
 - Preserved job cookies during gang operation restarts and allowed restarting already completed jobs on incarnation switch, [e3f7655](https://github.com/ytsaurus/ytsaurus/commit/e3f7655698256ea6c257171d17ba8af7f130a299).
 - Added operation incarnation controller that restarts all jobs if one terminates (useful for distributed ML), [fb9c7d3](https://github.com/ytsaurus/ytsaurus/commit/fb9c7d3d97563cb4e7d8d80270fe1be4739606d3).
