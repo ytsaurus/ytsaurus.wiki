@@ -14,7 +14,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
   - Added `allocation_id` to `list_jobs` and `get_job` [a53d46ff2f0](https://github.com/ytsaurus/ytsaurus/commit/a53d46ff2f0).
   - Introduced `attributes` and `events` in `list_jobs`  [25a405d0c88](https://github.com/ytsaurus/ytsaurus/commit/25a405d0c88).
   - Access to operations archive and `//sys/operations` is closed by default.
-  - Added `addresses` to job description and use it in `get-job-stderr` and `get-job-spec` [157131f3f80](https://github.com/ytsaurus/ytsaurus/commit/157131f3f80).
   - Added operation incarnations to archive and supported corresponding filter in API [6601c8dbbb1](https://github.com/ytsaurus/ytsaurus/commit/6601c8dbbb1).
 - Added support for managing operations within `manage` right on pool [177380edfed](https://github.com/ytsaurus/ytsaurus/commit/177380edfed). 
 - Added option for operations to disable offloading [18ef6ae6758](https://github.com/ytsaurus/ytsaurus/commit/18ef6ae6758).
