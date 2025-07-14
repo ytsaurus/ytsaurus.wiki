@@ -298,8 +298,8 @@ New Features & Changes:
 - Introduced a new write target allocation strategy using the “two random choices” algorithm.
 - Implemented an automatic mechanism to disable replication to data nodes in failing data centers. This can be configured in `//sys/@config/chunk_manager/data_center_failure_detector`.
 - Introduced pessimistic validation for resource usage increases when changing the primary medium.
-- Forbidden certain erasure codecs in remote copy operations.
-- Added node groups attribute for node
+- Forbidden erasure codecs are now respected by remote copy operations.
+- Added node groups attribute for cluster node
 
 Fixes & Optimizations:
 - Fixed a race condition between transaction coordinator commit and cell unref for exported objects, [8d6721a](https://github.com/ytsaurus/ytsaurus/commit/8d6721a16bb6a1bc26c9f0d1dc5506f32635e6b6).
