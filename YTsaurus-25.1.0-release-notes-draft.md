@@ -1,7 +1,45 @@
-
 YTsaurus 25.1.0 release notes:
 
 _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.22.0) the k8s-operator to version 0.22.0._ (TODO: поправить ссылку и версию)
+
+## Significant changes
+
+### API
+  - Enhancement of operations/jobs API
+  - Introduced requests memory tracking in HTTP proxies
+
+### Compute
+  - Implemented permission validation for operations using access control objects.
+  - Gang-operations gone production.
+  - Introduced PatchSpec API to modify operation spec at runtime
+  - [experimental] Remote copy scheduler now considers inter-cluster bandwidth limits
+  - Introduced job shell for CRI-based job environments
+
+### Storage
+  - Supported `decimal256` type
+  - Support non-materialized computed column evaluation in static tables
+
+### Queues
+  - [experimental] Support more efficient queue export
+
+### Query language features
+  - Added `allow_async_replica` hint to QL table descriptors to enable fallback to async replicas in selects
+  - Timestamp functions in QL now support localtime  and use lookup tables for better performance
+  - QL AVG  function now supports doubles and unsigned integers
+  - Functions list_contains  and list_has_intersection  in QL now support strongly typed composite values and nulls
+  - `EXPLAIN` query now works with replicated tables
+
+### Dynamic tables
+  - Implemented gradual global compaction ("chunk reincarnation") for dynamic tables
+  - Supported remote copy for dynamic tables with hunk chunks
+
+### Default values
+ - Changed default read format to scan  for dynamic tables
+ - Enabled versioned remote copy by default
+ - Enabled remote copy of hunk chunks by default
+ - Enabled two-random-choices allocation strategy for write targets by default
+
+## Full changelog
 
 ### Scheduler and GPU
 
@@ -26,7 +64,7 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 ### Queue Agent
 
 #### New Features & Changes:
-- Added a flag to select the queue export implementation, [1aa6e37](https://github.com/ytsaurus/ytsaurus/commit/1aa6e3749839da9451dadfbc094853810f8e0754).
+- [experimental] Supported more efficient queue export, [1aa6e37](https://github.com/ytsaurus/ytsaurus/commit/1aa6e3749839da9451dadfbc094853810f8e0754).
 - Added `controller_info` field to queue agent Orchid for detecting stuck controller passes and tracking error counters, [74be9b4](https://github.com/ytsaurus/ytsaurus/commit/74be9b4ab44689d56f8110dc2313e1dc7c1e3057).
 - Export progress now includes details about the last export iteration, [6ec743a](https://github.com/ytsaurus/ytsaurus/commit/6ec743a21e4f4ed8e917fc17e822875367709ad3).
 - Aggregated alert metrics for the queue agent have been added, [d2bf505](https://github.com/ytsaurus/ytsaurus/commit/d2bf505c9b3bafa8f0966cdd0234c4929416c293).
@@ -90,7 +128,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 - Added `allow_reign_change` parameter to tablet node config for crash-on-reign-change testing, [3754c50](https://github.com/ytsaurus/ytsaurus/commit/3754c50c141d89ef9ce6fe6a40df24e941d900ba).
 - Introduced states for secondary indices: `invalid`, `bijective`, `injective`, and `unknown`, [81068e0](https://github.com/ytsaurus/ytsaurus/commit/81068e0145fcb6899cc8e351fcd72398ca55a763).
 - Enabled versioned remote copy by default, [0862748](https://github.com/ytsaurus/ytsaurus/commit/08627486d980cc99aa0e8ec14104c7c6fbf43dea).
-- Enabled remote copy of hunk chunks by default, [13fffaa](https://github.com/ytsaurus/ytsaurus/commit/13fffaa590fda213986ba7290f2f570f84d95254).
 - Added support for remote copy of erasure-coded hunk chunks, [2b783b0](https://github.com/ytsaurus/ytsaurus/commit/2b783b04de6e5ade76d159ce05e674bb9545b50f).
 - `GROUP BY + LIMIT` without `ORDER BY` is now executed in parallel unless certain conditions apply. Affects behavior of `WITH TOTALS`, [c296f24](https://github.com/ytsaurus/ytsaurus/commit/c296f24846653dff7b7e6bc2b3c913e05fa479ce).
 - Remote copy for dynamic tables with hunk chunks is now supported (except with compression dictionaries and striped erasure), [34f16d0](https://github.com/ytsaurus/ytsaurus/commit/34f16d0fd4c307134608f27cfb5cc028b3cbc771).
@@ -116,7 +153,6 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 - `RemoteCopy` operations now always copy key system attributes (`compression_codec`, `erasure_codec`, `optimize_for`) even if `copy_attributes` is false, [25be378](https://github.com/ytsaurus/ytsaurus/commit/25be3785e95e49e1639ccef1ff49fc7077f1e1c7).
 - Remote copy scheduler now considers inter-cluster bandwidth limits, [e0af4fd](https://github.com/ytsaurus/ytsaurus/commit/e0af4fdbdea4fcab2561b803364f153078195223).
 - Controller agents now always fetch schemas from secondary cells using schema IDs, [af00687](https://github.com/ytsaurus/ytsaurus/commit/af0068716ea05530aade3474f15e59c7b2ab9d16).
-- Enabled schema fetch from external cells by default for controller agents, [b5932ab](https://github.com/ytsaurus/ytsaurus/commit/b5932ab6a734f01717bfde46812305fcef54ed81).
 
 #### Fixes & Optimizations:
 - Fixed a bug where teleportation of a single chunk in unordered pool could fail, [897ffff](https://github.com/ytsaurus/ytsaurus/commit/897ffff6c1ed4f7d21d52b3fb456ff8fa8b7023b).
@@ -126,8 +162,7 @@ _To install YTsaurus Server 25.1.0 [update](https://github.com/ytsaurus/ytsaurus
 #### New Features & Changes:
 - Added metrics for read/write request rate limits and request queue size per user, [0052341](https://github.com/ytsaurus/ytsaurus/commit/0052341c563cc3c9eb2a3bdca11aaf7d36eabce4).
 - Prevented prerequisite paths from differing from execution paths, [50156f0](https://github.com/ytsaurus/ytsaurus/commit/50156f0aa5382824a725ab27d3d1b2dc6210293b).
-- Made `@schema` attribute opaque, [4f2c6ad](https://github.com/ytsaurus/ytsaurus/commit/4f2c6ad11f2bc951642546e33b790705911cee3d).
-- Removed deprecated `EnableExtraRefExportedObjects` option from transaction server, [1f6a4ca](https://github.com/ytsaurus/ytsaurus/commit/1f6a4cac4292f7fbc3417a66c098889e96d8cdca).
+- Support opaqueness for `@schema` attribute, [4f2c6ad](https://github.com/ytsaurus/ytsaurus/commit/4f2c6ad11f2bc951642546e33b790705911cee3d).
 - Allowed master cell removal without downtime of other components (except masters), [16bd5ba](https://github.com/ytsaurus/ytsaurus/commit/16bd5baf39e018085f42d8776dffefe16e648d27).
 - Introduced a new pipeline for cross-cell copy operations, [e7eea1e](https://github.com/ytsaurus/ytsaurus/commit/e7eea1ed49fb49d12d64639161e33943a4e06fa4).
 - Added `TSnapshotLoadContextGuard` to provide access to readonly mode during snapshot loading, [ee94027](https://github.com/ytsaurus/ytsaurus/commit/ee9402746c38adf4b23d5166cc4f41fdc01c4f20).
