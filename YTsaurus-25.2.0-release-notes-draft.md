@@ -4,12 +4,11 @@ _To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus
 
 ## Significant changes
 
+---
+## Full changelog
 
-### exec-node
-- Support dynamic reconfiguration of signature subsystem in exec node, [029f6ce](https://github.com/ytsaurus/ytsaurus/commit/029f6ce8c1eb5c3254c336129e2d616c60337b4b).
-
-### scheduler
-Features:
+### Scheduler and GPU
+#### New Features & Changes:
 - Add validation of exe node resource limits. If a node does not meet configured limit scheduler raises an alert, [c4b5dcd](https://github.com/ytsaurus/ytsaurus/commit/c4b5dcd1c275f05cd5559b155825a80e04b7bd7e).
 - The scheduler event log now includes the amount of accumulated fair resource usage and the accumulated usage deficit, along with the previously collected resource usage, [6f1dd5e](https://github.com/ytsaurus/ytsaurus/commit/6f1dd5edb26f3906dbe7ae9f628d961db986de5f).
 - Allow dot by default in pool name validation regexp, [93cf17a](https://github.com/ytsaurus/ytsaurus/commit/93cf17a715b6a73cc04932a0f712785898a37853).
@@ -19,23 +18,167 @@ Features:
 - Add option to scheduler config and operation spec that fails operation if specified pools don't exist, [30eebf3](https://github.com/ytsaurus/ytsaurus/commit/30eebf36d03c9285c57101e8d7db8e85cd9b6eb7).
 - Add the ability to issue temporary tokens valid during the lifetime of an operation and place them into the operation's secure vault, [c91fd05](https://github.com/ytsaurus/ytsaurus/commit/c91fd057421160254f41d6c394673bf654fc358d).
 - Add option to allow starting gang operations only in FIFO pools, [edcac9a](https://github.com/ytsaurus/ytsaurus/commit/edcac9a3e348b18fd03cb82fb9e15e782b1b4a58).
-Other:
+- Add operations permission validation via access control objects, [bd64281](https://github.com/ytsaurus/ytsaurus/commit/bd64281b11d8fef1a8f497c07ee1a0c5372073d9).
+#### Fixes & Optimizations:
 - Remove legacy method to configure pool trees with explicit attributes, [7573bd6](https://github.com/ytsaurus/ytsaurus/commit/7573bd68c58705f890da786ed617fe4b6af87aa6).
 Other:
-- Add operations permission validation via access control objects, [bd64281](https://github.com/ytsaurus/ytsaurus/commit/bd64281b11d8fef1a8f497c07ee1a0c5372073d9).
 
-### node
+
+### Queue Agent
+#### New Features & Changes:
+- Add `enable_verbose_logging` option in the dynamic config which enables verbose logging for specific objects from `verbose_logging_objects`, [67efedf](https://github.com/ytsaurus/ytsaurus/commit/67efedf6eb175baa61a2431482dbd99d3fb40689).
+- Add flag to select queue export implementation, [29f63ac](https://github.com/ytsaurus/ytsaurus/commit/29f63acd14c234101a4f3b7bbab47cc8b045efad).
+- Adds "controller_info" field to queue agent orchid. Currently it is used to determine stuck controller passes, and only this functionality was implemented (along with counters for controllers with errors), [528efe9](https://github.com/ytsaurus/ytsaurus/commit/528efe94acdbd618b0656d25b7ea58ed46d08f32).
+- Add sum aggregation for lag metrics for consumer partitions, [e37cd27](https://github.com/ytsaurus/ytsaurus/commit/e37cd2739c99c6a0c6a6f9fde9ca82205328c224).
+- Add info about last export iteration in export progress (for queue agent exports), [6ec743a](https://github.com/ytsaurus/ytsaurus/commit/6ec743a21e4f4ed8e917fc17e822875367709ad3).
+- Take queue exports into account when trimming for replicated table and chaos replicated table queues, [c016ca9](https://github.com/ytsaurus/ytsaurus/commit/c016ca9c458fa2cc4f06b93e9ed2db009fc49a6c).
+- Add queue agent alert metrics aggregation, [d2bf505](https://github.com/ytsaurus/ytsaurus/commit/d2bf505c9b3bafa8f0966cdd0234c4929416c293).
+#### Fixes & Optimizations:
+- Fix init_queue_agent_state in case directory already exists (occurs in k8s operator), [8aca0e2](https://github.com/ytsaurus/ytsaurus/commit/8aca0e254ac149a193f2b1e3b987271ef80e87fb).
+- Fix write_data_weight_rate for empty partitions, [3e1dd6d](https://github.com/ytsaurus/ytsaurus/commit/3e1dd6d0daa72bef4928d0a227eaa0748d2a6751).
+- Change cypress synchronizer logic such that all tables are taken into account, e.g. replicated_table_mapping table rows are checked to be correct, [8e4d941](https://github.com/ytsaurus/ytsaurus/commit/8e4d941c079e5ccfb056eac5a213f27bca6e7d86).
+- Add retry backoffs to slow down misconfigured exports, [619c7dd](https://github.com/ytsaurus/ytsaurus/commit/619c7ddfb8063b5b2068bc894328a44e961b66d6).
+- Prevent catastrophic split-brain between queue agent instances leading to orchid redirect loop by limiting the number of redirection and add retries, [39b014d](https://github.com/ytsaurus/ytsaurus/commit/39b014d2a51395b9d360772c2de1cd595e9e9a8e).
+- Previously in case queue was re-created, and export directory was re-used without clearing export progress, queue agent would crash, because export progress would advance backwards. The behavior is fixed in this commit, [133b109](https://github.com/ytsaurus/ytsaurus/commit/133b1095f53027f51fd1df28fcdfc52c8b3071aa).
+- Fix possible queue controller suspension: add timeout on `GetOrderedTabletSafeTrimRowCount` requests, [caf2de5](https://github.com/ytsaurus/ytsaurus/commit/caf2de540183252c620cec1d5e4d23e1c68c30d2).
+- Wrong lock options were supplied when taking shared lock for export directory, [c459746](https://github.com/ytsaurus/ytsaurus/commit/c45974601aa021585eff787235689ea19d9235cd).
+- Fix expiration of clients for chaos queues and consumers when cluster connection is changed, [bb42332](https://github.com/ytsaurus/ytsaurus/commit/bb4233226bcdcbc90ee8784dc741b17e6b543794).
+- Fix potential data loss in case of multiple exports per queue. Due to incorrect merging of queue export progresses, [f51f9fa](https://github.com/ytsaurus/ytsaurus/commit/f51f9fa222507243a8e7cab58b1dd8455290cd45).
+
+### Proxy
+#### New Features & Changes:
+
+- Support MutationId in CreateQueueProducerSession, [591d500](https://github.com/ytsaurus/ytsaurus/commit/591d500df1c7d88cfacb16079f821c6067b8faea).
+- Add the ability to configure a user limit for a specific proxy role, [14d49a0](https://github.com/ytsaurus/ytsaurus/commit/14d49a09cad2609bc23911a6899213a2b1fa5dc8).
+- Support HTTP proxies in `discover_proxies` handler, [4faac50](https://github.com/ytsaurus/ytsaurus/commit/4faac501e4a0345fd4a5ebb209673e9733e7fb3c).
+- Extend impersonation functionality in HTTP protocol. It is now allowed for all unbanned superusers, [9eee43d](https://github.com/ytsaurus/ytsaurus/commit/9eee43d28df59c4b2090aa0437ced6bf225e6a3e).
+- Add memory tracker for http user traffic, [3951df4](https://github.com/ytsaurus/ytsaurus/commit/3951df4f6b39503d8ad132a2bd1f12ccac4eec16).
+- Allow sending/reading values larger than 16MB to RPC proxy via wire protocol to/from methods dealing with static tables, [df8fb64](https://github.com/ytsaurus/ytsaurus/commit/df8fb64910e8423e444a1694391ed21ac4fa2f55).
+- Add to_lower and to_upper option to OAuth login_transformations, [0245614](https://github.com/ytsaurus/ytsaurus/commit/0245614f4647d9f409f3855c716cd920bd8f02de).
+- Support native date types in arrow parser, [ecef747](https://github.com/ytsaurus/ytsaurus/commit/ecef74702e7bf47fa56befe33254816889eb2624).
+- Preserve original column types (e.g., `timestamp`) in `web_json` format of `select_rows` responses, [52a927f](https://github.com/ytsaurus/ytsaurus/commit/52a927f16d1ac2c2a2e8b7c51654018cde8abb96).
+- Introduce heavy/light request memory tracking, [ef3501f](https://github.com/ytsaurus/ytsaurus/commit/ef3501f25a12d227c1d1f042a059d41eb677a4f1).
+- Support signature generation and validation in HTTP Proxy via Cypress public keys, [0e277d2](https://github.com/ytsaurus/ytsaurus/commit/0e277d2b95d962d3db7d5f23956ba09909b6eaaf).
+- Add `require_sync_replica` parameter in `push_queue_producer` handler, [fb69207](https://github.com/ytsaurus/ytsaurus/commit/fb692076648c3607341ed4729f399f06b8492982).
+- Run discover_versions to multiple components in parallel, [19409ec](https://github.com/ytsaurus/ytsaurus/commit/19409ec6b054d60e02fd953487f79a546cb09d9a).
+- Add a flag `create_user_if_not_exists` in config to disable new user creation during oauth authentication. Issue #930, [8470ed6](https://github.com/ytsaurus/ytsaurus/commit/8470ed63a46beb3c483c885d62a195fbfd4ac77f).
+- Add `require_password_in_authentication_commands` driver flag to allow skipping password check in authentication commands, [723db18](https://github.com/ytsaurus/ytsaurus/commit/723db18f80a3ceff00ed67d6a9cb5872b9c1ffda).
+- Add cache_key_mode to control the granularity of credential caching, [df66eb5](https://github.com/ytsaurus/ytsaurus/commit/df66eb5a00ab7d338fb0972f618ad28862a2a440).
+- Add the handler that gets the job’s trace events, [8ee855e](https://github.com/ytsaurus/ytsaurus/commit/8ee855ef01ae55a6c500d6ec6029bac3b3c8260c).
+#### Fixes & Optimizations:
+- Fix passing mutating options in CreateQueueProducerSession in RPC proxy, [a706adb](https://github.com/ytsaurus/ytsaurus/commit/a706adbe9e7281e15c2b672ce700fb5d07879a3d).
+- Fix possible deadlock in the chunk meta cache, [7c68dbe](https://github.com/ytsaurus/ytsaurus/commit/7c68dbe45457d1254046e1d9c22c6bff55cf3138).
+- Fixing the calculation of state\_counts and type\_counts in list\_jobs, [84d7713](https://github.com/ytsaurus/ytsaurus/commit/84d7713a74b8f7c311ea523408d8d42d51eb8fa6).
+- Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [88eac20](https://github.com/ytsaurus/ytsaurus/commit/88eac20c53b28015773e0f854ac2f62ded5fcf56).
+- Send the cumulative cpu metric during the request, [0a1b5fc](https://github.com/ytsaurus/ytsaurus/commit/0a1b5fc21634c4f0283b1f8db7555bd4b3b52e85).
+- Fixing the reading of tables with date type columns in arrow format, [1a23993](https://github.com/ytsaurus/ytsaurus/commit/1a239934462e269550c103cf81b813997ce473cc).
+- Fix memory tracking per user, [35bbf61](https://github.com/ytsaurus/ytsaurus/commit/35bbf61052ea29a31cb104eb76f4843c41edd0e2).
+- Use compression thread pool for compression of streams in HTTP proxy, [4679206](https://github.com/ytsaurus/ytsaurus/commit/4679206e05a3a1b25fdb998664c561aeeac4a995).
+- Support json in arrow writer, [9f3a349](https://github.com/ytsaurus/ytsaurus/commit/9f3a34994e0a5ffe879e250540a21b9630bc5f61).
+- Default UploadTransactionTimeout is 15 seconds. Default ping period is calculated as (tx.Timeout / 2). If tx.Timeout is unknown then default transaction timeout (common for all transaction types) is used which is 30 seconds. Therefore, default upload transaction ping period is equal to default upload transaction timeout. In order to fix it a new config parameter UploadTransactionPingPeriod with sane default value is introduced, [4070994](https://github.com/ytsaurus/ytsaurus/commit/40709947fa96173772f04c18189d2bba5a24badb).
+- Add a type compatibility check by adding YT type to complex visitor in arrow parser, [efc5218](https://github.com/ytsaurus/ytsaurus/commit/efc5218792e83f23e1ce06b4e1f69847bb67c907).
+- Embed arrow writer from http proxy in arrow encoder to avoid code duplication, [99293b6](https://github.com/ytsaurus/ytsaurus/commit/99293b6cf4c9a157209d556bc8e6f128be3832e1).
+- Fix heap buffer overflow in arrow parser, [40def56](https://github.com/ytsaurus/ytsaurus/commit/40def5623bcb9880f82c9cac5a6cfe3816146db3).
+- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`), [db04463](https://github.com/ytsaurus/ytsaurus/commit/db04463b87f6e0256d8d61dcd1f453d6897151fe).
+- Add the ability to read tables with different number of columns in chunk meta in arrow format, [6210035](https://github.com/ytsaurus/ytsaurus/commit/6210035056c12e3b078f7a3e01b562030f946192).
+- Fix `push_queue_producer` input data type in driver, [ebffb74](https://github.com/ytsaurus/ytsaurus/commit/ebffb746ada4d63b768c7627e9bdee110b686cbd).
+
+### Dynamic Tables
+#### New Features & Changes:
+- Consider primary key prefix constrained by predicate in ORDER BY and use ordered execution if it is sufficient, [f8dbc00](https://github.com/ytsaurus/ytsaurus/commit/f8dbc005ba504073faed4dafd62406abd60fd85a).
+- Add bundle controller mode without spare node assignments, [51c6b39](https://github.com/ytsaurus/ytsaurus/commit/51c6b39baeeb5686636aff8f67c610f0b752d42d).
+- Allow background compaction and partition tasks to be executed within the two-level-fair-share thread pool, [55c2dfd](https://github.com/ytsaurus/ytsaurus/commit/55c2dfdd05a0529f92d384a0b1cfa0534645a000).
+- `cardinality_state` and `cardinality_merge` functions for QL, [a267e20](https://github.com/ytsaurus/ytsaurus/commit/a267e20d0c744f3d048f6f5a98f21fa6a62265ca).
+- Timestamp functions for arbitrary time zones are added to QL, [55178fe](https://github.com/ytsaurus/ytsaurus/commit/55178fe4ad5c92624f84d34268f1a0cb6b7eb72b).
+- Support RegisterChunkReplicasOnStoresUpdate for ordered tables. Reduces the number of master requests required for reading flushed chunks via tablet node API, [155fe69](https://github.com/ytsaurus/ytsaurus/commit/155fe694477bf6d59fb3c8120cb2ee17bb34c96a).
+- Casts double->(unsigned) integer now avoid undefined behaviour and function the same regardless of execution engine by clamping values and converting NaNs to zero, [8c492fa](https://github.com/ytsaurus/ytsaurus/commit/8c492fa46268add942182ea52e9ea9827af1d07c).
+- Optimized writes into tables with secondary indices under certain conditions, [4066880](https://github.com/ytsaurus/ytsaurus/commit/4066880b1752a211c0909a98a978a6238a6ceb85).
+- Enable decommission_through_extra_peers by default. This option significantly reduces downtime of tablet node maintenance, [c34ff21](https://github.com/ytsaurus/ytsaurus/commit/c34ff216c3d2e2454a282d01272f07475b6e7ec1).
+- Implemented `array_agg` function for QL, [d656eec](https://github.com/ytsaurus/ytsaurus/commit/d656eec732e41d14fe1912a27e1f48ff9f71e216).
+- Hydra changelogs may now optionally be checksummed before being sent to storage layer, [6e4a84a](https://github.com/ytsaurus/ytsaurus/commit/6e4a84a1d35cc1372939a88dbdb83cd0ab631b93).
+- Allow columns with type Any to be unfolded via indices. Their contents are checked in runtime, [d0eb7ad](https://github.com/ytsaurus/ytsaurus/commit/d0eb7ad2c0e44cd0cab9a71a524a5be96a3ca942).
+- Added poisoning of row-cache for better memory error detection, [178b76f](https://github.com/ytsaurus/ytsaurus/commit/178b76f813a9df7232aab85fea0f92a636f80b0c).
+- Use key bounds instead of legacy keys in reshard implementation, [de94ef1](https://github.com/ytsaurus/ytsaurus/commit/de94ef12f5acb131585d3fdd67bbd76b4a9f7486).
+- Smooth movement for tablets with hunks, [d5357ea](https://github.com/ytsaurus/ytsaurus/commit/d5357eaade428ed8abe2a8091d5ab04bb1bb037e).
+- Add option to decrease serialization time by serializing transaction within each lock group in each row separately, [fe90e97](https://github.com/ytsaurus/ytsaurus/commit/fe90e97c3cb519298d57dc66136426db027736a1).
+- An optimization - SELECT queries with GROUP BY and JOIN group rows BEFORE joining when possible, [75e8e64](https://github.com/ytsaurus/ytsaurus/commit/75e8e6439fdc8f8ea182dfcc2051f1e239e9801c).
+- Added "allow_async_replica" hint to table descriptors in QL, which permits fallbacks to asynchronous replicas in selects, [62019d3](https://github.com/ytsaurus/ytsaurus/commit/62019d3da906d95aa9717a909bba16690c49ebc8).
+- Add a method to return freezing or unmounting tables back to mounted state, [bbf1101](https://github.com/ytsaurus/ytsaurus/commit/bbf110130c07de7091e7f927ca5838209f1d99d7).
+- Add ability to run bundle controller without instance allocator service, [46ad173](https://github.com/ytsaurus/ytsaurus/commit/46ad173713b11b8e0cd655dd1ed0e8785a4896bd).
+- Simple subqueries for YTQL, [a7e0701](https://github.com/ytsaurus/ytsaurus/commit/a7e0701609febe6881d3eb078baf4c0af0878e73).
+- Tablet nodes are now susceptible to Query memory limit, [13b82fe](https://github.com/ytsaurus/ytsaurus/commit/13b82fe05f8a034ce588979d6077eda4e1b1c0df).
+- Introduce a protocol that allows writing to the tablet during smooth movement, [e72b84d](https://github.com/ytsaurus/ytsaurus/commit/e72b84df74d9c6c92032b94a7cda6846b34d58ee).
+- Allowed bundle controller to control Query memory limits, [c6c6de4](https://github.com/ytsaurus/ytsaurus/commit/c6c6de47a8a8f0d64668a6a219e369f5c20a73ed).
+- Timestamp-related functions in QL now support localtime and make use of lookup tables for improved performance, [265160e](https://github.com/ytsaurus/ytsaurus/commit/265160e382062e7e19673da27f0242a636b7c51f).
+- AVG function in QL supports doubles and unsigned integers now, [d597f37](https://github.com/ytsaurus/ytsaurus/commit/d597f37096f44c7cc418da5cb986e06ed4377625).
+- QL functions 'list_contains' and 'list_has_intersection' now support strongly typed composite values. 'list_contains' now also supports nulls, [aeb6b24](https://github.com/ytsaurus/ytsaurus/commit/aeb6b24220a07385ab1975b610a6af06a75ed9fc).
+- Add profiling counters in tablet nodes for `pull_queue`/`pull_queue_consumer` commands, [6aebfc1](https://github.com/ytsaurus/ytsaurus/commit/6aebfc1a758092864dae6b25177ec4339bc1c2db).
+- Explain query now supports replicated tables, [fcb3dba](https://github.com/ytsaurus/ytsaurus/commit/fcb3dbab1a50858856e5aa52977a185620bb4b56).
+- Scan format is the new default for dynamic tables, [f2ccc73](https://github.com/ytsaurus/ytsaurus/commit/f2ccc73dbd5b2883d733b16145ae16f55e7fe272).
+- Select queries now properly choose a random in-sync replica even if candidates belong to the same cluster, [efdf083](https://github.com/ytsaurus/ytsaurus/commit/efdf083a7d8cc0e7345f8b7705b87c0ec6a7ee47).
+- Added total_qrouped_row_count to QL statistics, [e37b81f](https://github.com/ytsaurus/ytsaurus/commit/e37b81f5199263dd9d15ef1116cd0be0463f8145).
+- Supported row cache in selects. Useful for joins with dictionary tables on full key, [bba767b](https://github.com/ytsaurus/ytsaurus/commit/bba767b3f8671bddb8f6aed77d0ee25eed16d056).
+- Offload building replication card outside of main chaos slot thread. This should allow hosting large collocations of large tables inside single chaos cell, [aad9921](https://github.com/ytsaurus/ytsaurus/commit/aad9921a75ef590fef709993ee5424f9070bea02).
+- Add log drop tracker in overload controller, [8cd772d](https://github.com/ytsaurus/ytsaurus/commit/8cd772d009304ea80fa70fe9b562036c2e2e83a5).
+- `//sys/@config/security_manager/enable_tablet_resource_validation = %false`, [4f78e41](https://github.com/ytsaurus/ytsaurus/commit/4f78e419a8eb11a7929028b9171c87206d35ef2f).
+- mirrored with @resource_limits. The usage of the latter is preferable, [27ed1ef](https://github.com/ytsaurus/ytsaurus/commit/27ed1ef4516b0ee1c089bc107be5f3103365977a).
+#### Fixes & Optimizations:
+- Fix per-category tablet dynamic memory accounting at followers, [d147efd](https://github.com/ytsaurus/ytsaurus/commit/d147efd923a71ccad4676bf701804b94fc4b9a26).
+- Signal handler stack enlarged. Enabled memory protection for signal handler stack to avoid memory corruption due to stack overflow during signal handler execution, [7ba96aa](https://github.com/ytsaurus/ytsaurus/commit/7ba96aa4b515beedb479b14ba7c0d8e4dbc81c6e).
+- Fixed accounting of row cache memory, [bcadf28](https://github.com/ytsaurus/ytsaurus/commit/bcadf2893913a6743debc7012f83d6dd6fda75a4).
+- Bundle controller releases spare nodes on gnd clusters correctly, [907525b](https://github.com/ytsaurus/ytsaurus/commit/907525b29183b16887eac1640e05bbe09c220743).
+- Fix incorrect labels in bundle controller alerts, [4e778a7](https://github.com/ytsaurus/ytsaurus/commit/4e778a78d8dbb662d40aa9f32321b173ebef1c00).
+- Bundle controller does not fail even if some bundles are configured incorrectly, [71da9d3](https://github.com/ytsaurus/ytsaurus/commit/71da9d3918e4d70567bc458fc826ae289378094a).
+- Fixed `to_any` function - cast of `EValueType::Composite` to `EValueType::Any` now works as expected. Allowed some functions to work with both of these types, [20f22b7](https://github.com/ytsaurus/ytsaurus/commit/20f22b77cbfde756cf23ad13a3a11ecba1e586de).
+- Fixed a bug involving unfolding secondary indices that lead to crashes when query predicate contained list_contains(expr) where expr was not a reference, [61b2b4e](https://github.com/ytsaurus/ytsaurus/commit/61b2b4e40869ef7c70a5c37a90002aee4221ff15).
+- Fixed crashes in proxies when selecting from a table with a malformed computed column, [913edd3](https://github.com/ytsaurus/ytsaurus/commit/913edd308dddca0fe204cefc6269579f42b87474).
+- Fixed select_rows not waiting on locks when reading via lookup, [336ab90](https://github.com/ytsaurus/ytsaurus/commit/336ab9054e164941f8e00bb7a7a65e7f7c2d555b).
+- Fixed bad invoker choice when migrating to query thread pool, [8d93be7](https://github.com/ytsaurus/ytsaurus/commit/8d93be71145d5f1184451e482bc878d931c65562).
+- Misconfiguration of row cache no longer leads to OOM, [7db2519](https://github.com/ytsaurus/ytsaurus/commit/7db25191b60baa3b3db0a163aa6dd881a7b96a15).
+- Fixed a bug with incorrect meta size estimation in scan format which caused overzealous chunk fragmentation during compaction, [11a59e3](https://github.com/ytsaurus/ytsaurus/commit/11a59e379bb49e2ce7b4b0db975e93a08cb2b821).
+- Fixed the bug where range inference produced mishapen keys and ranges, [aa7597d](https://github.com/ytsaurus/ytsaurus/commit/aa7597d67ff43009fd8f271b95b7e275df1c0344).
+- Improved performance of timestamp\_floor\_week() function, [06a643c](https://github.com/ytsaurus/ytsaurus/commit/06a643c45e9df782755e7202a4ded36e0626e794).
+- Fixed data corruption of floating point values in dynamic tables in scan format, [8fcbf50](https://github.com/ytsaurus/ytsaurus/commit/8fcbf507d8e1f02698058c3bbec4355d8e385ce2).
+- Just noticed pdgb doesn't work for replicated tables, [cb64762](https://github.com/ytsaurus/ytsaurus/commit/cb64762aa5d4d331e1ab3f0d388d4695686ade8a).
+- Timestamp_floor_*_localtime functions did not respect non-Moscow timezones. That is now fixed, [07f30b0](https://github.com/ytsaurus/ytsaurus/commit/07f30b07c73740ff7034592765195febf7277d53).
+- Use physical chunk count instead of logical one in ordered dynamic tablet chunk lists, [96c1a7f](https://github.com/ytsaurus/ytsaurus/commit/96c1a7fbff6493e44f40476d3743255703164407).
+- Eliminate a memory leak caused by cancelled selects, [75521e1](https://github.com/ytsaurus/ytsaurus/commit/75521e1cd3e86f6f21dfef8915c85c1e6f9fac0e).
+- Join-predicate is now used in range inference for subqueries that fetch data from dictionaries, [d62d232](https://github.com/ytsaurus/ytsaurus/commit/d62d2329eed6c057e004a20eeacc29e0c9aab82b).
+- Fixed bug leading to segfaults in table with nested columns, [45cb542](https://github.com/ytsaurus/ytsaurus/commit/45cb542f8c883e7d559fee880065ddc5abde2e34).
+- bundle controller ignores faulty bundles to make progress, [dc149b2](https://github.com/ytsaurus/ytsaurus/commit/dc149b27843635d16d2416f09a21ffba8b4de702).
+
+
+### MapReduce
+#### New Features & Changes:
+- Support dynamic reconfiguration of signature subsystem in exec node, [029f6ce](https://github.com/ytsaurus/ytsaurus/commit/029f6ce8c1eb5c3254c336129e2d616c60337b4b)
+- When the job count is explicit and an unordered map is used, early completion of job input building based on the `max_data_slice_count`, `max_data_weight_per_job`, or `max_compressed_data_size_per_job` constraints was only possible for all jobs except the last one. For the last job, these constraints were not applied because the unordered chunk pool had to guarantee the specified job count and could not form more jobs. As a result, the last job could become significantly larger, and situations where the number of data slices exceeded `max_data_slice_count` were silently ignored.
+This PR skips early completion of job input building by the `max_data_slices_per_job` constraint when the job count is explicit, which helps to balance job sizes more evenly. Additionally, an alert is now raised if the number of data slices exceeds `max_data_slice_count`, correcting the previous silent behavior for the last job.
 Fixes:
-- Fix `yt.exec_node.rpc_proxy_in_job_proxy_count` metric, add `host` label, [416d8bf](https://github.com/ytsaurus/ytsaurus/commit/416d8bf1c4c3be290f522d3472e80e7a0ca3f020).
-- Add config for master cell directory synchronizer into cluster node dynamic config, [d049363](https://github.com/ytsaurus/ytsaurus/commit/d04936326ce00b11022cb5d029b4094c818dfcbd).
-- Fixed start of node heartbeats before actual registration, [58e442b](https://github.com/ytsaurus/ytsaurus/commit/58e442baa20350412949b31072a9f8aa1585d4b3).
-- Fix core in meta aggregated writer on corrupted chunks, [5653dfb](https://github.com/ytsaurus/ytsaurus/commit/5653dfbae6192331c3312fbe0e8cc714ae3e7c2e).
-- Reusal of node lease transaction during reregistration, [d0eb92b](https://github.com/ytsaurus/ytsaurus/commit/d0eb92b986f8993e7c8b223bc85e3ffb73e5059f).
-- Stop aborting node lease transaction when reregister, [6da69bd](https://github.com/ytsaurus/ytsaurus/commit/6da69bd2b67e34e99d360d91200bb1f262b8a99f).
-- Fixed core of node disconnecting while starting heartbeat report, [66efd89](https://github.com/ytsaurus/ytsaurus/commit/66efd898cb7ffb68b263498ffae7d29952204aa9).
+- Finally, this PR also skips the checks for `max_data_weight_per_job` and `max_compressed_data_size_per_job` when the job count is explicit, as there is no reason to fail the operation later when the last job is formed, [3bb3594](https://github.com/ytsaurus/ytsaurus/commit/3bb35948bb3ea1d2cc4fcc55a01231fe1e8aca65).
 
-### master
-Features:
+- Add option for lower bound of user job CPU limit, [c4675d4](https://github.com/ytsaurus/ytsaurus/commit/c4675d4b55fd8a58c91d8626c13958e0f72f4e6c).
+- Support ability to create separate volume to run GPU check. Add ability to configure GPU checks through operation options, [438023e](https://github.com/ytsaurus/ytsaurus/commit/438023e907174c3f2907d024f8dea8900a6ca0b2).
+- Add support for NBD network disks to disk\_request, [a83d345](https://github.com/ytsaurus/ytsaurus/commit/a83d34522c977e7a712462c909fde5ab5dff6310).
+- Add various job splitter options to spec, [dbcf4f2](https://github.com/ytsaurus/ytsaurus/commit/dbcf4f2a008d182deddc13b4c20a36fcd0701531).
+- Remote operations are now allowed for everyone from any remote cluster, [5b24a57](https://github.com/ytsaurus/ytsaurus/commit/5b24a57a9755cf7cf99688d56d54c213d3bfc15e).
+- Allow to change job_count on-the-fly for vanilla tasks, [db38272](https://github.com/ytsaurus/ytsaurus/commit/db38272c1b0402ff5c192e8a1293653904a5d401).
+- Preserve job cookie for allocation in case of gang operation job restart and restart already completed jobs on incarnation switch, [e7c8ce5](https://github.com/ytsaurus/ytsaurus/commit/e7c8ce57626a7a8dd1e0b48ad0f39b2847cd5656).
+- Inroduced operation incarnation controller that restart all jobs of operation on one job terminated (useful for distributed machine learning), [fb9c7d3](https://github.com/ytsaurus/ytsaurus/commit/fb9c7d3d97563cb4e7d8d80270fe1be4739606d3).
+- Introduce job shell for CRI job environment, [6b18f2f](https://github.com/ytsaurus/ytsaurus/commit/6b18f2f3d836bc63e6e89d44dcce328a5bc2d958).
+- This commit unifies the logic for slicing by compressed data size and by data weight in the unordered chunk pool. Previously, max compressed data size per job was used to slice by compressed size, and its semantics differed from that of max data weight per job, [73ab4d8](https://github.com/ytsaurus/ytsaurus/commit/73ab4d8741e49ed462fecd6f4abd4b613f1cd258).
+- Support extra jobs for gang operations. Introduce gang ranks, [d45f1f7](https://github.com/ytsaurus/ytsaurus/commit/d45f1f73d306dde623bdf432109d527c0a6fd46b).
+- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [d7861cd](https://github.com/ytsaurus/ytsaurus/commit/d7861cd3a6ad67144d7e1ec2bf508d52850ee3e8).
+- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [a2c5ef1](https://github.com/ytsaurus/ytsaurus/commit/a2c5ef13f0f305fd6cef5381dc7cd50268a28172).
+- Enhance input compressed size estimation for operations with columnar statistics, [68474e7](https://github.com/ytsaurus/ytsaurus/commit/68474e7ceba85788a169b37b56421557d26a6f8f).
+- Take into account inter cluster bandwidth usage when scheduling remote copy jobs, [e0af4fd](https://github.com/ytsaurus/ytsaurus/commit/e0af4fdbdea4fcab2561b803364f153078195223).
+- Now controller agents always fetch schema from secondary cells, and they do so using schema ID, [af00687](https://github.com/ytsaurus/ytsaurus/commit/af0068716ea05530aade3474f15e59c7b2ab9d16).
+- CAs now fetch schema from external cells by default, [b5932ab](https://github.com/ytsaurus/ytsaurus/commit/b5932ab6a734f01717bfde46812305fcef54ed81).
+#### Fixes & Optimizations:
+- Fix teleportation of a single chunk in unordered pool, [897ffff](https://github.com/ytsaurus/ytsaurus/commit/897ffff6c1ed4f7d21d52b3fb456ff8fa8b7023b).
+
+
+### Master Server
+#### New Features & Changes:
 - Better compact table schema & yson schema caching, [daa610b](https://github.com/ytsaurus/ytsaurus/commit/daa610b99832be971a70298f9687e6557b1c3139).
 - Introduced hard limit for //sys/chunks. It can be configured using "virtual_chunk_map_read_result_limit", [61eb1f5](https://github.com/ytsaurus/ytsaurus/commit/61eb1f5af55f3ac4857a32972116be9b7569360f).
 - Continuing the process of list nodes deprecation. Now master will produce an alert after loading if a list node is present in snapshot. This can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and remove or replace all remaining list nodes. You can read how to do it and our reasoning for deprecating this type in a blog post. (We should probably write a blog post first), [33e7683](https://github.com/ytsaurus/ytsaurus/commit/33e7683503a513f5eff031f4905149702758d08c).
@@ -55,7 +198,8 @@ Features:
 - Added meta aggregated writer chunk extensions validation into master merge jobs, [de86b64](https://github.com/ytsaurus/ytsaurus/commit/de86b64ca13ed72993e83e5e6bccedcb25fff0ef).
 - Reduction of TTableNode’s size via reduction of some enums & chunk requisition, [90226b0](https://github.com/ytsaurus/ytsaurus/commit/90226b0af60dffa15565e7f4642c0e0482038c96).
 - Local read executor is now always enabled, [521af69](https://github.com/ytsaurus/ytsaurus/commit/521af696a57c69c7b19855b310dacae1fce7e6a9).
-Fixes:
+- Add bulk insert under user transaction, [3fe8c73](https://github.com/ytsaurus/ytsaurus/commit/3fe8c7325d761b81783997b5cf7bb694ff72c8c6).
+#### Fixes & Optimizations:
 - Stop generating mutation ID for read requests. Since mutation ID is considered as part of request message generating unique mutation ID for every requests breaks object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
 - Fix ids for some builtin users that were introduced in 25.2, [3750277](https://github.com/ytsaurus/ytsaurus/commit/37502779649768fed4cd392ff7e8f02805f13bb1).
 - Replace TCompactTableSchema with TCompactTableSchemaPtr in table schema caches, [5e38c89](https://github.com/ytsaurus/ytsaurus/commit/5e38c89a64d6792121c17f0aea28267b8a8a4ff0).
@@ -90,157 +234,22 @@ Fixes:
 - Fix crash on reading `@local_scan_flags` attribute, [d8743cb](https://github.com/ytsaurus/ytsaurus/commit/d8743cbae113dc99a3c53612f253e45c8eab4b08).
 - Non-deterministic order of YSON struct field loading leads leads to non-deterministic error in case of absence of two or more required fields. Since error message is a part of response for master mutation this could lead to "state hashes differ" alert on master, [d907ada](https://github.com/ytsaurus/ytsaurus/commit/d907ada9984b6b711e4d5dd02d36d9e333df5dbb).
 
+### Other
+#### New Features & Changes:
+#### Fixes & Optimizations:
+- Fix `yt.exec_node.rpc_proxy_in_job_proxy_count` metric, add `host` label, [416d8bf](https://github.com/ytsaurus/ytsaurus/commit/416d8bf1c4c3be290f522d3472e80e7a0ca3f020).
+- Add config for master cell directory synchronizer into cluster node dynamic config, [d049363](https://github.com/ytsaurus/ytsaurus/commit/d04936326ce00b11022cb5d029b4094c818dfcbd).
+- Fixed start of node heartbeats before actual registration, [58e442b](https://github.com/ytsaurus/ytsaurus/commit/58e442baa20350412949b31072a9f8aa1585d4b3).
+- Fix core in meta aggregated writer on corrupted chunks, [5653dfb](https://github.com/ytsaurus/ytsaurus/commit/5653dfbae6192331c3312fbe0e8cc714ae3e7c2e).
+- Reusal of node lease transaction during reregistration, [d0eb92b](https://github.com/ytsaurus/ytsaurus/commit/d0eb92b986f8993e7c8b223bc85e3ffb73e5059f).
+- Stop aborting node lease transaction when reregister, [6da69bd](https://github.com/ytsaurus/ytsaurus/commit/6da69bd2b67e34e99d360d91200bb1f262b8a99f).
+- Fixed core of node disconnecting while starting heartbeat report, [66efd89](https://github.com/ytsaurus/ytsaurus/commit/66efd898cb7ffb68b263498ffae7d29952204aa9).
+
 ### data node
 Fixes:
 - Fixed chunk meta extensions absorption in meta aggregated writer, [677d2d4](https://github.com/ytsaurus/ytsaurus/commit/677d2d4d6665f87c9bd25a7e1ae6a6ca86f67a9d).
 - Fix propagating TLargeColumnarStatisticsExt in MAW, [df7bc53](https://github.com/ytsaurus/ytsaurus/commit/df7bc53e516aca5eed6a34cd1e76c6b48cddc0cf).
 - Fix handling unexpected state for data node hb, [5c8f8f9](https://github.com/ytsaurus/ytsaurus/commit/5c8f8f99373190429142fba6914cf196f22104d4).
-
-### queue-agent
-Features:
-- Add `enable_verbose_logging` option in the dynamic config which enables verbose logging for specific objects from `verbose_logging_objects`, [67efedf](https://github.com/ytsaurus/ytsaurus/commit/67efedf6eb175baa61a2431482dbd99d3fb40689).
-- Add flag to select queue export implementation, [29f63ac](https://github.com/ytsaurus/ytsaurus/commit/29f63acd14c234101a4f3b7bbab47cc8b045efad).
-- Adds "controller_info" field to queue agent orchid. Currently it is used to determine stuck controller passes, and only this functionality was implemented (along with counters for controllers with errors), [528efe9](https://github.com/ytsaurus/ytsaurus/commit/528efe94acdbd618b0656d25b7ea58ed46d08f32).
-- Add sum aggregation for lag metrics for consumer partitions, [e37cd27](https://github.com/ytsaurus/ytsaurus/commit/e37cd2739c99c6a0c6a6f9fde9ca82205328c224).
-- Add info about last export iteration in export progress (for queue agent exports), [6ec743a](https://github.com/ytsaurus/ytsaurus/commit/6ec743a21e4f4ed8e917fc17e822875367709ad3).
-- Take queue exports into account when trimming for replicated table and chaos replicated table queues, [c016ca9](https://github.com/ytsaurus/ytsaurus/commit/c016ca9c458fa2cc4f06b93e9ed2db009fc49a6c).
-- Add queue agent alert metrics aggregation, [d2bf505](https://github.com/ytsaurus/ytsaurus/commit/d2bf505c9b3bafa8f0966cdd0234c4929416c293).
-Fixes:
-- Fix init_queue_agent_state in case directory already exists (occurs in k8s operator), [8aca0e2](https://github.com/ytsaurus/ytsaurus/commit/8aca0e254ac149a193f2b1e3b987271ef80e87fb).
-- Fix write_data_weight_rate for empty partitions, [3e1dd6d](https://github.com/ytsaurus/ytsaurus/commit/3e1dd6d0daa72bef4928d0a227eaa0748d2a6751).
-- Change cypress synchronizer logic such that all tables are taken into account, e.g. replicated_table_mapping table rows are checked to be correct, [8e4d941](https://github.com/ytsaurus/ytsaurus/commit/8e4d941c079e5ccfb056eac5a213f27bca6e7d86).
-- Add retry backoffs to slow down misconfigured exports, [619c7dd](https://github.com/ytsaurus/ytsaurus/commit/619c7ddfb8063b5b2068bc894328a44e961b66d6).
-- Prevent catastrophic split-brain between queue agent instances leading to orchid redirect loop by limiting the number of redirection and add retries, [39b014d](https://github.com/ytsaurus/ytsaurus/commit/39b014d2a51395b9d360772c2de1cd595e9e9a8e).
-- Previously in case queue was re-created, and export directory was re-used without clearing export progress, queue agent would crash, because export progress would advance backwards. The behavior is fixed in this commit, [133b109](https://github.com/ytsaurus/ytsaurus/commit/133b1095f53027f51fd1df28fcdfc52c8b3071aa).
-- Fix possible queue controller suspension: add timeout on `GetOrderedTabletSafeTrimRowCount` requests, [caf2de5](https://github.com/ytsaurus/ytsaurus/commit/caf2de540183252c620cec1d5e4d23e1c68c30d2).
-- Wrong lock options were supplied when taking shared lock for export directory, [c459746](https://github.com/ytsaurus/ytsaurus/commit/c45974601aa021585eff787235689ea19d9235cd).
-- Fix expiration of clients for chaos queues and consumers when cluster connection is changed, [bb42332](https://github.com/ytsaurus/ytsaurus/commit/bb4233226bcdcbc90ee8784dc741b17e6b543794).
-
-### controller-agent
-When the job count is explicit and an unordered map is used, early completion of job input building based on the `max_data_slice_count`, `max_data_weight_per_job`, or `max_compressed_data_size_per_job` constraints was only possible for all jobs except the last one. For the last job, these constraints were not applied because the unordered chunk pool had to guarantee the specified job count and could not form more jobs. As a result, the last job could become significantly larger, and situations where the number of data slices exceeded `max_data_slice_count` were silently ignored.
-This PR skips early completion of job input building by the `max_data_slices_per_job` constraint when the job count is explicit, which helps to balance job sizes more evenly. Additionally, an alert is now raised if the number of data slices exceeds `max_data_slice_count`, correcting the previous silent behavior for the last job.
-Fixes:
-- Finally, this PR also skips the checks for `max_data_weight_per_job` and `max_compressed_data_size_per_job` when the job count is explicit, as there is no reason to fail the operation later when the last job is formed, [3bb3594](https://github.com/ytsaurus/ytsaurus/commit/3bb35948bb3ea1d2cc4fcc55a01231fe1e8aca65).
-
-### proxy
-Features:
-- Support MutationId in CreateQueueProducerSession, [591d500](https://github.com/ytsaurus/ytsaurus/commit/591d500df1c7d88cfacb16079f821c6067b8faea).
-- Add the ability to configure a user limit for a specific proxy role, [14d49a0](https://github.com/ytsaurus/ytsaurus/commit/14d49a09cad2609bc23911a6899213a2b1fa5dc8).
-- Support HTTP proxies in `discover_proxies` handler, [4faac50](https://github.com/ytsaurus/ytsaurus/commit/4faac501e4a0345fd4a5ebb209673e9733e7fb3c).
-- Extend impersonation functionality in HTTP protocol. It is now allowed for all unbanned superusers, [9eee43d](https://github.com/ytsaurus/ytsaurus/commit/9eee43d28df59c4b2090aa0437ced6bf225e6a3e).
-- Add memory tracker for http user traffic, [3951df4](https://github.com/ytsaurus/ytsaurus/commit/3951df4f6b39503d8ad132a2bd1f12ccac4eec16).
-- Allow sending/reading values larger than 16MB to RPC proxy via wire protocol to/from methods dealing with static tables, [df8fb64](https://github.com/ytsaurus/ytsaurus/commit/df8fb64910e8423e444a1694391ed21ac4fa2f55).
-- Add to_lower and to_upper option to OAuth login_transformations, [0245614](https://github.com/ytsaurus/ytsaurus/commit/0245614f4647d9f409f3855c716cd920bd8f02de).
-- Support native date types in arrow parser, [ecef747](https://github.com/ytsaurus/ytsaurus/commit/ecef74702e7bf47fa56befe33254816889eb2624).
-- Preserve original column types (e.g., `timestamp`) in `web_json` format of `select_rows` responses, [52a927f](https://github.com/ytsaurus/ytsaurus/commit/52a927f16d1ac2c2a2e8b7c51654018cde8abb96).
-- Introduce heavy/light request memory tracking, [ef3501f](https://github.com/ytsaurus/ytsaurus/commit/ef3501f25a12d227c1d1f042a059d41eb677a4f1).
-- Support signature generation and validation in HTTP Proxy via Cypress public keys, [0e277d2](https://github.com/ytsaurus/ytsaurus/commit/0e277d2b95d962d3db7d5f23956ba09909b6eaaf).
-- Add `require_sync_replica` parameter in `push_queue_producer` handler, [fb69207](https://github.com/ytsaurus/ytsaurus/commit/fb692076648c3607341ed4729f399f06b8492982).
-- Run discover_versions to multiple components in parallel, [19409ec](https://github.com/ytsaurus/ytsaurus/commit/19409ec6b054d60e02fd953487f79a546cb09d9a).
-- Add a flag `create_user_if_not_exists` in config to disable new user creation during oauth authentication. Issue #930, [8470ed6](https://github.com/ytsaurus/ytsaurus/commit/8470ed63a46beb3c483c885d62a195fbfd4ac77f).
-- Add `require_password_in_authentication_commands` driver flag to allow skipping password check in authentication commands, [723db18](https://github.com/ytsaurus/ytsaurus/commit/723db18f80a3ceff00ed67d6a9cb5872b9c1ffda).
-- Add cache_key_mode to control the granularity of credential caching, [df66eb5](https://github.com/ytsaurus/ytsaurus/commit/df66eb5a00ab7d338fb0972f618ad28862a2a440).
-Fixes:
-- Fix passing mutating options in CreateQueueProducerSession in RPC proxy, [a706adb](https://github.com/ytsaurus/ytsaurus/commit/a706adbe9e7281e15c2b672ce700fb5d07879a3d).
-- Fix possible deadlock in the chunk meta cache, [7c68dbe](https://github.com/ytsaurus/ytsaurus/commit/7c68dbe45457d1254046e1d9c22c6bff55cf3138).
-- Fixing the calculation of state\_counts and type\_counts in list\_jobs, [84d7713](https://github.com/ytsaurus/ytsaurus/commit/84d7713a74b8f7c311ea523408d8d42d51eb8fa6).
-- Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [88eac20](https://github.com/ytsaurus/ytsaurus/commit/88eac20c53b28015773e0f854ac2f62ded5fcf56).
-- Send the cumulative cpu metric during the request, [0a1b5fc](https://github.com/ytsaurus/ytsaurus/commit/0a1b5fc21634c4f0283b1f8db7555bd4b3b52e85).
-- Fixing the reading of tables with date type columns in arrow format, [1a23993](https://github.com/ytsaurus/ytsaurus/commit/1a239934462e269550c103cf81b813997ce473cc).
-- Fix memory tracking per user, [35bbf61](https://github.com/ytsaurus/ytsaurus/commit/35bbf61052ea29a31cb104eb76f4843c41edd0e2).
-- Use compression thread pool for compression of streams in HTTP proxy, [4679206](https://github.com/ytsaurus/ytsaurus/commit/4679206e05a3a1b25fdb998664c561aeeac4a995).
-- Support json in arrow writer, [9f3a349](https://github.com/ytsaurus/ytsaurus/commit/9f3a34994e0a5ffe879e250540a21b9630bc5f61).
-- Default UploadTransactionTimeout is 15 seconds. Default ping period is calculated as (tx.Timeout / 2). If tx.Timeout is unknown then default transaction timeout (common for all transaction types) is used which is 30 seconds. Therefore, default upload transaction ping period is equal to default upload transaction timeout. In order to fix it a new config parameter UploadTransactionPingPeriod with sane default value is introduced, [4070994](https://github.com/ytsaurus/ytsaurus/commit/40709947fa96173772f04c18189d2bba5a24badb).
-- Add a type compatibility check by adding YT type to complex visitor in arrow parser, [efc5218](https://github.com/ytsaurus/ytsaurus/commit/efc5218792e83f23e1ce06b4e1f69847bb67c907).
-- Embed arrow writer from http proxy in arrow encoder to avoid code duplication, [99293b6](https://github.com/ytsaurus/ytsaurus/commit/99293b6cf4c9a157209d556bc8e6f128be3832e1).
-- Fix heap buffer overflow in arrow parser, [40def56](https://github.com/ytsaurus/ytsaurus/commit/40def5623bcb9880f82c9cac5a6cfe3816146db3).
-- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`), [db04463](https://github.com/ytsaurus/ytsaurus/commit/db04463b87f6e0256d8d61dcd1f453d6897151fe).
-- Add the ability to read tables with different number of columns in chunk meta in arrow format, [6210035](https://github.com/ytsaurus/ytsaurus/commit/6210035056c12e3b078f7a3e01b562030f946192).
-- Fix `push_queue_producer` input data type in driver, [ebffb74](https://github.com/ytsaurus/ytsaurus/commit/ebffb746ada4d63b768c7627e9bdee110b686cbd).
-Other:
-- Add the handler that gets the job’s trace events, [8ee855e](https://github.com/ytsaurus/ytsaurus/commit/8ee855ef01ae55a6c500d6ec6029bac3b3c8260c).
-
-### dynamic-tables
-Features:
-- Consider primary key prefix constrained by predicate in ORDER BY and use ordered execution if it is sufficient, [f8dbc00](https://github.com/ytsaurus/ytsaurus/commit/f8dbc005ba504073faed4dafd62406abd60fd85a).
-- Add bundle controller mode without spare node assignments, [51c6b39](https://github.com/ytsaurus/ytsaurus/commit/51c6b39baeeb5686636aff8f67c610f0b752d42d).
-- Allow background compaction and partition tasks to be executed within the two-level-fair-share thread pool, [55c2dfd](https://github.com/ytsaurus/ytsaurus/commit/55c2dfdd05a0529f92d384a0b1cfa0534645a000).
-- `cardinality_state` and `cardinality_merge` functions for QL, [a267e20](https://github.com/ytsaurus/ytsaurus/commit/a267e20d0c744f3d048f6f5a98f21fa6a62265ca).
-- Timestamp functions for arbitrary time zones are added to QL, [55178fe](https://github.com/ytsaurus/ytsaurus/commit/55178fe4ad5c92624f84d34268f1a0cb6b7eb72b).
-- Support RegisterChunkReplicasOnStoresUpdate for ordered tables. Reduces the number of master requests required for reading flushed chunks via tablet node API, [155fe69](https://github.com/ytsaurus/ytsaurus/commit/155fe694477bf6d59fb3c8120cb2ee17bb34c96a).
-- Casts double->(unsigned) integer now avoid undefined behaviour and function the same regardless of execution engine by clamping values and converting NaNs to zero, [8c492fa](https://github.com/ytsaurus/ytsaurus/commit/8c492fa46268add942182ea52e9ea9827af1d07c).
-- Optimized writes into tables with secondary indices under certain conditions, [4066880](https://github.com/ytsaurus/ytsaurus/commit/4066880b1752a211c0909a98a978a6238a6ceb85).
-- Enable decommission_through_extra_peers by default. This option significantly reduces downtime of tablet node maintenance, [c34ff21](https://github.com/ytsaurus/ytsaurus/commit/c34ff216c3d2e2454a282d01272f07475b6e7ec1).
-- Implemented `array_agg` function for QL, [d656eec](https://github.com/ytsaurus/ytsaurus/commit/d656eec732e41d14fe1912a27e1f48ff9f71e216).
-- Hydra changelogs may now optionally be checksummed before being sent to storage layer, [6e4a84a](https://github.com/ytsaurus/ytsaurus/commit/6e4a84a1d35cc1372939a88dbdb83cd0ab631b93).
-- Allow columns with type Any to be unfolded via indices. Their contents are checked in runtime, [d0eb7ad](https://github.com/ytsaurus/ytsaurus/commit/d0eb7ad2c0e44cd0cab9a71a524a5be96a3ca942).
-- Added poisoning of row-cache for better memory error detection, [178b76f](https://github.com/ytsaurus/ytsaurus/commit/178b76f813a9df7232aab85fea0f92a636f80b0c).
-- Use key bounds instead of legacy keys in reshard implementation, [de94ef1](https://github.com/ytsaurus/ytsaurus/commit/de94ef12f5acb131585d3fdd67bbd76b4a9f7486).
-- Smooth movement for tablets with hunks, [d5357ea](https://github.com/ytsaurus/ytsaurus/commit/d5357eaade428ed8abe2a8091d5ab04bb1bb037e).
-- Add option to decrease serialization time by serializing transaction within each lock group in each row separately, [fe90e97](https://github.com/ytsaurus/ytsaurus/commit/fe90e97c3cb519298d57dc66136426db027736a1).
-- An optimization - SELECT queries with GROUP BY and JOIN group rows BEFORE joining when possible, [75e8e64](https://github.com/ytsaurus/ytsaurus/commit/75e8e6439fdc8f8ea182dfcc2051f1e239e9801c).
-- Added "allow_async_replica" hint to table descriptors in QL, which permits fallbacks to asynchronous replicas in selects, [62019d3](https://github.com/ytsaurus/ytsaurus/commit/62019d3da906d95aa9717a909bba16690c49ebc8).
-- Add a method to return freezing or unmounting tables back to mounted state, [bbf1101](https://github.com/ytsaurus/ytsaurus/commit/bbf110130c07de7091e7f927ca5838209f1d99d7).
-- Add ability to run bundle controller without instance allocator service, [46ad173](https://github.com/ytsaurus/ytsaurus/commit/46ad173713b11b8e0cd655dd1ed0e8785a4896bd).
-- Simple subqueries for YTQL, [a7e0701](https://github.com/ytsaurus/ytsaurus/commit/a7e0701609febe6881d3eb078baf4c0af0878e73).
-- Tablet nodes are now susceptible to Query memory limit, [13b82fe](https://github.com/ytsaurus/ytsaurus/commit/13b82fe05f8a034ce588979d6077eda4e1b1c0df).
-- Introduce a protocol that allows writing to the tablet during smooth movement, [e72b84d](https://github.com/ytsaurus/ytsaurus/commit/e72b84df74d9c6c92032b94a7cda6846b34d58ee).
-- Allowed bundle controller to control Query memory limits, [c6c6de4](https://github.com/ytsaurus/ytsaurus/commit/c6c6de47a8a8f0d64668a6a219e369f5c20a73ed).
-- Timestamp-related functions in QL now support localtime and make use of lookup tables for improved performance, [265160e](https://github.com/ytsaurus/ytsaurus/commit/265160e382062e7e19673da27f0242a636b7c51f).
-- AVG function in QL supports doubles and unsigned integers now, [d597f37](https://github.com/ytsaurus/ytsaurus/commit/d597f37096f44c7cc418da5cb986e06ed4377625).
-- QL functions 'list_contains' and 'list_has_intersection' now support strongly typed composite values. 'list_contains' now also supports nulls, [aeb6b24](https://github.com/ytsaurus/ytsaurus/commit/aeb6b24220a07385ab1975b610a6af06a75ed9fc).
-- Add profiling counters in tablet nodes for `pull_queue`/`pull_queue_consumer` commands, [6aebfc1](https://github.com/ytsaurus/ytsaurus/commit/6aebfc1a758092864dae6b25177ec4339bc1c2db).
-- Explain query now supports replicated tables, [fcb3dba](https://github.com/ytsaurus/ytsaurus/commit/fcb3dbab1a50858856e5aa52977a185620bb4b56).
-- Scan format is the new default for dynamic tables, [f2ccc73](https://github.com/ytsaurus/ytsaurus/commit/f2ccc73dbd5b2883d733b16145ae16f55e7fe272).
-- Select queries now properly choose a random in-sync replica even if candidates belong to the same cluster, [efdf083](https://github.com/ytsaurus/ytsaurus/commit/efdf083a7d8cc0e7345f8b7705b87c0ec6a7ee47).
-- Added total_qrouped_row_count to QL statistics, [e37b81f](https://github.com/ytsaurus/ytsaurus/commit/e37b81f5199263dd9d15ef1116cd0be0463f8145).
-- Supported row cache in selects. Useful for joins with dictionary tables on full key, [bba767b](https://github.com/ytsaurus/ytsaurus/commit/bba767b3f8671bddb8f6aed77d0ee25eed16d056).
-Fixes:
-- Fix per-category tablet dynamic memory accounting at followers, [d147efd](https://github.com/ytsaurus/ytsaurus/commit/d147efd923a71ccad4676bf701804b94fc4b9a26).
-- Signal handler stack enlarged. Enabled memory protection for signal handler stack to avoid memory corruption due to stack overflow during signal handler execution, [7ba96aa](https://github.com/ytsaurus/ytsaurus/commit/7ba96aa4b515beedb479b14ba7c0d8e4dbc81c6e).
-- Fixed accounting of row cache memory, [bcadf28](https://github.com/ytsaurus/ytsaurus/commit/bcadf2893913a6743debc7012f83d6dd6fda75a4).
-- Bundle controller releases spare nodes on gnd clusters correctly, [907525b](https://github.com/ytsaurus/ytsaurus/commit/907525b29183b16887eac1640e05bbe09c220743).
-- Fix incorrect labels in bundle controller alerts, [4e778a7](https://github.com/ytsaurus/ytsaurus/commit/4e778a78d8dbb662d40aa9f32321b173ebef1c00).
-- Bundle controller does not fail even if some bundles are configured incorrectly, [71da9d3](https://github.com/ytsaurus/ytsaurus/commit/71da9d3918e4d70567bc458fc826ae289378094a).
-- Fixed `to_any` function - cast of `EValueType::Composite` to `EValueType::Any` now works as expected. Allowed some functions to work with both of these types, [20f22b7](https://github.com/ytsaurus/ytsaurus/commit/20f22b77cbfde756cf23ad13a3a11ecba1e586de).
-- Fixed a bug involving unfolding secondary indices that lead to crashes when query predicate contained list_contains(expr) where expr was not a reference, [61b2b4e](https://github.com/ytsaurus/ytsaurus/commit/61b2b4e40869ef7c70a5c37a90002aee4221ff15).
-- Fixed crashes in proxies when selecting from a table with a malformed computed column, [913edd3](https://github.com/ytsaurus/ytsaurus/commit/913edd308dddca0fe204cefc6269579f42b87474).
-- Fixed select_rows not waiting on locks when reading via lookup, [336ab90](https://github.com/ytsaurus/ytsaurus/commit/336ab9054e164941f8e00bb7a7a65e7f7c2d555b).
-- Fixed bad invoker choice when migrating to query thread pool, [8d93be7](https://github.com/ytsaurus/ytsaurus/commit/8d93be71145d5f1184451e482bc878d931c65562).
-- Misconfiguration of row cache no longer leads to OOM, [7db2519](https://github.com/ytsaurus/ytsaurus/commit/7db25191b60baa3b3db0a163aa6dd881a7b96a15).
-- Fixed a bug with incorrect meta size estimation in scan format which caused overzealous chunk fragmentation during compaction, [11a59e3](https://github.com/ytsaurus/ytsaurus/commit/11a59e379bb49e2ce7b4b0db975e93a08cb2b821).
-- Fixed the bug where range inference produced mishapen keys and ranges, [aa7597d](https://github.com/ytsaurus/ytsaurus/commit/aa7597d67ff43009fd8f271b95b7e275df1c0344).
-- Improved performance of timestamp\_floor\_week() function, [06a643c](https://github.com/ytsaurus/ytsaurus/commit/06a643c45e9df782755e7202a4ded36e0626e794).
-- Fixed data corruption of floating point values in dynamic tables in scan format, [8fcbf50](https://github.com/ytsaurus/ytsaurus/commit/8fcbf507d8e1f02698058c3bbec4355d8e385ce2).
-- Just noticed pdgb doesn't work for replicated tables, [cb64762](https://github.com/ytsaurus/ytsaurus/commit/cb64762aa5d4d331e1ab3f0d388d4695686ade8a).
-- Timestamp_floor_*_localtime functions did not respect non-Moscow timezones. That is now fixed, [07f30b0](https://github.com/ytsaurus/ytsaurus/commit/07f30b07c73740ff7034592765195febf7277d53).
-- Use physical chunk count instead of logical one in ordered dynamic tablet chunk lists, [96c1a7f](https://github.com/ytsaurus/ytsaurus/commit/96c1a7fbff6493e44f40476d3743255703164407).
-- Eliminate a memory leak caused by cancelled selects, [75521e1](https://github.com/ytsaurus/ytsaurus/commit/75521e1cd3e86f6f21dfef8915c85c1e6f9fac0e).
-- Join-predicate is now used in range inference for subqueries that fetch data from dictionaries, [d62d232](https://github.com/ytsaurus/ytsaurus/commit/d62d2329eed6c057e004a20eeacc29e0c9aab82b).
-- Fixed bug leading to segfaults in table with nested columns, [45cb542](https://github.com/ytsaurus/ytsaurus/commit/45cb542f8c883e7d559fee880065ddc5abde2e34).
-- bundle controller ignores faulty bundles to make progress, [dc149b2](https://github.com/ytsaurus/ytsaurus/commit/dc149b27843635d16d2416f09a21ffba8b4de702).
-Other:
-- Offload building replication card outside of main chaos slot thread. This should allow hosting large collocations of large tables inside single chaos cell, [aad9921](https://github.com/ytsaurus/ytsaurus/commit/aad9921a75ef590fef709993ee5424f9070bea02).
-
-### queue-agent
-
-Fix potential data loss in case of multiple exports per queue
-Fixes:
-- due to incorrect merging of queue export progresses, [f51f9fa](https://github.com/ytsaurus/ytsaurus/commit/f51f9fa222507243a8e7cab58b1dd8455290cd45).
-
-### scheduler/exe_nodes
-
-[non-opensource]
-Features:
-- Support setting the level of quality of service in InfiniBand networks based on the size of an operation within the module, [8687c14](https://github.com/ytsaurus/ytsaurus/commit/8687c14ad76683c018c78407761bb172c5a2c51a).
-
-### master, controller agent
-Features:
-- Add bulk insert under user transaction, [3fe8c73](https://github.com/ytsaurus/ytsaurus/commit/3fe8c7325d761b81783997b5cf7bb694ff72c8c6).
-
-### overload controller
-Features:
-- Add log drop tracker in overload controller, [8cd772d](https://github.com/ytsaurus/ytsaurus/commit/8cd772d009304ea80fa70fe9b562036c2e2e83a5).
 
 ### core
 Features:
@@ -250,49 +259,24 @@ Features:
 Fixes:
 - Overdraft of async semaphore fixes, [dcf8e97](https://github.com/ytsaurus/ytsaurus/commit/dcf8e977808fafb5ff2a36d7ec77ab0d5253e653).
 
-### map-reduce
-Features:
-- Add option for lower bound of user job CPU limit, [c4675d4](https://github.com/ytsaurus/ytsaurus/commit/c4675d4b55fd8a58c91d8626c13958e0f72f4e6c).
-- Support ability to create separate volume to run GPU check. Add ability to configure GPU checks through operation options, [438023e](https://github.com/ytsaurus/ytsaurus/commit/438023e907174c3f2907d024f8dea8900a6ca0b2).
-- Add support for NBD network disks to disk\_request, [a83d345](https://github.com/ytsaurus/ytsaurus/commit/a83d34522c977e7a712462c909fde5ab5dff6310).
-- Add various job splitter options to spec, [dbcf4f2](https://github.com/ytsaurus/ytsaurus/commit/dbcf4f2a008d182deddc13b4c20a36fcd0701531).
-- Remote operations are now allowed for everyone from any remote cluster, [5b24a57](https://github.com/ytsaurus/ytsaurus/commit/5b24a57a9755cf7cf99688d56d54c213d3bfc15e).
-- Allow to change job_count on-the-fly for vanilla tasks, [db38272](https://github.com/ytsaurus/ytsaurus/commit/db38272c1b0402ff5c192e8a1293653904a5d401).
-- Preserve job cookie for allocation in case of gang operation job restart and restart already completed jobs on incarnation switch, [e7c8ce5](https://github.com/ytsaurus/ytsaurus/commit/e7c8ce57626a7a8dd1e0b48ad0f39b2847cd5656).
-- Inroduced operation incarnation controller that restart all jobs of operation on one job terminated (useful for distributed machine learning), [fb9c7d3](https://github.com/ytsaurus/ytsaurus/commit/fb9c7d3d97563cb4e7d8d80270fe1be4739606d3).
-- Introduce job shell for CRI job environment, [6b18f2f](https://github.com/ytsaurus/ytsaurus/commit/6b18f2f3d836bc63e6e89d44dcce328a5bc2d958).
 
-### controller-agent
-Features:
-- This commit unifies the logic for slicing by compressed data size and by data weight in the unordered chunk pool. Previously, max compressed data size per job was used to slice by compressed size, and its semantics differed from that of max data weight per job, [73ab4d8](https://github.com/ytsaurus/ytsaurus/commit/73ab4d8741e49ed462fecd6f4abd4b613f1cd258).
-- Support extra jobs for gang operations. Introduce gang ranks, [d45f1f7](https://github.com/ytsaurus/ytsaurus/commit/d45f1f73d306dde623bdf432109d527c0a6fd46b).
-- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [d7861cd](https://github.com/ytsaurus/ytsaurus/commit/d7861cd3a6ad67144d7e1ec2bf508d52850ee3e8).
-- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [a2c5ef1](https://github.com/ytsaurus/ytsaurus/commit/a2c5ef13f0f305fd6cef5381dc7cd50268a28172).
-- Enhance input compressed size estimation for operations with columnar statistics, [68474e7](https://github.com/ytsaurus/ytsaurus/commit/68474e7ceba85788a169b37b56421557d26a6f8f).
-- Take into account inter cluster bandwidth usage when scheduling remote copy jobs, [e0af4fd](https://github.com/ytsaurus/ytsaurus/commit/e0af4fdbdea4fcab2561b803364f153078195223).
-- Now controller agents always fetch schema from secondary cells, and they do so using schema ID, [af00687](https://github.com/ytsaurus/ytsaurus/commit/af0068716ea05530aade3474f15e59c7b2ab9d16).
-- CAs now fetch schema from external cells by default, [b5932ab](https://github.com/ytsaurus/ytsaurus/commit/b5932ab6a734f01717bfde46812305fcef54ed81).
-Other:
-- Fix teleportation of a single chunk in unordered pool, [897ffff](https://github.com/ytsaurus/ytsaurus/commit/897ffff6c1ed4f7d21d52b3fb456ff8fa8b7023b).
 
-### dynamic-tables
 
-Tablet resource accounting (tablet count and tablet static memory) is now
-by default performed on per-bundle basis instead of per-account. This is only
-applied to newly deployed clusters. Configs of the existing clusters will
-not be modified during the update.
 
-To enable per-bundle accounting on the existing cluster, set the following
-options:
-- //sys/@config/tablet_manager/enable_tablet_resource_validation = %true
-Features:
-- - //sys/@config/security_manager/enable_tablet_resource_validation = %false, [4f78e41](https://github.com/ytsaurus/ytsaurus/commit/4f78e419a8eb11a7929028b9171c87206d35ef2f).
 
-### dynamic-tables
 
-The @resource_quota attribute for tablet cell bundles is now interned and
-Features:
-- mirrored with @resource_limits. The usage of the latter is preferable, [27ed1ef](https://github.com/ytsaurus/ytsaurus/commit/27ed1ef4516b0ee1c089bc107be5f3103365977a).
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### master, proxy
 Fixes:
