@@ -31,8 +31,8 @@ Other:
 - Take queue exports into account when trimming for replicated table and chaos replicated table queues, [c016ca9](https://github.com/ytsaurus/ytsaurus/commit/c016ca9c458fa2cc4f06b93e9ed2db009fc49a6c).
 
 #### Fixes & Optimizations:
-- Fix init_queue_agent_state in case directory already exists (occurs in k8s operator), [8aca0e2](https://github.com/ytsaurus/ytsaurus/commit/8aca0e254ac149a193f2b1e3b987271ef80e87fb).
-- Fix write_data_weight_rate for empty partitions, [3e1dd6d](https://github.com/ytsaurus/ytsaurus/commit/3e1dd6d0daa72bef4928d0a227eaa0748d2a6751).
+- Fix `init_queue_agent_state` in case directory already exists (occurs in k8s operator), [8aca0e2](https://github.com/ytsaurus/ytsaurus/commit/8aca0e254ac149a193f2b1e3b987271ef80e87fb).
+- Fix `write_data_weight_rate` for empty partitions, [3e1dd6d](https://github.com/ytsaurus/ytsaurus/commit/3e1dd6d0daa72bef4928d0a227eaa0748d2a6751).
 - Change cypress synchronizer logic such that all tables are taken into account, e.g. replicated_table_mapping table rows are checked to be correct, [8e4d941](https://github.com/ytsaurus/ytsaurus/commit/8e4d941c079e5ccfb056eac5a213f27bca6e7d86).
 - Add retry backoffs to slow down misconfigured exports, [619c7dd](https://github.com/ytsaurus/ytsaurus/commit/619c7ddfb8063b5b2068bc894328a44e961b66d6).
 - Prevent catastrophic split-brain between queue agent instances leading to orchid redirect loop by limiting the number of redirection and add retries, [39b014d](https://github.com/ytsaurus/ytsaurus/commit/39b014d2a51395b9d360772c2de1cd595e9e9a8e).
@@ -55,18 +55,18 @@ Other:
 #### Fixes & Optimizations:
 - Fix heap use after free in arrow encoder, [7bb2920](https://github.com/ytsaurus/ytsaurus/commit/7bb2920e85a1982b1c48e751fe5cb945110b4c16).
 - Optimizations in concatenate method, [0f943c5](https://github.com/ytsaurus/ytsaurus/commit/0f943c544db7d09c9a0a30b667e1eaef701121bf).
-- Changed caching options in config  of CypressUserManager for OAuthAuthenticator. Migrate to options compatible with AsyncExpiringCache ("expire\_after\_\*\_time"). Older options ("cache\_ttl", "optimistic\_cache\_ttl") are deprecated and wiil be removed in future versions, [1ecabbc](https://github.com/ytsaurus/ytsaurus/commit/1ecabbc9831fb6fd8b41b12feb5173309a70d21b).
+- Changed caching options in config  of CypressUserManager for OAuthAuthenticator. Migrate to options compatible with AsyncExpiringCache ("expire\_after\_\*\_time"). Older options ("cache\_ttl", "optimistic\_cache\_ttl") are deprecated and will be removed in future versions, [1ecabbc](https://github.com/ytsaurus/ytsaurus/commit/1ecabbc9831fb6fd8b41b12feb5173309a70d21b).
 - Fix for CVE-2023-33460: Memory leak in yajl 2.1.0 with use of yajl_tree_parse function. [f7b9064](https://github.com/ytsaurus/ytsaurus/commit/f7b9064f099d977cdfb2644f4ef11a57745049f7)
 - Fix passing mutating options in CreateQueueProducerSession in RPC proxy, [a706adb](https://github.com/ytsaurus/ytsaurus/commit/a706adbe9e7281e15c2b672ce700fb5d07879a3d).
 - Fix possible deadlock in the chunk meta cache, [7c68dbe](https://github.com/ytsaurus/ytsaurus/commit/7c68dbe45457d1254046e1d9c22c6bff55cf3138).
 - Fixing the calculation of state\_counts and type\_counts in list\_jobs, [84d7713](https://github.com/ytsaurus/ytsaurus/commit/84d7713a74b8f7c311ea523408d8d42d51eb8fa6).
 - Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [88eac20](https://github.com/ytsaurus/ytsaurus/commit/88eac20c53b28015773e0f854ac2f62ded5fcf56).
-- Send the cumulative cpu metric during the request, [0a1b5fc](https://github.com/ytsaurus/ytsaurus/commit/0a1b5fc21634c4f0283b1f8db7555bd4b3b52e85).
+- Send the cumulative CPU metric during the request, [0a1b5fc](https://github.com/ytsaurus/ytsaurus/commit/0a1b5fc21634c4f0283b1f8db7555bd4b3b52e85).
 - Fixing the reading of tables with date type columns in arrow format, [1a23993](https://github.com/ytsaurus/ytsaurus/commit/1a239934462e269550c103cf81b813997ce473cc).
 - Fix memory tracking per user, [35bbf61](https://github.com/ytsaurus/ytsaurus/commit/35bbf61052ea29a31cb104eb76f4843c41edd0e2).
 - Use compression thread pool for compression of streams in HTTP proxy, [4679206](https://github.com/ytsaurus/ytsaurus/commit/4679206e05a3a1b25fdb998664c561aeeac4a995).
-- Support json in arrow writer, [9f3a349](https://github.com/ytsaurus/ytsaurus/commit/9f3a34994e0a5ffe879e250540a21b9630bc5f61).
-- If there is no enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`), [db04463](https://github.com/ytsaurus/ytsaurus/commit/db04463b87f6e0256d8d61dcd1f453d6897151fe).
+- Support JSON in arrow writer, [9f3a349](https://github.com/ytsaurus/ytsaurus/commit/9f3a34994e0a5ffe879e250540a21b9630bc5f61).
+- If there is not enough memory to handle RPC responses, retryable error (`Unavailable`) will be returned (instead of non-retryable error `*MemoryPressure`), [db04463](https://github.com/ytsaurus/ytsaurus/commit/db04463b87f6e0256d8d61dcd1f453d6897151fe).
 - Add the ability to read tables with different number of columns in chunk meta in arrow format, [6210035](https://github.com/ytsaurus/ytsaurus/commit/6210035056c12e3b078f7a3e01b562030f946192).
 - Make HTTP proxy work when master in read-only mode, [ccb0228](https://github.com/ytsaurus/ytsaurus/commit/ccb0228011eb203b079e1c544ea984dd5123712d).
 - Introduce get_current_user method in rpc and http proxies, [ab3f903](https://github.com/ytsaurus/ytsaurus/commit/ab3f903e5708a0998ff565e6f25fd4ea95e8b7fb).
@@ -82,7 +82,7 @@ Other:
 - `cardinality_state` and `cardinality_merge` functions for QL, [a267e20](https://github.com/ytsaurus/ytsaurus/commit/a267e20d0c744f3d048f6f5a98f21fa6a62265ca).
 - Timestamp functions for arbitrary time zones are added to QL, [55178fe](https://github.com/ytsaurus/ytsaurus/commit/55178fe4ad5c92624f84d34268f1a0cb6b7eb72b).
 - Support RegisterChunkReplicasOnStoresUpdate for ordered tables. Reduces the number of master requests required for reading flushed chunks via tablet node API, [155fe69](https://github.com/ytsaurus/ytsaurus/commit/155fe694477bf6d59fb3c8120cb2ee17bb34c96a).
-- Casts double->(unsigned) integer now avoid undefined behaviour and function the same regardless of execution engine by clamping values and converting NaNs to zero, [8c492fa](https://github.com/ytsaurus/ytsaurus/commit/8c492fa46268add942182ea52e9ea9827af1d07c).
+- Casts double->(unsigned) integer now avoid undefined behavior and function the same regardless of execution engine by clamping values and converting NaNs to zero, [8c492fa](https://github.com/ytsaurus/ytsaurus/commit/8c492fa46268add942182ea52e9ea9827af1d07c).
 - Optimized writes into tables with secondary indices under certain conditions, [4066880](https://github.com/ytsaurus/ytsaurus/commit/4066880b1752a211c0909a98a978a6238a6ceb85).
 - Enable decommission_through_extra_peers by default. This option significantly reduces downtime of tablet node maintenance, [c34ff21](https://github.com/ytsaurus/ytsaurus/commit/c34ff216c3d2e2454a282d01272f07475b6e7ec1).
 - Implemented `array_agg` function for QL, [d656eec](https://github.com/ytsaurus/ytsaurus/commit/d656eec732e41d14fe1912a27e1f48ff9f71e216).
@@ -135,7 +135,7 @@ Other:
 - Join-predicate is now used in range inference for subqueries that fetch data from dictionaries, [d62d232](https://github.com/ytsaurus/ytsaurus/commit/d62d2329eed6c057e004a20eeacc29e0c9aab82b).
 - Fixed bug leading to segfaults in table with nested columns, [45cb542](https://github.com/ytsaurus/ytsaurus/commit/45cb542f8c883e7d559fee880065ddc5abde2e34).
 - bundle controller ignores faulty bundles to make progress, [dc149b2](https://github.com/ytsaurus/ytsaurus/commit/dc149b27843635d16d2416f09a21ffba8b4de702).
-- Fixed incompatability of AVG function in QL for the following case
+- Fixed incompatibility of AVG function in QL for the following case
 1. old tablet nodes
 2. new proxies
 3. zero non-null aggregated values, [ef7e062](https://github.com/ytsaurus/ytsaurus/commit/ef7e062df0da5dad3efe10f6a099208aabb9da2d).
@@ -155,8 +155,8 @@ Fixes:
 - Remote operations are now allowed for everyone from any remote cluster, [5b24a57](https://github.com/ytsaurus/ytsaurus/commit/5b24a57a9755cf7cf99688d56d54c213d3bfc15e).
 - This commit unifies the logic for slicing by compressed data size and by data weight in the unordered chunk pool. Previously, max compressed data size per job was used to slice by compressed size, and its semantics differed from that of max data weight per job, [73ab4d8](https://github.com/ytsaurus/ytsaurus/commit/73ab4d8741e49ed462fecd6f4abd4b613f1cd258).
 - Support extra jobs for gang operations. Introduce gang ranks, [d45f1f7](https://github.com/ytsaurus/ytsaurus/commit/d45f1f73d306dde623bdf432109d527c0a6fd46b).
-- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [d7861cd](https://github.com/ytsaurus/ytsaurus/commit/d7861cd3a6ad67144d7e1ec2bf508d52850ee3e8).
-- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for cpu intensive or gpu jobs to prevent job abort on interruption, [a2c5ef1](https://github.com/ytsaurus/ytsaurus/commit/a2c5ef13f0f305fd6cef5381dc7cd50268a28172).
+- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for CPU intensive or GPU jobs to prevent job abort on interruption, [d7861cd](https://github.com/ytsaurus/ytsaurus/commit/d7861cd3a6ad67144d7e1ec2bf508d52850ee3e8).
+- Add new delivery fenced connection that works on vanilla linux kernel. It may be used for CPU intensive or GPU jobs to prevent job abort on interruption, [a2c5ef1](https://github.com/ytsaurus/ytsaurus/commit/a2c5ef13f0f305fd6cef5381dc7cd50268a28172).
 - Enhance input compressed size estimation for operations with columnar statistics, [68474e7](https://github.com/ytsaurus/ytsaurus/commit/68474e7ceba85788a169b37b56421557d26a6f8f).
 - CAs now fetch schema from external cells by default, [b5932ab](https://github.com/ytsaurus/ytsaurus/commit/b5932ab6a734f01717bfde46812305fcef54ed81).
 - Exec node can not start multiple jobs in one allocation if told so by the spec option. Note that this feature must also be enabled in exec node's dynamic config to work, [ee037ac](https://github.com/ytsaurus/ytsaurus/commit/ee037ac8352969e6a43c3d087573e986e1937032).
@@ -169,7 +169,7 @@ Fixes:
 
 ### Master Server
 #### New Features & Changes:
-- Better compact table schema & yson schema caching, [daa610b](https://github.com/ytsaurus/ytsaurus/commit/daa610b99832be971a70298f9687e6557b1c3139).
+- Better compact table schema & YSON schema caching, [daa610b](https://github.com/ytsaurus/ytsaurus/commit/daa610b99832be971a70298f9687e6557b1c3139).
 - Introduced hard limit for //sys/chunks. It can be configured using "virtual_chunk_map_read_result_limit", [61eb1f5](https://github.com/ytsaurus/ytsaurus/commit/61eb1f5af55f3ac4857a32972116be9b7569360f).
 - Continuing the process of list nodes deprecation. Now master will produce an alert after loading if a list node is present in snapshot. This can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and remove or replace all remaining list nodes. You can read how to do it and our reasoning for deprecating this type in a blog post. (We should probably write a blog post first), [33e7683](https://github.com/ytsaurus/ytsaurus/commit/33e7683503a513f5eff031f4905149702758d08c).
 - Read requests to external attributes (typically served at secondary cells) are now annotated with proper user identity, [49fd63b](https://github.com/ytsaurus/ytsaurus/commit/49fd63bbd6d97e3ba54ee2971e1bd76d1092058f).
@@ -184,23 +184,23 @@ Fixes:
 - Enables users to authenticate with their aliases. This is a preliminary compatibility step towards migrating system users to a new naming scheme (e.g. `job` -> `yt-job`), [b52bbb5](https://github.com/ytsaurus/ytsaurus/commit/b52bbb5ffc4ff917d26b87559700f8601cdb93ec).
 
 #### Fixes & Optimizations:
-- Stop generating mutation ID for read requests. Since mutation ID is considered as part of request message generating unique mutation ID for every requests breaks object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
-- Fix ids for some builtin users that were introduced in 25.2, [3750277](https://github.com/ytsaurus/ytsaurus/commit/37502779649768fed4cd392ff7e8f02805f13bb1).
+- Stop generating mutation IDs for read requests. Since mutation ID is considered part of the request message, generating a unique mutation ID for every request breaks the object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
+- Fix IDs for some builtin users that were introduced in 25.2, [3750277](https://github.com/ytsaurus/ytsaurus/commit/37502779649768fed4cd392ff7e8f02805f13bb1).
 - Replace TCompactTableSchema with TCompactTableSchemaPtr in table schema caches, [5e38c89](https://github.com/ytsaurus/ytsaurus/commit/5e38c89a64d6792121c17f0aea28267b8a8a4ff0).
 - Use persistent response keeper for commit/abort ypress transaction, [b6da7ab](https://github.com/ytsaurus/ytsaurus/commit/b6da7abb213c375607680cec4de2bc4cfaca5cc9).
-- Fix core in HydraUpdateMasterCellChunkStatistics when ChunkScanExecutor\_ makes more than one call of OnChunkScan before actual execution of commited HydraUpdateMasterCellChunkStatistics mutation, [0c2d095](https://github.com/ytsaurus/ytsaurus/commit/0c2d095bd4159c11139085e4a4e1c9b89c1262d7).
+- Fix crash in HydraUpdateMasterCellChunkStatistics when ChunkScanExecutor\_ makes more than one call of OnChunkScan before actual execution of committed HydraUpdateMasterCellChunkStatistics mutation, [0c2d095](https://github.com/ytsaurus/ytsaurus/commit/0c2d095bd4159c11139085e4a4e1c9b89c1262d7).
 - Fix snapshot divergence in Cypress proxy tracker, [1ff5684](https://github.com/ytsaurus/ytsaurus/commit/1ff5684045afb23fa02de9dfe24897916773af43).
-- Fix "list node creation is forbidden" error when setting list to attribute of unexisting node, [bca5761](https://github.com/ytsaurus/ytsaurus/commit/bca5761ce7fbc723553633961f16f06af41b348b).
+- Fix "list node creation is forbidden" error when setting list to attribute of nonexistent node, [bca5761](https://github.com/ytsaurus/ytsaurus/commit/bca5761ce7fbc723553633961f16f06af41b348b).
 - Removed full broadcast from DoGetMulticellOwningNodes, [75a99bd](https://github.com/ytsaurus/ytsaurus/commit/75a99bd4d499ac660d031e93520bead4ec8cd5d0).
-- Access to exired cached table schema fix in TCompactTableSchema, [a867618](https://github.com/ytsaurus/ytsaurus/commit/a867618f451fa72293377ef5d08e55a2c9518236).
+- Access to expired cached table schema fix in TCompactTableSchema, [a867618](https://github.com/ytsaurus/ytsaurus/commit/a867618f451fa72293377ef5d08e55a2c9518236).
 - Fixed an issue when a node could be missing some inherited attributes, if it was created with the "force" flag and overwrote another node, [86d07f9](https://github.com/ytsaurus/ytsaurus/commit/86d07f9894a3c3f98a5631b64cc7ed1145057776).
-- Fix of validation revisions paths differ from execution paths, [f39e9e8](https://github.com/ytsaurus/ytsaurus/commit/f39e9e8718b08a86cf2eec60faff37f2e1eb485f).
+- Fix validation when revision paths differ from execution paths, [f39e9e8](https://github.com/ytsaurus/ytsaurus/commit/f39e9e8718b08a86cf2eec60faff37f2e1eb485f).
 - Forbid users create tables that are indices to themselves, [f6404a8](https://github.com/ytsaurus/ytsaurus/commit/f6404a8c9be898caea87a29ef7bd618221f9b183).
 - Fixed creation of secondary indices beyond portal, [96ad84e](https://github.com/ytsaurus/ytsaurus/commit/96ad84e8567a5a017c4e73f1c4dbb3e271f21b1a).
 - Drop chunk merger compats, [675d6b8](https://github.com/ytsaurus/ytsaurus/commit/675d6b8839e44677d2952c141c58fa43b0bc0268).
 - Fix careful chunk requisition update in chunk merger, [996e11c](https://github.com/ytsaurus/ytsaurus/commit/996e11c7c05ea48caa519665cdb6a4a9a8a9ef99).
 - Prohibit to revoke chunk\_host from cells with chunks & cypress\_node\_host from cells with portals, [5d802d7](https://github.com/ytsaurus/ytsaurus/commit/5d802d75f50c35fdf5e47b891cded0adb1b273ec).
-- Fix of validation revisions paths differ from execution paths, [1663a23](https://github.com/ytsaurus/ytsaurus/commit/1663a2392a39e5f7a6ca8047145c8f031bfed64a).
+- Fix validation when revision paths differ from execution paths, [1663a23](https://github.com/ytsaurus/ytsaurus/commit/1663a2392a39e5f7a6ca8047145c8f031bfed64a).
 - Added restriction to validate as prerequisites only mirrored cypress txs, [c5b00fa](https://github.com/ytsaurus/ytsaurus/commit/c5b00fa10a691d13c924428da75a8a93638e9e31).
 - Fix statistics check while master removal, [b558b10](https://github.com/ytsaurus/ytsaurus/commit/b558b10581fe97ec9a9ef119be7424fec0ba65d5).
 - Fix processing job heartbeat on not registered new cell, [4733cbb](https://github.com/ytsaurus/ytsaurus/commit/4733cbbcafd2cf4b73d59ae80938353664b0fefd).
@@ -216,7 +216,7 @@ Fixes:
 - Fix row comparison in shallow merge validation, so that it does not fail the job, [404a790](https://github.com/ytsaurus/ytsaurus/commit/404a790b962ee26f1a4c2085d5bfc8b223ff6199).
 - Added clear of pending restart containers, [1f0d9f7](https://github.com/ytsaurus/ytsaurus/commit/1f0d9f7bccc8faae5302f68e32589f1d1a963068).
 - Fix crash on reading `@local_scan_flags` attribute, [d8743cb](https://github.com/ytsaurus/ytsaurus/commit/d8743cbae113dc99a3c53612f253e45c8eab4b08).
-- Non-deterministic order of YSON struct field loading leads leads to non-deterministic error in case of absence of two or more required fields. Since error message is a part of response for master mutation this could lead to "state hashes differ" alert on master, [d907ada](https://github.com/ytsaurus/ytsaurus/commit/d907ada9984b6b711e4d5dd02d36d9e333df5dbb).
+- Non-deterministic order of YSON struct field loading leads to non-deterministic error in case of absence of two or more required fields. Since error message is a part of response for master mutation this could lead to "state hashes differ" alert on master, [d907ada](https://github.com/ytsaurus/ytsaurus/commit/d907ada9984b6b711e4d5dd02d36d9e333df5dbb).
 - Fix handling TAttributeFilter, [488b343](https://github.com/ytsaurus/ytsaurus/commit/488b34393bb091a92befc8f6e4a6bc700da0d670).
 - Fixed lock for concatenation with append mode, [c1f5c7e](https://github.com/ytsaurus/ytsaurus/commit/c1f5c7ed4454d1637303ad5ae4843b25ca611e04).
 - Fix imaginary chunk locations compat, [f591951](https://github.com/ytsaurus/ytsaurus/commit/f591951182e9555c7ca58173ec14a75e7b6d41a7).
@@ -239,10 +239,10 @@ Fixes:
 - Fix `yt.exec_node.rpc_proxy_in_job_proxy_count` metric, add `host` label, [416d8bf](https://github.com/ytsaurus/ytsaurus/commit/416d8bf1c4c3be290f522d3472e80e7a0ca3f020).
 - Add config for master cell directory synchronizer into cluster node dynamic config, [d049363](https://github.com/ytsaurus/ytsaurus/commit/d04936326ce00b11022cb5d029b4094c818dfcbd).
 - Fixed start of node heartbeats before actual registration, [58e442b](https://github.com/ytsaurus/ytsaurus/commit/58e442baa20350412949b31072a9f8aa1585d4b3).
-- Fix core in meta aggregated writer on corrupted chunks, [5653dfb](https://github.com/ytsaurus/ytsaurus/commit/5653dfbae6192331c3312fbe0e8cc714ae3e7c2e).
-- Reusal of node lease transaction during reregistration, [d0eb92b](https://github.com/ytsaurus/ytsaurus/commit/d0eb92b986f8993e7c8b223bc85e3ffb73e5059f).
-- Stop aborting node lease transaction when reregister, [6da69bd](https://github.com/ytsaurus/ytsaurus/commit/6da69bd2b67e34e99d360d91200bb1f262b8a99f).
-- Fixed core of node disconnecting while starting heartbeat report, [66efd89](https://github.com/ytsaurus/ytsaurus/commit/66efd898cb7ffb68b263498ffae7d29952204aa9).
+- Fix crash in meta aggregated writer on corrupted chunks, [5653dfb](https://github.com/ytsaurus/ytsaurus/commit/5653dfbae6192331c3312fbe0e8cc714ae3e7c2e).
+- Reusal of node lease transaction during re-registration, [d0eb92b](https://github.com/ytsaurus/ytsaurus/commit/d0eb92b986f8993e7c8b223bc85e3ffb73e5059f).
+- Stop aborting node lease transaction when re-register, [6da69bd](https://github.com/ytsaurus/ytsaurus/commit/6da69bd2b67e34e99d360d91200bb1f262b8a99f).
+- Fixed crash of node disconnecting while starting heartbeat report, [66efd89](https://github.com/ytsaurus/ytsaurus/commit/66efd898cb7ffb68b263498ffae7d29952204aa9).
 - Tablet nodes used to not validate erasure coding. This is now fixed, [ae194de](https://github.com/ytsaurus/ytsaurus/commit/ae194deef92ab585ae2b75b94404530e3aa32891).
 - Data nodes used to not validate block checksums before writing them on disk. This is now fixed, [f9cf7c0](https://github.com/ytsaurus/ytsaurus/commit/f9cf7c0be08354dcd77adab575fa7447e64a1e40).
 - Fix UB in chunked memory pool, [ec99700](https://github.com/ytsaurus/ytsaurus/commit/ec997008c02ff7b9e934698512d07fcfd5778690).
@@ -250,6 +250,3 @@ Fixes:
 - Fix a bug in RPC service where a heavy request which had been queued would use propagating storage (e.g. a trace context) from another request, [7745b84](https://github.com/ytsaurus/ytsaurus/commit/7745b84081672cfbe5ccd8c2f50498a44081ba3f).
 - Improved tracking of memory used for row cache, [122fd89](https://github.com/ytsaurus/ytsaurus/commit/122fd89ce22e6eb1f6cb48672463a0c264af9069).
 - Store 64-bit counters for histogram buckets, [94fe6d3](https://github.com/ytsaurus/ytsaurus/commit/94fe6d36acebe32f2609ff1b7be7547dbeeaa446).
-
-
-
