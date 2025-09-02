@@ -176,9 +176,7 @@ Fixes:
 - Add per chunk replicas throttling of data node heartbeat processings, [5ca5f62](https://github.com/ytsaurus/ytsaurus/commit/5ca5f62d7a1250897c44ae32c00caa391083274b).
 - Default optimize_for is now configurable for static and dynamic tables, [9e5d4a8](https://github.com/ytsaurus/ytsaurus/commit/9e5d4a8c66c3956bf7d9a2d30a7266590294778e).
 - More information about secondary indices is included in table's attributes, [cd9ebbe](https://github.com/ytsaurus/ytsaurus/commit/cd9ebbe551ac93b6e93e585e598db354cbfd1d16).
-- Introduce prerequisite transactions for read & write requests in Sequoia, [cdad63a](https://github.com/ytsaurus/ytsaurus/commit/cdad63afe34631dbf054d999dbf3b477c092329d).
 - Introduce TCompactTableSchema, that holds wire protobuf schema representation and lighter than TTableSchema, [666861a](https://github.com/ytsaurus/ytsaurus/commit/666861ab1251db2d645bfc5120564bf49266381e).
-- Drop `EnableExtraRefExportedObjects` in transaction server, [1f6a4ca](https://github.com/ytsaurus/ytsaurus/commit/1f6a4cac4292f7fbc3417a66c098889e96d8cdca).
 - Add bulk insert under user transaction, [3fe8c73](https://github.com/ytsaurus/ytsaurus/commit/3fe8c7325d761b81783997b5cf7bb694ff72c8c6).
 - Move operation locking output dynamic tables from controller to native protocol, [9ac2870](https://github.com/ytsaurus/ytsaurus/commit/9ac2870a4835ec47a67dffc185d57c741e5255b4).
 - Enables users to authenticate with their aliases. This is a preliminary compatibility step towards migrating system users to a new naming scheme (e.g. `job` -> `yt-job`), [b52bbb5](https://github.com/ytsaurus/ytsaurus/commit/b52bbb5ffc4ff917d26b87559700f8601cdb93ec).
@@ -186,22 +184,17 @@ Fixes:
 #### Fixes & Optimizations:
 - Stop generating mutation IDs for read requests. Since mutation ID is considered part of the request message, generating a unique mutation ID for every request breaks the object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
 - Fix IDs for some builtin users that were introduced in 25.2, [3750277](https://github.com/ytsaurus/ytsaurus/commit/37502779649768fed4cd392ff7e8f02805f13bb1).
-- Replace TCompactTableSchema with TCompactTableSchemaPtr in table schema caches, [5e38c89](https://github.com/ytsaurus/ytsaurus/commit/5e38c89a64d6792121c17f0aea28267b8a8a4ff0).
-- Use persistent response keeper for commit/abort ypress transaction, [b6da7ab](https://github.com/ytsaurus/ytsaurus/commit/b6da7abb213c375607680cec4de2bc4cfaca5cc9).
+- Use persistent response keeper for commit/abort requests for Cypress transactions, [b6da7ab](https://github.com/ytsaurus/ytsaurus/commit/b6da7abb213c375607680cec4de2bc4cfaca5cc9).
 - Fix crash in HydraUpdateMasterCellChunkStatistics when ChunkScanExecutor\_ makes more than one call of OnChunkScan before actual execution of committed HydraUpdateMasterCellChunkStatistics mutation, [0c2d095](https://github.com/ytsaurus/ytsaurus/commit/0c2d095bd4159c11139085e4a4e1c9b89c1262d7).
 - Fix snapshot divergence in Cypress proxy tracker, [1ff5684](https://github.com/ytsaurus/ytsaurus/commit/1ff5684045afb23fa02de9dfe24897916773af43).
 - Fix "list node creation is forbidden" error when setting list to attribute of nonexistent node, [bca5761](https://github.com/ytsaurus/ytsaurus/commit/bca5761ce7fbc723553633961f16f06af41b348b).
 - Removed full broadcast from DoGetMulticellOwningNodes, [75a99bd](https://github.com/ytsaurus/ytsaurus/commit/75a99bd4d499ac660d031e93520bead4ec8cd5d0).
-- Access to expired cached table schema fix in TCompactTableSchema, [a867618](https://github.com/ytsaurus/ytsaurus/commit/a867618f451fa72293377ef5d08e55a2c9518236).
 - Fixed an issue when a node could be missing some inherited attributes, if it was created with the "force" flag and overwrote another node, [86d07f9](https://github.com/ytsaurus/ytsaurus/commit/86d07f9894a3c3f98a5631b64cc7ed1145057776).
-- Fix validation when revision paths differ from execution paths, [f39e9e8](https://github.com/ytsaurus/ytsaurus/commit/f39e9e8718b08a86cf2eec60faff37f2e1eb485f).
-- Forbid users create tables that are indices to themselves, [f6404a8](https://github.com/ytsaurus/ytsaurus/commit/f6404a8c9be898caea87a29ef7bd618221f9b183).
-- Fixed creation of secondary indices beyond portal, [96ad84e](https://github.com/ytsaurus/ytsaurus/commit/96ad84e8567a5a017c4e73f1c4dbb3e271f21b1a).
-- Drop chunk merger compats, [675d6b8](https://github.com/ytsaurus/ytsaurus/commit/675d6b8839e44677d2952c141c58fa43b0bc0268).
+- Fix validation when revision paths differ from execution paths, [f39e9e8](https://github.com/ytsaurus/ytsaurus/commit/f39e9e8718b08a86cf2eec60faff37f2e1eb485f), [1663a23](https://github.com/ytsaurus/ytsaurus/commit/1663a2392a39e5f7a6ca8047145c8f031bfed64a).
+- Forbid the creation of tables that are indices to themselves, [f6404a8](https://github.com/ytsaurus/ytsaurus/commit/f6404a8c9be898caea87a29ef7bd618221f9b183).
+- Fix the creation of secondary indices beyond portal, [96ad84e](https://github.com/ytsaurus/ytsaurus/commit/96ad84e8567a5a017c4e73f1c4dbb3e271f21b1a).
 - Fix careful chunk requisition update in chunk merger, [996e11c](https://github.com/ytsaurus/ytsaurus/commit/996e11c7c05ea48caa519665cdb6a4a9a8a9ef99).
-- Prohibit to revoke chunk\_host from cells with chunks & cypress\_node\_host from cells with portals, [5d802d7](https://github.com/ytsaurus/ytsaurus/commit/5d802d75f50c35fdf5e47b891cded0adb1b273ec).
-- Fix validation when revision paths differ from execution paths, [1663a23](https://github.com/ytsaurus/ytsaurus/commit/1663a2392a39e5f7a6ca8047145c8f031bfed64a).
-- Added restriction to validate as prerequisites only mirrored cypress txs, [c5b00fa](https://github.com/ytsaurus/ytsaurus/commit/c5b00fa10a691d13c924428da75a8a93638e9e31).
+- Prohibit to revoke `chunk_host` role from cells with chunks & `cypress_node_host` from cells with portals, [5d802d7](https://github.com/ytsaurus/ytsaurus/commit/5d802d75f50c35fdf5e47b891cded0adb1b273ec).
 - Fix statistics check while master removal, [b558b10](https://github.com/ytsaurus/ytsaurus/commit/b558b10581fe97ec9a9ef119be7424fec0ba65d5).
 - Fix processing job heartbeat on not registered new cell, [4733cbb](https://github.com/ytsaurus/ytsaurus/commit/4733cbbcafd2cf4b73d59ae80938353664b0fefd).
 - Secondary indices being dropped during copy/move is made explicit and requires a flag to complete, [0668453](https://github.com/ytsaurus/ytsaurus/commit/06684533f35295172063265d697ac37afe61b02f).
@@ -210,8 +203,8 @@ Fixes:
 - Fix nullptr dereference in HydraCreateForeignObject, [a30d422](https://github.com/ytsaurus/ytsaurus/commit/a30d422999fe9224c1bcd678b4f5aeb3a1160cd5).
 - Drop legacy zookeper shard, [558b7b5](https://github.com/ytsaurus/ytsaurus/commit/558b7b5fac04c1bb6c99a7132e4ddc115e9cf0dc).
 - Fix of change of master cell reliability status for exec node, [4e9becf](https://github.com/ytsaurus/ytsaurus/commit/4e9becf2dc2992ad8a714dcdcf404f1ba40758bf).
-- Fix for race between tx coordinator tx commit & cell with exported object unref exported object, [5b72aad](https://github.com/ytsaurus/ytsaurus/commit/5b72aad7cafe1f0b44dd76acced1a52ecd4e7264).
-- It wasn't a dangerous bug, but it produced false alert, [8a80023](https://github.com/ytsaurus/ytsaurus/commit/8a80023a50661a42abba895aacda70d118adf845).
+- Fix the race between tx coordinator committing a transaction and a cell with an exported object unreferencing said object, [5b72aad](https://github.com/ytsaurus/ytsaurus/commit/5b72aad7cafe1f0b44dd76acced1a52ecd4e7264).
+- Fix manual Cypress node merging for Scheduler transactions, [8a80023](https://github.com/ytsaurus/ytsaurus/commit/8a80023a50661a42abba895aacda70d118adf845).
 - Fix master crash on setting YSON dictionary with duplicated keys into custom attribute, [867354b](https://github.com/ytsaurus/ytsaurus/commit/867354bffa92a4a9991d360c770e1219c4c12f81).
 - Fix row comparison in shallow merge validation, so that it does not fail the job, [404a790](https://github.com/ytsaurus/ytsaurus/commit/404a790b962ee26f1a4c2085d5bfc8b223ff6199).
 - Added clear of pending restart containers, [1f0d9f7](https://github.com/ytsaurus/ytsaurus/commit/1f0d9f7bccc8faae5302f68e32589f1d1a963068).
