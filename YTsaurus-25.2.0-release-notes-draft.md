@@ -3,7 +3,7 @@ YTsaurus 25.2.0 release notes:
 _To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.22.0) the k8s-operator to version 0.22.0._ (TODO: поправить ссылку и версию)
 
 ## Significant changes
-We are continuing the deprecation of `list_node`. Master-servers will now produce an alert after loading a snapshot if it contains a list node. This behaviour can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and removing or replacing all remaining list nodes. Failure to do so will result in master-server not starting in the next major update. With this release, we've bundled the script that should help you migrate in the vast majority of cases. You can find it at `yt/yt/scripts/master/replace_list_nodes`. We've published a blog post explaining our reasoning for deprecating this type and suggesting other migration methods.
+We are continuing the deprecation of `list_node`. Master-servers will now issue an alert-level log message after loading a snapshot if it contains a list node. This behaviour can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and removing or replacing all remaining list nodes. Failure to do so will result in master-server not starting in the next major update. With this release, we've bundled a script that should help you migrate in the vast majority of cases. You can find it at `yt/yt/scripts/master/replace_list_nodes`. We've published a blog post explaining our reasoning for deprecating this type and suggesting other migration methods.
 !!(TODO: Add a link to the blogpost!)!!
 
 
