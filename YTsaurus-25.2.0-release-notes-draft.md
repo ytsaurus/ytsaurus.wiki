@@ -3,6 +3,9 @@ YTsaurus 25.2.0 release notes:
 _To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.22.0) the k8s-operator to version 0.22.0._ (TODO: поправить ссылку и версию)
 
 ## Significant changes
+We are continuing the deprecation of `list_node`. Master-servers will now produce an alert after loading a snapshot if it contains a list node. This behaviour can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and removing or replacing all remaining list nodes. Failure to do so will result in master-server not starting in the next major update. With this release, we've bundled the script that should help you migrate in the vast majority of cases. You can find it at `yt/yt/scripts/master/replace_list_nodes`. We've published a blog post explaining our reasoning for deprecating this type and suggesting other migration methods.
+!!(TODO: Add a link to the blogpost!)!!
+
 
 ---
 ## Full changelog
@@ -169,23 +172,22 @@ Fixes:
 
 ### Master Server
 #### New Features & Changes:
-- Better compact table schema & YSON schema caching, [daa610b](https://github.com/ytsaurus/ytsaurus/commit/daa610b99832be971a70298f9687e6557b1c3139).
-- Introduced hard limit for //sys/chunks. It can be configured using "virtual_chunk_map_read_result_limit", [61eb1f5](https://github.com/ytsaurus/ytsaurus/commit/61eb1f5af55f3ac4857a32972116be9b7569360f).
-- Continuing the process of list nodes deprecation. Now master will produce an alert after loading if a list node is present in snapshot. This can be turned off using `alert_on_list_node_load` option. Please consider switching to other types and remove or replace all remaining list nodes. You can read how to do it and our reasoning for deprecating this type in a blog post. (We should probably write a blog post first), [33e7683](https://github.com/ytsaurus/ytsaurus/commit/33e7683503a513f5eff031f4905149702758d08c).
-- Read requests to external attributes (typically served at secondary cells) are now annotated with proper user identity, [49fd63b](https://github.com/ytsaurus/ytsaurus/commit/49fd63bbd6d97e3ba54ee2971e1bd76d1092058f).
-- Add per chunk replicas throttling of data node heartbeat processings, [5ca5f62](https://github.com/ytsaurus/ytsaurus/commit/5ca5f62d7a1250897c44ae32c00caa391083274b).
-- Default optimize_for is now configurable for static and dynamic tables, [9e5d4a8](https://github.com/ytsaurus/ytsaurus/commit/9e5d4a8c66c3956bf7d9a2d30a7266590294778e).
-- More information about secondary indices is included in table's attributes, [cd9ebbe](https://github.com/ytsaurus/ytsaurus/commit/cd9ebbe551ac93b6e93e585e598db354cbfd1d16).
-- Introduce TCompactTableSchema, that holds wire protobuf schema representation and lighter than TTableSchema, [666861a](https://github.com/ytsaurus/ytsaurus/commit/666861ab1251db2d645bfc5120564bf49266381e).
-- Add bulk insert under user transaction, [3fe8c73](https://github.com/ytsaurus/ytsaurus/commit/3fe8c7325d761b81783997b5cf7bb694ff72c8c6).
-- Move operation locking output dynamic tables from controller to native protocol, [9ac2870](https://github.com/ytsaurus/ytsaurus/commit/9ac2870a4835ec47a67dffc185d57c741e5255b4).
-- Enables users to authenticate with their aliases. This is a preliminary compatibility step towards migrating system users to a new naming scheme (e.g. `job` -> `yt-job`), [b52bbb5](https://github.com/ytsaurus/ytsaurus/commit/b52bbb5ffc4ff917d26b87559700f8601cdb93ec).
+- Support bulk insert under a user transaction, [3fe8c73](https://github.com/ytsaurus/ytsaurus/commit/3fe8c7325d761b81783997b5cf7bb694ff72c8c6).
+- Make the default optimize_for configurable for static and dynamic tables, [9e5d4a8](https://github.com/ytsaurus/ytsaurus/commit/9e5d4a8c66c3956bf7d9a2d30a7266590294778e).
+- Introduce TCompactTableSchema, which holds the wire protobuf schema representation and consumes less memory than TTableSchema, [666861a](https://github.com/ytsaurus/ytsaurus/commit/666861ab1251db2d645bfc5120564bf49266381e).
+- Introduce a hard limit on the response size for read requests to `//sys/chunks`. Configure via `virtual_chunk_map_read_result_limit`. Previously, accessing this virtual map could crash the master server due to excessive creation of fibers and subsequent memory allocation. This is a temporary mitigation while we work on a better fix, [61eb1f5](https://github.com/ytsaurus/ytsaurus/commit/61eb1f5af55f3ac4857a32972116be9b7569360f).
+- Allow users to authenticate with their aliases. This is a preliminary compatibility step toward migrating system users to a new naming scheme (e.g. `job` -> `yt-job`), [b52bbb5](https://github.com/ytsaurus/ytsaurus/commit/b52bbb5ffc4ff917d26b87559700f8601cdb93ec).
+- Annotate read requests to external attributes (typically served at secondary cells) with the proper user identity, [49fd63b](https://github.com/ytsaurus/ytsaurus/commit/49fd63bbd6d97e3ba54ee2971e1bd76d1092058f).
+- Add per-chunk replica throttling of data node heartbeat processing, [5ca5f62](https://github.com/ytsaurus/ytsaurus/commit/5ca5f62d7a1250897c44ae32c00caa391083274b).
+- Include more information about secondary indices in table attributes, [cd9ebbe](https://github.com/ytsaurus/ytsaurus/commit/cd9ebbe551ac93b6e93e585e598db354cbfd1d16).
+- Move operation locking output dynamic tables from the controller to the native protocol, [9ac2870](https://github.com/ytsaurus/ytsaurus/commit/9ac2870a4835ec47a67dffc185d57c741e5255b4).
 
 #### Fixes & Optimizations:
-- Stop generating mutation IDs for read requests. Since mutation ID is considered part of the request message, generating a unique mutation ID for every request breaks the object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
-- Fix IDs for some builtin users that were introduced in 25.2, [3750277](https://github.com/ytsaurus/ytsaurus/commit/37502779649768fed4cd392ff7e8f02805f13bb1).
-- Use persistent response keeper for commit/abort requests for Cypress transactions, [b6da7ab](https://github.com/ytsaurus/ytsaurus/commit/b6da7abb213c375607680cec4de2bc4cfaca5cc9).
-- Fix crash in HydraUpdateMasterCellChunkStatistics when ChunkScanExecutor\_ makes more than one call of OnChunkScan before actual execution of committed HydraUpdateMasterCellChunkStatistics mutation, [0c2d095](https://github.com/ytsaurus/ytsaurus/commit/0c2d095bd4159c11139085e4a4e1c9b89c1262d7).
+- Stop generating mutation IDs for read requests. Mutation IDs are considered to be a part of the request message and generating a unique mutation ID for every request previously broke the object service cache, [3d1d9eb](https://github.com/ytsaurus/ytsaurus/commit/3d1d9eb212e72897130481967be753def5037315).
+- Use the persistent response keeper for commit/abort requests for Cypress transactions, [b6da7ab](https://github.com/ytsaurus/ytsaurus/commit/b6da7abb213c375607680cec4de2bc4cfaca5cc9).
+- Fix crash in HydraUpdateMasterCellChunkStatistics when ChunkScanExecutor\_ called OnChunkScan more than once before the execution of the committed HydraUpdateMasterCellChunkStatistics mutation, [0c2d095](https://github.com/ytsaurus/ytsaurus/commit/0c2d095bd4159c11139085e4a4e1c9b89c1262d7).
+
+
 - Fix snapshot divergence in Cypress proxy tracker, [1ff5684](https://github.com/ytsaurus/ytsaurus/commit/1ff5684045afb23fa02de9dfe24897916773af43).
 - Fix "list node creation is forbidden" error when setting list to attribute of nonexistent node, [bca5761](https://github.com/ytsaurus/ytsaurus/commit/bca5761ce7fbc723553633961f16f06af41b348b).
 - Removed full broadcast from DoGetMulticellOwningNodes, [75a99bd](https://github.com/ytsaurus/ytsaurus/commit/75a99bd4d499ac660d031e93520bead4ec8cd5d0).
