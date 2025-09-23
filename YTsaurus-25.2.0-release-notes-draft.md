@@ -1,6 +1,6 @@
 YTsaurus 25.2.0 release notes:
 
-_To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.27.0) the k8s-operator to version 0.27.0.
+To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.27.0) the k8s-operator to version 0.27.0.
 
 ## Significant changes
 - Added support for Nvidia GPU in k8s-operator. Improved GPU devices discovery in job container.
