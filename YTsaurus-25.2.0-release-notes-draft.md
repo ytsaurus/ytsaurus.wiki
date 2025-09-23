@@ -10,7 +10,8 @@ _To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus
 
 ### Query language features
 - Added `cardinality_state` and `cardinality_merge` functions.
-- Added support for timestamp functions for arbitrary time zones. - Implemented `array_agg` function.
+- Added support for timestamp functions for arbitrary time zones. 
+- Implemented `array_agg` function.
 - Added support for simple subqueries in FROM clause.
 
 ### Default changes and deprecations
