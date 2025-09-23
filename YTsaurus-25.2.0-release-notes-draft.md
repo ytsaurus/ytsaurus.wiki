@@ -5,7 +5,7 @@ To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-
 ## Significant changes
 - Added support for Nvidia GPU in k8s-operator. Improved GPU devices discovery in job container.
 [Documentation](https://ytsaurus.tech/docs/en/admin-guide/gpu).
-- Added bundle controller for managing tablet cell bundles on small clusters. This component distributes tablet nodes between bundles, manages node maintenance and controls CPU and memory distribution over tablet nodes. https://ytsaurus.tech/docs/en/admin-guide/bundle-controller.
+- Added bundle controller for managing tablet cell bundles on small clusters. This component distributes tablet nodes between bundles, manages node maintenance and controls CPU and memory distribution over tablet nodes. [Documentation](https://ytsaurus.tech/docs/en/admin-guide/bundle-controller).
 - Added support for multiproxy mode in RPC proxies. RPC Proxies (including RPC Proxy in Job Proxy) could be configured to operate with remote clusters. [Documentation](https://ytsaurus.tech/docs/en/admin-guide/multiproxy).
 
 ### Query language features
