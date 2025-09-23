@@ -1,6 +1,6 @@
 YTsaurus 25.2.0 release notes:
 
-_To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.22.0) the k8s-operator to version 0.22.0._ (TODO: поправить ссылку и версию)
+_To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.27.0) the k8s-operator to version 0.27.0.
 
 ## Significant changes
 - Added support for Nvidia GPU in k8s-operator. Improved GPU devices discovery in job container.
@@ -207,3 +207,4 @@ _To install YTsaurus Server 25.2.0 [update](https://github.com/ytsaurus/ytsaurus
 - Fixed a bug in RPC service where a heavy request which had been queued would use propagating storage (e.g. a trace context) from another request, [7745b84](https://github.com/ytsaurus/ytsaurus/commit/7745b84081672cfbe5ccd8c2f50498a44081ba3f).
 - Improved tracking of memory used in concurrent cache, [122fd89](https://github.com/ytsaurus/ytsaurus/commit/122fd89ce22e6eb1f6cb48672463a0c264af9069).
 - Used 64-bit counters for histogram buckets, [94fe6d3](https://github.com/ytsaurus/ytsaurus/commit/94fe6d36acebe32f2609ff1b7be7547dbeeaa446).
+
