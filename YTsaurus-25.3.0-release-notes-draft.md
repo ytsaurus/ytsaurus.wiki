@@ -10,6 +10,12 @@ _TODO: check operator version_
 
 ## Significant changes
 
+TODO:
+- RowBasedACL?
+- TZ time types
+- Added GPU discovery via gpu-agent
+
+
 ---
 ## Full changelog
 
