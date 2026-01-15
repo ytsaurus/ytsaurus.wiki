@@ -10,12 +10,6 @@ _TODO: check operator version_
 
 ## Significant changes
 
-TODO:
-- RowBasedACL?
-- TZ time types
-- Added GPU discovery via gpu-agent
-- 
-
 ---
 ## Full changelog
 
@@ -94,6 +88,8 @@ by default performed on per-bundle basis instead of per-account. This is only ap
 mirrored with `@resource_limits`. The usage of the latter is preferable, [6e481ed](https://github.com/ytsaurus/ytsaurus/commit/6e481ed399f3319b38232d3f751f4bb69584fb6c).
 - A per-tablet select CPU counter is implemented based on total CPU time and per-tablet read data weight proportions, [b617d05](https://github.com/ytsaurus/ytsaurus/commit/b617d056a0a3590da5b218cd4078a1549e7d97ae).
 - Add bundle controller mode without spare node assignments, [4b8d595](https://github.com/ytsaurus/ytsaurus/commit/4b8d595731e88b822f0a27571779ede6ee2e7d2e).
+- Add log drop tracker in overload controller, [b09ce32](https://github.com/ytsaurus/ytsaurus/commit/b09ce32a57cef032db7b09cb0cec72033a20f919).
+
 #### Fixes & Optimizations:
 - Unflushed timestamp is now preserved for unmounted tablets.
 This is meaningful for tablet actions only because regular mount
@@ -152,7 +148,7 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 - Fix controller agent crash during gang job abandoning, [0d02dbc](https://github.com/ytsaurus/ytsaurus/commit/0d02dbc697eac7787c96eede22370395e69485dd).
 - Do not allow stderr/core tables to be dynamic and coincide with output tables, [194774d](https://github.com/ytsaurus/ytsaurus/commit/194774d4f4bc71c0afcd28aec01c5732dbe36de2).
 - When the job count is explicit, early job input completion and size constraints are now skipped to ensure more even job size distribution, and an alert is raised if the number of data slices exceeds max_data_slice_count instead of silently ignoring this case for the last job, [b6be9a2](https://github.com/ytsaurus/ytsaurus/commit/b6be9a26eb8c83a90edb5a2d64830e9f60d8db91).
-
+- Fix "race" between planned update of master cell directory and scheduled out of band. Two updates try to apply same diff to master cell directory. The first one applied successfully and the second one tried to apply changes to already updated directory and crashed, [97332dd](https://github.com/ytsaurus/ytsaurus/commit/97332dd8253332b5adfa98cc51eb86e355e8e6d2).
 
 
 ### Master Server
@@ -172,6 +168,8 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 - Introduced hard limit for `//sys/chunks`. It can be configured using `virtual_chunk_map_read_result_limit`, [f0c0fef](https://github.com/ytsaurus/ytsaurus/commit/f0c0fefc261683492886624411fa360e4a9367dc).
 - Added validation of prerequisites on read, [04e63a3](https://github.com/ytsaurus/ytsaurus/commit/04e63a3d9e4020bbb4cd450723bf63a845b6834d).
 - Add MutationVersion label to all logs written within a mutation, [0648d8d](https://github.com/ytsaurus/ytsaurus/commit/0648d8d3f27a8df5ee8ec97776d4d42026bf356f).
+- Local read throttling is also supported now, similar to write throttling, [cff3569](https://github.com/ytsaurus/ytsaurus/commit/cff356907310b355eedf4aa379a15ebab10dc4e9).
+
 #### Fixes & Optimizations:
 - Fix `no such transaction` response on `PingTransaction()` immediately after leader switch, [62f80a8](https://github.com/ytsaurus/ytsaurus/commit/62f80a8d3b8dbe8b0c8e2c80c67bff154082854a).
 - Fix node `@maintenance_request` divergence between old and new cells on cell addition, [83fac44](https://github.com/ytsaurus/ytsaurus/commit/83fac44a46378c65aab236ed4dce0edc296e36f5).
@@ -191,11 +189,13 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 - Fix "list node creation is forbidden" error when setting list to attribute of unexisting node, [52776ec](https://github.com/ytsaurus/ytsaurus/commit/52776ec9953781f5ef19de80a12e5e99c456fe61).
 - Removed full broadcast from DoGetMulticellOwningNodes, [304e500](https://github.com/ytsaurus/ytsaurus/commit/304e500262e9437498bc47a83a26808ce69031c1).
 - Fix of validation revisions paths differ from execution paths, [97fb456](https://github.com/ytsaurus/ytsaurus/commit/97fb456ce886270ea0c7db2d75c6a7336f2d586f).
-
+- Fix node statistics attribute in case when node version is more recent than the master one and contains unrecognized memory categories, [72d4a63](https://github.com/ytsaurus/ytsaurus/commit/72d4a631ab73a17535410dd530be3c821037cff4).
 
 ### Node
 #### New Features & Changes:
 - Support dynamic reconfiguration of signature subsystem in exec node, [1f0064d](https://github.com/ytsaurus/ytsaurus/commit/1f0064d1520a47b4d3f8e1c7281ac9ca09b4a87d).
+- Support configuring individual Porto API timeouts & layer import concurrency dynamically, move & restructure dynamic config `exec_node/volume_manager` -> `exec_node/slot_manager/volume_manager`, [a85c513](https://github.com/ytsaurus/ytsaurus/commit/a85c51346a131db01013b2051722495e99bee216).
+
 #### Fixes & Optimizations:
 - Fixed chunk meta extensions absorption in meta aggregated writer, [f10f2cb](https://github.com/ytsaurus/ytsaurus/commit/f10f2cb1ad9bf3da97ce3e4d596e654d0e046b65).
 - Fix intersecting heartbeat flows from nodes to master, [fa95012](https://github.com/ytsaurus/ytsaurus/commit/fa950126fc5ff82473ab7395ef4187301f5e4380).
@@ -209,32 +209,10 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 
 
 ### Other
-#### New Features & Changes:
-- Add instance specification for CHYT-engine, [be0f3b2](https://github.com/ytsaurus/ytsaurus/commit/be0f3b266726847c691681b3db1cbce49acc71b8).
-- Add support for Bearer auth tokens, [d1a9917](https://github.com/ytsaurus/ytsaurus/commit/d1a9917d409729bc4f7b7e1c5035384b517847de).
-- Add log drop tracker in overload controller, [b09ce32](https://github.com/ytsaurus/ytsaurus/commit/b09ce32a57cef032db7b09cb0cec72033a20f919).
-- Add default type for TPolymorphicYsonStruct, [a380f4b](https://github.com/ytsaurus/ytsaurus/commit/a380f4b55207696796d02c012f3d542fe798f274).
-Fixes:
-- Fix data race on UpdateDeadline in async expiring cache, [98d94b0](https://github.com/ytsaurus/ytsaurus/commit/98d94b09ee50b7280f74813b4c3f259fcd301bbe).
-- Separated expiration and refresh in TAsyncExpiringCache, [d78746e](https://github.com/ytsaurus/ytsaurus/commit/d78746e5ff56bba2aef8d204a4353c627b0860ec).
-- Overdraft of async semaphore fixes, [d942c37](https://github.com/ytsaurus/ytsaurus/commit/d942c37356efefd96fe0752656c504a15e3302a6).
-- Generalize overload controller and allow other server components to use it, [c3cc441](https://github.com/ytsaurus/ytsaurus/commit/c3cc4411a35050f92c0029ff62c2d20e56b821d1).
-- Local read throttling is also supported now, similar to write throttling, [cff3569](https://github.com/ytsaurus/ytsaurus/commit/cff356907310b355eedf4aa379a15ebab10dc4e9).
-- Support tz types in python-sdk, [fe7edc1](https://github.com/ytsaurus/ytsaurus/commit/fe7edc1983765dc18080016ecec161a27da92d94)
-- Added `yt.data.pandas`  to read/write `yt.TablePath` as `pd.DataFrame`
-, [781fc87](https://github.com/ytsaurus/ytsaurus/commit/781fc878b11f404f7e11708b4a9944b8d7a2b557).
-
-
 #### Fixes & Optimizations:
-- Fix "race" between planned update of master cell directory and scheduled out of band. Two updates try to apply same diff to master cell directory. The first one applied successfully and the second one tried to apply changes to already updated directory and crashed, [97332dd](https://github.com/ytsaurus/ytsaurus/commit/97332dd8253332b5adfa98cc51eb86e355e8e6d2).
-- YQL, Fix parsing unique index type. There was an error that, if not specified explicitly (SYNC or ASYNC), index type remained with the default value GLOBAL SYNC, despite that it was explicitly specified as UNIQUE in query.
-https://github.com/ydb-platform/ydb/issues/17885, [d715fd6](https://github.com/ytsaurus/ytsaurus/commit/d715fd644ba5c41000bb611016a4856ab84f415d).
-- Fix node statistics attribute in case when node version is more recent than the master one and contains unrecognized memory categories, [72d4a63](https://github.com/ytsaurus/ytsaurus/commit/72d4a631ab73a17535410dd530be3c821037cff4).
-- Support configuring individual Porto API timeouts & layer import concurrency dynamically, move & restructure dynamic config `exec_node/volume_manager` -> `exec_node/slot_manager/volume_manager`, [a85c513](https://github.com/ytsaurus/ytsaurus/commit/a85c51346a131db01013b2051722495e99bee216).
-- Optimized heavy TColumnarStatistics::Update call, [e8f2ef2](https://github.com/ytsaurus/ytsaurus/commit/e8f2ef29ace2220610b02ed45322b82997fc7640).
-- Do not offload serializations of RPC calls to the separate thread if there are no attachments, [ee4e2c6](https://github.com/ytsaurus/ytsaurus/commit/ee4e2c6b4a0a6267caaa72cb110d36fb0e4a95b3).
 - AllocFragmentation memory category should not be accounted in total memory used since it is free memory within heap, [e301573](https://github.com/ytsaurus/ytsaurus/commit/e30157331d8a769e72fc80875244a666cff5d97e).
 - This patch is fixing data race on EndTime field in TIODirection. It happens on concurrent call of OnShutdown and GetStatistics methods. Concurrent control of this structure is given for outer interface(TFDConnectionImplPtr) those we should use this structure under SpinLock(as in other access to this structure), [365d1cf](https://github.com/ytsaurus/ytsaurus/commit/365d1cf7065768fa25d9c37b0220c8be19cf2142).
 - Fixed bad initialization of threads within fair-share thread pool, [a9d0752](https://github.com/ytsaurus/ytsaurus/commit/a9d07520d77c2d9f86579a7ba259968ce0cc4926).
 - Fix memory leak in logger, [56dc38d](https://github.com/ytsaurus/ytsaurus/commit/56dc38d092012a8173b050602d3cab82640a664d).
+
 
