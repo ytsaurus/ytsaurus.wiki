@@ -81,7 +81,7 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 - Allow users to specify if they would like their subquery statistics to be aggregated. Sum, max and argmax (node name) are supported, [b7e70fd](https://github.com/ytsaurus/ytsaurus/commit/b7e70fdde6d716c88fc3a5c826edf850659b6968).
 - Added an option for tuning the execution of select queries with joins. The option affects quantity of RPCs sent to dictionary tables, [0c63661](https://github.com/ytsaurus/ytsaurus/commit/0c6366155274f38861ce0cfe9f765a920e24deea).
 - Support row cache for following tablet cell peers, [8ddd498](https://github.com/ytsaurus/ytsaurus/commit/8ddd49815e72060055b8ae36d6b947c7bbcb670a).
-- Implemented `to_valid_utf8` function for YTQL, [0b30b04](https://github.com/ytsaurus/ytsaurus/commit/0b30b04eb5d07d523dce92c30384a03411804c98).
+- Implemented `to_valid_utf8` function for YT query language, [0b30b04](https://github.com/ytsaurus/ytsaurus/commit/0b30b04eb5d07d523dce92c30384a03411804c98).
 - Added some parameters for QL performance tuning, [e85e54e](https://github.com/ytsaurus/ytsaurus/commit/e85e54eff667ab17702503f57aad987ffb37d7f5).
 - Validate that unversioned chunks have reasonable chunk and block size
   prior to mounting the dynamic table, [7e3f8fc](https://github.com/ytsaurus/ytsaurus/commit/7e3f8fc1b9492afbc0803a137347ce59399e6e2a).
@@ -89,7 +89,7 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 - Allow background compaction and partition tasks to be executed within the two-level-fair-share thread pool, [139fceb](https://github.com/ytsaurus/ytsaurus/commit/139fceb9156b25808eaa4e1f51ead87227abdac6).
 - Tablet resource accounting (tablet count and tablet static memory) is now
 by default performed on per-bundle basis instead of per-account. This is only applied to newly deployed clusters. Configs of the existing clusters will not be modified during the update. To enable per-bundle accounting on the existing cluster, set the following options: `//sys/@config/tablet_manager/enable_tablet_resource_validation = %true`, `//sys/@config/security_manager/enable_tablet_resource_validation = %false`, [f6e73b6](https://github.com/ytsaurus/ytsaurus/commit/f6e73b64b518635510d95fee89fdd83e4ae58297).
-- Implemented CAST operator for YTQL, [26e91b8](https://github.com/ytsaurus/ytsaurus/commit/26e91b802ab6226ecdad2d1ef9c0c56650a33b3d).
+- Implemented CAST operator for YT query language, [26e91b8](https://github.com/ytsaurus/ytsaurus/commit/26e91b802ab6226ecdad2d1ef9c0c56650a33b3d).
 - The `@resource_quota` attribute for tablet cell bundles is now interned and
 mirrored with `@resource_limits`. The usage of the latter is preferable, [6e481ed](https://github.com/ytsaurus/ytsaurus/commit/6e481ed399f3319b38232d3f751f4bb69584fb6c).
 - A per-tablet select CPU counter is implemented based on total CPU time and per-tablet read data weight proportions, [b617d05](https://github.com/ytsaurus/ytsaurus/commit/b617d056a0a3590da5b218cd4078a1549e7d97ae).
