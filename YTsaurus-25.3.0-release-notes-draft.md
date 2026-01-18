@@ -55,7 +55,7 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 #### New Features & Changes:
 - Introduced `enable_complex_types` to enable support for complex data types in Arrow format, [b1c3280](https://github.com/ytsaurus/ytsaurus/commit/b1c328040b52b60e5f0ff30468d95daeedd0c66e).
 - Introduce distributed write protocol for files, [663f608](https://github.com/ytsaurus/ytsaurus/commit/663f608e050049fb7b2a781f4c52356226b556e9).
-- Make 'enable_allocation_tags=%true' by default in HTTP and RPC proxy, [58d5b3c](https://github.com/ytsaurus/ytsaurus/commit/58d5b3c5bcfe18acf18e4f365336fa3ddd00fa1d).
+- Make `enable_allocation_tags` true by default in HTTP and RPC proxy, [58d5b3c](https://github.com/ytsaurus/ytsaurus/commit/58d5b3c5bcfe18acf18e4f365336fa3ddd00fa1d).
 - Support concurrency limit per user in http proxy, [ff0eb5a](https://github.com/ytsaurus/ytsaurus/commit/ff0eb5aca87f39362e354c02bb84b2016fe0d08b).
 - Introduce a special skiff-column '$remaining_row_bytes', [ae0c801](https://github.com/ytsaurus/ytsaurus/commit/ae0c8017ae29a5ce30c72b6151a704845aac7d5e).
 - Support blob format, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
