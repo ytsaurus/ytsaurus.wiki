@@ -58,7 +58,7 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 - Make `enable_allocation_tags` true by default in HTTP and RPC proxy, [58d5b3c](https://github.com/ytsaurus/ytsaurus/commit/58d5b3c5bcfe18acf18e4f365336fa3ddd00fa1d).
 - Support concurrency limit per user in http proxy, [ff0eb5a](https://github.com/ytsaurus/ytsaurus/commit/ff0eb5aca87f39362e354c02bb84b2016fe0d08b).
 - Introduce a special skiff-column '$remaining_row_bytes', [ae0c801](https://github.com/ytsaurus/ytsaurus/commit/ae0c8017ae29a5ce30c72b6151a704845aac7d5e).
-- Support blob format, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
+- Support blob format for getting blob tables as files inside jobs, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
 - Support timezone types in the arrow writer, [f2b46c0](https://github.com/ytsaurus/ytsaurus/commit/f2b46c07c5d98a597d83a9f98d0b981fe05eb638).
 - Use symbolic error names for `http_proxy/api_error_count` metric, [2009f63](https://github.com/ytsaurus/ytsaurus/commit/2009f639893e49fd3e7b6044ef9f4be8c3562702).
 - Support tz types in arrow parser, [8137ff2](https://github.com/ytsaurus/ytsaurus/commit/8137ff226f2029692aa6397e0f3a0b3dd84d0613).
