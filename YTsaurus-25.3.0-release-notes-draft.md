@@ -12,7 +12,6 @@ _TODO: check operator version_
 
 TODO:
 - RowBasedACL?
-- TZ time types
 - Added GPU discovery via gpu-agent
 
 
@@ -61,8 +60,6 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 - Support blob format for getting blob tables as files inside jobs, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
 - Support timezone types in the arrow writer, [f2b46c0](https://github.com/ytsaurus/ytsaurus/commit/f2b46c07c5d98a597d83a9f98d0b981fe05eb638).
 - Use symbolic error names for `http_proxy/api_error_count` metric, [2009f63](https://github.com/ytsaurus/ytsaurus/commit/2009f639893e49fd3e7b6044ef9f4be8c3562702).
-- Support tz types in arrow parser, [8137ff2](https://github.com/ytsaurus/ytsaurus/commit/8137ff226f2029692aa6397e0f3a0b3dd84d0613).
-- Support tz time types in skiff format, [f9c6851](https://github.com/ytsaurus/ytsaurus/commit/f9c6851ef16b2d61d5022f6792dc232d932412d2).
 - Support MutationId in CreateQueueProducerSession, [0c14e76](https://github.com/ytsaurus/ytsaurus/commit/0c14e7646327d651dd0e4438792bfe5e65459e64).
 - Support dynamic reconfiguration of signature subsystem in HTTP proxy, [421cb6b](https://github.com/ytsaurus/ytsaurus/commit/421cb6b424693df3f1b4898b77f7c6683b64edad).
 - Support dynamic reconfiguration of signature subsystem in RPC proxy, [ea8492c](https://github.com/ytsaurus/ytsaurus/commit/ea8492cde311d754a66695bf289a91cfad2f2bf0).
@@ -159,7 +156,6 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 
 ### Master Server
 #### New Features & Changes:
-- Introduce TZ time types, [601a24d](https://github.com/ytsaurus/ytsaurus/commit/601a24db681775881010aa1703868ce348111d35).
 - Add bulk insert under user transaction, [83002e9](https://github.com/ytsaurus/ytsaurus/commit/83002e9567b928bf2a802fe9abfb59b4cb679344).
 - Handle of pending removal subjects, [541ff93](https://github.com/ytsaurus/ytsaurus/commit/541ff935123f67bb183bfc36caba20a70f6ea783).
 - Loading a snapshot that contains list nodes will crash master-server. To avoid this, enable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version, [3964ec6](https://github.com/ytsaurus/ytsaurus/commit/3964ec6a05aaf05a344d6adbecc04d29f21d1c00).
