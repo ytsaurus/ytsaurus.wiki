@@ -20,7 +20,7 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - Distributed write protocol for files.
 
-- Support row cache for following tablet cell peers.
+- Support row cache for following tablet cell peers (in multi-peer tablet cells).
 
 - [experimental] Row based ACL for static tables
   * supported by CHYT >= 2.18
