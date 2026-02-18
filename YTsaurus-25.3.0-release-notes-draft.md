@@ -35,6 +35,8 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 - Tablet resource accounting (tablet count and tablet static memory) is now
 by default performed on per-bundle basis instead of per-account. This is only applied to newly deployed clusters.
 
+- Use @banned instead of @banned_queue_agent_instance for banning queue agent instances.
+
 
 ---
 ## Full changelog
