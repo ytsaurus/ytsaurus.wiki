@@ -12,7 +12,7 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - Support for complex data types in Arrow format.
 
-- Automatic job size adjustment for multiple operation types and stages: sorted_merge, ordered_merge, sorted_reduce, sorted_reduce, ordered_map, ordered_map stage in Map-Reduce operation. 
+- Automatic job size adjustment for ordered and sorted operation types and stages: sorted_merge, ordered_merge, sorted_reduce, ordered_map, ordered_map and sorted_reduce stages of Map-Reduce operation. 
 
 - Support compressed_data_size job constraints for MR-operations.
 
