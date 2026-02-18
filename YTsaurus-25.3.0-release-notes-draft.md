@@ -4,15 +4,36 @@
 
 This document summarizes the key changes, improvements, features, and bug fixes introduced in **YTsaurus 25.3.0**. Thank you to all contributors and maintainers for their work.
 
-To install YTsaurus Server 25.3.0 [update](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.29.0) the Kubernetes operator to the 0.29.0 version.
-
-_TODO: check operator version_
+YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.27.0) version of the Kubernetes operator.
 
 ## Significant changes
 
-TODO:
-- RowBasedACL?
-- Added GPU discovery via gpu-agent
+- Added GPU discovery via gpu-agent.
+
+- Support for complex data types in Arrow format.
+
+- Automatic job size adjustment for multiple operation types and stages: sorted_merge, ordered_merge, sorted_reduce, sorted_reduce, ordered_map, ordered_map stage in Map-Reduce operation. 
+
+- Support compressed_data_size job constraints for MR-operations.
+
+- CRON-style schedules for queue exports.
+
+- Distributed write protocol for files.
+
+- Support row cache for following tablet cell peers.
+
+- [experimental] Row based ACL for static tables
+  * supported by CHYT >= 2.18
+  * supported by SPYT ...
+  * supported by YQL is expected in next release of YQL/QT.
+  
+- [experimental] Bulk-insert under user transaction. This is a prerequisite for REPLACE INTO //dynamic/table feature of YQL, supported in recent release.
+
+## Breaking changes
+- Loading a snapshot that contains list nodes will crash master-server. To avoid this, enable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version
+
+- Tablet resource accounting (tablet count and tablet static memory) is now
+by default performed on per-bundle basis instead of per-account. This is only applied to newly deployed clusters.
 
 
 ---
@@ -21,19 +42,18 @@ TODO:
 ### Scheduler and GPU
 #### New Features & Changes:
 - Add detailed metrics for unutilized node resources during scheduling, [2ea0a01](https://github.com/ytsaurus/ytsaurus/commit/2ea0a01d66dd22a46e5f3f4aa192b0773d9e08fb).
-- Implement improved fair share distribution algorithm:
+- Implement improved fair share distribution algorithm, [3a80d43](https://github.com/ytsaurus/ytsaurus/commit/3a80d431aefc909c63bf4ab8607e20fbceab964a)
   - Use step functions for gang operations
   - Support smart summation of step functions
-  - Support vector suggestion for fair share distribution, [3a80d43](https://github.com/ytsaurus/ytsaurus/commit/3a80d431aefc909c63bf4ab8607e20fbceab964a).
+  - Support vector suggestion for fair share distribution.
 - Add validation of exe node resource limits. If a node does not meet configured limit scheduler raises an alert, [b6aae47](https://github.com/ytsaurus/ytsaurus/commit/b6aae47a081d483197910515fea031482b31274e).
-- Allow dot by default in ephemeral pool validation regexp, [727d48f](https://github.com/ytsaurus/ytsaurus/commit/727d48fd01edec21432475414dedd4e7c9966f31).
 - Added `type`, `user` and `title` to operation orchid (i.e. `//sys/scheduler/orchid/scheduler/scheduling_info_per_pool_tree/default/fair_share_info/operations/<op_id>/type`), [951c759](https://github.com/ytsaurus/ytsaurus/commit/951c759a45af2bb06510cf518b9200499bf49924).
-- Add gpu discovery method via gpu-agent. This method should be used in open source, [2e2d586](https://github.com/ytsaurus/ytsaurus/commit/2e2d5867ada1ea60e830aeeb9608e6cd48b84280).
+- Add gpu discovery method via gpu-agent, [2e2d586](https://github.com/ytsaurus/ytsaurus/commit/2e2d5867ada1ea60e830aeeb9608e6cd48b84280).
 
 #### Fixes & Optimizations:
+- Allow dot by default in ephemeral pool validation regexp, [727d48f](https://github.com/ytsaurus/ytsaurus/commit/727d48fd01edec21432475414dedd4e7c9966f31).
 - Change `effective_strong_guarantee_resources` sensor, so that it reflects decreased guarantees in the event of resource shortage, [e441b19](https://github.com/ytsaurus/ytsaurus/commit/e441b195d78d1983036b576ba1ddc7c79b7c4ff1).
 - The scheduler event log now includes the amount of accumulated fair resource usage and the accumulated usage deficit, along with the previously collected resource usage, [d1cdf71](https://github.com/ytsaurus/ytsaurus/commit/d1cdf718ea240303d6d4feed38f9479e96da8bcb).
-- Rework `get_job_trace` api: enable streaming and return perfetto-friendly format, [5f9e6ca](https://github.com/ytsaurus/ytsaurus/commit/5f9e6ca59d38f2883ab68b073de6d6ccaaee9ec2).
 - Use only `transient_state` as `node_state` in jobs API, [1757964](https://github.com/ytsaurus/ytsaurus/commit/1757964291582fee0f9b6e36b868942711684de7).
 - Fix memory leak in fair share tree profiling, [fd0af6b](https://github.com/ytsaurus/ytsaurus/commit/fd0af6bf1845f0862d1b5e7ea27f4c20b4a4f728).
 
@@ -43,12 +63,16 @@ TODO:
 - Use `@banned` instead of `@banned_queue_agent_instance` for banning queue agent instances, [8d52909](https://github.com/ytsaurus/ytsaurus/commit/8d52909765ab582a634eb3b8c7c47270629c8337).
 - Add `enable_verbose_logging` option in the dynamic config which enables verbose logging for specific objects from `verbose_logging_objects`, [7e9ba8e](https://github.com/ytsaurus/ytsaurus/commit/7e9ba8ee11c7d6f2030dc6f7abb4b721a954f4b2).
 - Support CRON schedules for queue exports, [6535d06](https://github.com/ytsaurus/ytsaurus/commit/6535d065dc0f707e80525189b555298b0507655f).
+- Support MutationId in CreateQueueProducerSession, [0c14e76](https://github.com/ytsaurus/ytsaurus/commit/0c14e7646327d651dd0e4438792bfe5e65459e64).
+- Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [4537011](https://github.com/ytsaurus/ytsaurus/commit/4537011fd63851d5c09441195ac43f675b63b30d).
 
 #### Fixes & Optimizations:
 - Fix queue agent crashes in case replica object has invalid replica path, e.g. contains non-terminated `{` or `}`, [42454fa](https://github.com/ytsaurus/ytsaurus/commit/42454fa9a0435bdb3a5a8e753a4cedf8a6824729).
 - Fix init_queue_agent_state in case directory already exists (occurs in k8s operator), [9e1ac47](https://github.com/ytsaurus/ytsaurus/commit/9e1ac47ac8ca731a8a24db338ee30543634a0e93).
 - Fix potential data loss in case of multiple exports per queue
 due to incorrect merging of queue export progresses, [bd5d92a](https://github.com/ytsaurus/ytsaurus/commit/bd5d92a8bcb0c45743bc4d0fec0c6da8dee4ebdb).
+- Fix passing mutating options in `CreateQueueProducerSession` in RPC proxy, [8ab3c7d](https://github.com/ytsaurus/ytsaurus/commit/8ab3c7da89fa380a0187b5c04dd8857b4d88da0a).
+- Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [4537011](https://github.com/ytsaurus/ytsaurus/commit/4537011fd63851d5c09441195ac43f675b63b30d).
 
 ### Proxy
 #### New Features & Changes:
@@ -57,20 +81,15 @@ due to incorrect merging of queue export progresses, [bd5d92a](https://github.co
 - Make `enable_allocation_tags` true by default in HTTP and RPC proxy, [58d5b3c](https://github.com/ytsaurus/ytsaurus/commit/58d5b3c5bcfe18acf18e4f365336fa3ddd00fa1d).
 - Support concurrency limit per user in http proxy, [ff0eb5a](https://github.com/ytsaurus/ytsaurus/commit/ff0eb5aca87f39362e354c02bb84b2016fe0d08b).
 - Introduce a special skiff-column `$remaining_row_bytes`, [ae0c801](https://github.com/ytsaurus/ytsaurus/commit/ae0c8017ae29a5ce30c72b6151a704845aac7d5e).
-- Support blob format for getting blob tables as files inside jobs, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
-- Support timezone types in the arrow writer, [f2b46c0](https://github.com/ytsaurus/ytsaurus/commit/f2b46c07c5d98a597d83a9f98d0b981fe05eb638).
 - Use symbolic error names for `http_proxy/api_error_count` metric, [2009f63](https://github.com/ytsaurus/ytsaurus/commit/2009f639893e49fd3e7b6044ef9f4be8c3562702).
-- Support MutationId in CreateQueueProducerSession, [0c14e76](https://github.com/ytsaurus/ytsaurus/commit/0c14e7646327d651dd0e4438792bfe5e65459e64).
 - Support dynamic reconfiguration of signature subsystem in HTTP proxy, [421cb6b](https://github.com/ytsaurus/ytsaurus/commit/421cb6b424693df3f1b4898b77f7c6683b64edad).
 - Support dynamic reconfiguration of signature subsystem in RPC proxy, [ea8492c](https://github.com/ytsaurus/ytsaurus/commit/ea8492cde311d754a66695bf289a91cfad2f2bf0).
 #### Fixes & Optimizations:
 - Move `max_children_per_attach_request` used in distributed write from Client API to connection dynamic config, [c3cec0b](https://github.com/ytsaurus/ytsaurus/commit/c3cec0bbd73e3db28f693074cb4c661f1e94c29e).
 - Fix datetime type in arrow format, [48075f9](https://github.com/ytsaurus/ytsaurus/commit/48075f9c37bfcdc66b765b5ca95b1b01796d553a).
 - Support for any number of levels dictionary-encoded layers in arrow parser, [2f4251f](https://github.com/ytsaurus/ytsaurus/commit/2f4251f7614870de9a7fcfc5ddb46ab09101c8ff).
-- Fix passing mutating options in `CreateQueueProducerSession` in RPC proxy, [8ab3c7d](https://github.com/ytsaurus/ytsaurus/commit/8ab3c7da89fa380a0187b5c04dd8857b4d88da0a).
 - Fix possible deadlock in the chunk meta cache, [7ed5831](https://github.com/ytsaurus/ytsaurus/commit/7ed5831560019ccf648f39a66be693aa2634ebf5).
 - Reduce number of pools metrics, [0fe261a](https://github.com/ytsaurus/ytsaurus/commit/0fe261a8b907e09e2741f83b2061d66e639cf160).
-- Set attribute `treat_as_queue_producer=%true` during queue_producer creation, [4537011](https://github.com/ytsaurus/ytsaurus/commit/4537011fd63851d5c09441195ac43f675b63b30d).
 - Make HTTP proxy work when master in read-only mode, [56f4970](https://github.com/ytsaurus/ytsaurus/commit/56f497064430a2e15a06849b9cbc026fc6539440).
 
 ### Dynamic Tables
@@ -123,6 +142,7 @@ Additionally optimized schemaful unversioned readers for yson columns, [b4fd1a1]
 - Support RLS in operations, [10c9cf8](https://github.com/ytsaurus/ytsaurus/commit/10c9cf888b69c873a45399f5261bde6389af8cb0).
 - `chunk_reader_statistics` now can report separate statistics for each input cluster. Enabled by the `enable_per_cluster_chunk_reader_statistics` feature flag in job_proxy's dynamic config, [4fbe259](https://github.com/ytsaurus/ytsaurus/commit/4fbe25987c218992f9da9be2a72a038d1b631f03).
 - Add option for lower bound of user job CPU limit, [2f51037](https://github.com/ytsaurus/ytsaurus/commit/2f510375233c9df50716d9db9b5ada1255173f80).
+- Support blob format for getting blob tables as files inside jobs, [c0b1f2d](https://github.com/ytsaurus/ytsaurus/commit/c0b1f2d18f3fa67770bd58ca25642ed7be9289b9).
 - Remote operations can now read via custom networks. This is controlled on controller-agent level, so all remote operations will via the same networks (but this can still be a preference list, i.e. if a node does not have an address in the specified network, job will try to read via the next network in the preference list), [e1b174f](https://github.com/ytsaurus/ytsaurus/commit/e1b174fe02ef703344fea34504cd42a5534c6a9c).
 - Support job_size_adjuster for: `sorted merge`, `ordered merge`, `sorted reduce stage in mapreduce`, `ordered map stage in mapreduce`, `sorted reduce`, `ordered map`, [fd8c3ee](https://github.com/ytsaurus/ytsaurus/commit/fd8c3ee67ef049d7f6923cbfdaad8c960b920bd2).
 - Remote operations now can be restricted by max data weight.
@@ -159,9 +179,7 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 - Add bulk insert under user transaction, [83002e9](https://github.com/ytsaurus/ytsaurus/commit/83002e9567b928bf2a802fe9abfb59b4cb679344).
 - Handle of pending removal subjects, [541ff93](https://github.com/ytsaurus/ytsaurus/commit/541ff935123f67bb183bfc36caba20a70f6ea783).
 - Loading a snapshot that contains list nodes will crash master-server. To avoid this, enable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version, [3964ec6](https://github.com/ytsaurus/ytsaurus/commit/3964ec6a05aaf05a344d6adbecc04d29f21d1c00).
-- Removed duplicate alerts about misconfigured roles on the master cells in multicell manager. Alerts from now on will light up only on the primary master, [de4eec9](https://github.com/ytsaurus/ytsaurus/commit/de4eec90478f500ae30d8633bbd58159f4b9296b).
 - Allow specifying `expression` in ACEs. Also, `full_read` now grants row wise full read (symmetric to columnar full_read) and allows user to copy/concatenate/remote_copy the whole table, [9556b59](https://github.com/ytsaurus/ytsaurus/commit/9556b59b7b907be33eec95ca1cb5215dfc7d1ed6).
-- Added table schema cache invalidation in case of failed compact table schema parsing, [81dcde8](https://github.com/ytsaurus/ytsaurus/commit/81dcde8a1f6755834f0ba88b9dcdb430eaf43b6a).
 - Automatic removal of dangling locations that haven't been reported by nodes for a long time is enabled by default, [1afccef](https://github.com/ytsaurus/ytsaurus/commit/1afccef8a3e76212dc911aad5dff2742455dc045).
 - Introduce prerequisite revisions for requests in Sequoia, [3362b3a](https://github.com/ytsaurus/ytsaurus/commit/3362b3a28b003af718e1db25aefe499d27f38e58).
 - Add support for fast (negative) Zstd compression levels from 1 to 7, [43165bb](https://github.com/ytsaurus/ytsaurus/commit/43165bbe9a9bb6e979387e7f324c0d0b3b603c41).
@@ -173,6 +191,8 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 - Local read throttling is also supported now, similar to write throttling, [cff3569](https://github.com/ytsaurus/ytsaurus/commit/cff356907310b355eedf4aa379a15ebab10dc4e9).
 
 #### Fixes & Optimizations:
+- Removed duplicate alerts about misconfigured roles on the master cells in multicell manager. Alerts from now on will light up only on the primary master, [de4eec9](https://github.com/ytsaurus/ytsaurus/commit/de4eec90478f500ae30d8633bbd58159f4b9296b).
+- Added table schema cache invalidation in case of failed compact table schema parsing, [81dcde8](https://github.com/ytsaurus/ytsaurus/commit/81dcde8a1f6755834f0ba88b9dcdb430eaf43b6a).
 - Fix `no such transaction` response on `PingTransaction()` immediately after leader switch, [62f80a8](https://github.com/ytsaurus/ytsaurus/commit/62f80a8d3b8dbe8b0c8e2c80c67bff154082854a).
 - Fix node `@maintenance_request` divergence between old and new cells on cell addition, [83fac44](https://github.com/ytsaurus/ytsaurus/commit/83fac44a46378c65aab236ed4dce0edc296e36f5).
 - Fix bug in full read permission check, [ae7de70](https://github.com/ytsaurus/ytsaurus/commit/ae7de709c17fb7a64cf352b79167d7943c5f5ec2).
@@ -197,6 +217,9 @@ in vanilla job's job_proxy, [667c927](https://github.com/ytsaurus/ytsaurus/commi
 #### New Features & Changes:
 - Support dynamic reconfiguration of signature subsystem in exec node, [1f0064d](https://github.com/ytsaurus/ytsaurus/commit/1f0064d1520a47b4d3f8e1c7281ac9ca09b4a87d).
 - Support configuring individual Porto API timeouts & layer import concurrency dynamically, move & restructure dynamic config `exec_node/volume_manager` -> `exec_node/slot_manager/volume_manager`, [a85c513](https://github.com/ytsaurus/ytsaurus/commit/a85c51346a131db01013b2051722495e99bee216).
+- DataNode: support reading via direct io & huge pages [55ca233](https://github.com/ytsaurus/ytsaurus/commit/55ca2336dc371f06bbe8ace2759020d87011184e).
+- DataNode: implement parallel GetBlockSet [57afc41](https://github.com/ytsaurus/ytsaurus/commit/57afc4100612a6e9c5c327d18e85bfbe878fac33).
+- DataNode: add io_weight formula for adaptive io_weight calculation [2df6172](https://github.com/ytsaurus/ytsaurus/commit/2df6172d2c3a3ef350aec094d3c1e1878b5c56c6).
 
 #### Fixes & Optimizations:
 - Fixed chunk meta extensions absorption in meta aggregated writer, [f10f2cb](https://github.com/ytsaurus/ytsaurus/commit/f10f2cb1ad9bf3da97ce3e4d596e654d0e046b65).
