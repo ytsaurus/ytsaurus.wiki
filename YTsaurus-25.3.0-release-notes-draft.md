@@ -25,7 +25,7 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 - [experimental] Row based ACL for static tables
   * supported by CHYT >= 2.18
   * support by SPYT is expected in upcoming releases
-  * support by YQL is expected in in upcoming releases of YQL/QT.
+  * support by YQL is expected in upcoming releases of YQL/QT.
   
 - [experimental] Bulk-insert under user transaction. This is a prerequisite for REPLACE INTO //dynamic/table feature of YQL, available since recent release.
 
