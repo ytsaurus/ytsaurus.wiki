@@ -20,14 +20,14 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - Distributed write protocol for files.
 
-- Support row cache for following tablet cell peers (in multi-peer tablet cells).
+- Support row cache for following tablet cell peers (in multi-peer tablet cell evironment).
 
 - [experimental] Row based ACL for static tables
   * supported by CHYT >= 2.18
-  * supported by SPYT ...
-  * supported by YQL is expected in next release of YQL/QT.
+  * support by SPYT is expected in upcoming releases
+  * support by YQL is expected in in upcoming releases of YQL/QT.
   
-- [experimental] Bulk-insert under user transaction. This is a prerequisite for REPLACE INTO //dynamic/table feature of YQL, supported in recent release.
+- [experimental] Bulk-insert under user transaction. This is a prerequisite for REPLACE INTO //dynamic/table feature of YQL, available since recent release.
 
 ## Breaking changes
 - Loading a snapshot that contains list nodes will crash master-server. To avoid this, enable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version
