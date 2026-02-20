@@ -110,8 +110,8 @@ by default performed on per-bundle basis instead of per-account. This is only ap
 - The `@resource_quota` attribute for tablet cell bundles is now interned and
 mirrored with `@resource_limits`. The usage of the latter is preferable, [6e481ed](https://github.com/ytsaurus/ytsaurus/commit/6e481ed399f3319b38232d3f751f4bb69584fb6c).
 - A per-tablet select CPU counter is implemented based on total CPU time and per-tablet read data weight proportions, [b617d05](https://github.com/ytsaurus/ytsaurus/commit/b617d056a0a3590da5b218cd4078a1549e7d97ae).
-- Add bundle controller mode without spare node assignments, [4b8d595](https://github.com/ytsaurus/ytsaurus/commit/4b8d595731e88b822f0a27571779ede6ee2e7d2e).
 - Add log drop tracker in overload controller, [b09ce32](https://github.com/ytsaurus/ytsaurus/commit/b09ce32a57cef032db7b09cb0cec72033a20f919).
+- Allow bulk insert and dynamic table backups by default for new clusters, [dac1857](https://github.com/ytsaurus/ytsaurus/commit/dac1857b97e06a384a21c294e9b9044c96a39dd7).
 
 #### Fixes & Optimizations:
 - Unflushed timestamp is now preserved for unmounted tablets.
