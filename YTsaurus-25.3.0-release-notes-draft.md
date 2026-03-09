@@ -10,17 +10,15 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - Added GPU discovery via gpu-agent.
 
-- Support for complex data types in Arrow format.
-
 - Automatic job size adjustment for ordered and sorted operation types and stages: sorted_merge, ordered_merge, sorted_reduce, ordered_map, ordered_map and sorted_reduce stages of Map-Reduce operation. 
 
 - Support compressed_data_size job constraints for MR-operations.
 
-- CRON-style schedules for queue exports.
-
 - Distributed write protocol for files.
 
-- Support row cache for following tablet cell peers (in multi-peer tablet cell evironment).
+- Support row cache for following tablet cell peers (in multi-peer tablet cell environment).
+
+- [experimental] Support for complex data types in Arrow format.
 
 - [experimental] Row based ACL for static tables
   * supported by CHYT >= 2.18
