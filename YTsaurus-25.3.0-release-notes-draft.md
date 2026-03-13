@@ -28,7 +28,7 @@ YTsaurus Server 25.3.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 - [experimental] Bulk-insert under user transaction. This is a prerequisite for REPLACE INTO //dynamic/table feature of YQL, available since recent release.
 
 ## Breaking changes
-- Loading a snapshot that contains list nodes will crash master-server. To avoid this, enable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version
+- Loading a snapshot that contains list nodes will crash master-server. To avoid this, disable `alert_on_list_node_load` option in dynamic config. List nodes will be removed completely in the next major version.
 
 - Tablet resource accounting (tablet count and tablet static memory) is now
 by default performed on per-bundle basis instead of per-account. This is only applied to newly deployed clusters.
