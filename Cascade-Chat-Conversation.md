@@ -184,3 +184,65 @@ If you want, I can also help you trace the exact on-disk layout for job proxy lo
 # Status
 
 Explained the source-level behavior of `rotationPeriodMilliseconds` and why short-lived jobs are unlikely to be the cause of excess rotated files.
+
+### User Input
+
+So if `useTimestampSuffix` enabled – the rotation mechanism do not consider previous job proxy log files?
+
+### Planner Response
+
+I checked the writer logic earlier; the key distinction is **same prefix in the same directory** vs **other jobs**.
+
+# Answer
+
+**No**: with `useTimestampSuffix: true`, rotation still considers previous log files, but only:
+
+- **[same directory]** in the same directory
+- **[same prefix]** whose name starts with the configured `file_name`
+
+The code does:
+
+```cpp
+auto files = NFS::EnumerateFiles(DirectoryName_, 1, true);
+std::erase_if(files, [&] (const std::string& s) {
+    return !s.starts_with(FileNamePrefix_);
+});
+if (Config_->UseTimestampSuffix) {
+    std::reverse(files.begin(), files.end());
+}
+```
+
+Then retention is applied to that file list using:
+
+- `maxTotalSizeToKeep`
+- `maxSegmentCountToKeep`
+
+## What changes when `useTimestampSuffix` is enabled
+
+With `useTimestampSuffix: true`:
+
+- **[no renaming chain]** old files are **not** renamed to `.1`, `.2`, ...
+- **[timestamped names]** each opened file gets a timestamp in its name
+- **[cleanup still works]** old matching files are still deleted by count/size limits
+
+So `useTimestampSuffix` disables **renaming**, not **retention accounting**.
+
+## Important caveat for job proxy logs
+
+If job proxy logs are stored **per job in separate directories**, then files from **previous jobs** are **not** considered together.
+
+So the answer depends on what you mean by “previous job proxy log files”:
+
+- **[same job / same directory / same prefix]** yes, they are considered
+- **[other jobs in other directories]** no, they are not considered
+
+That is usually why job proxy logs can accumulate a lot overall: retention is local to each writer location, not global across all jobs.
+
+# Practical summary
+
+With `useTimestampSuffix: true`:
+
+- **rotation sees previous matching files** in its own directory
+- **rotation does not merge accounting across all job proxy files on the node**
+
+If you want, I can next trace the exact `file_name` and directory layout for job proxy logs in your config and tell you precisely what set of files one writer instance will count.
