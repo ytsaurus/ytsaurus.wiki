@@ -185,6 +185,8 @@ If you want, I can also help you trace the exact on-disk layout for job proxy lo
 
 Explained the source-level behavior of `rotationPeriodMilliseconds` and why short-lived jobs are unlikely to be the cause of excess rotated files.
 
+---------------------------------------------------------
+
 ### User Input
 
 So if `useTimestampSuffix` enabled – the rotation mechanism do not consider previous job proxy log files?
