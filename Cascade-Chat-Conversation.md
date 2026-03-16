@@ -1,4 +1,4 @@
-# Question 1
+## Question 1
 
 ### User Input
 
@@ -189,7 +189,7 @@ Explained the source-level behavior of `rotationPeriodMilliseconds` and why shor
 
 ---------------------------------------------------------
 
-# Question 2
+## Question 2
 
 ### User Input
 
