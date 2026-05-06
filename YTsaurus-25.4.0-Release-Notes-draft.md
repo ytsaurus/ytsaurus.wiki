@@ -40,7 +40,9 @@ YTsaurus Server 25.4.0 is supported since [TODO: version/link]() version of the 
 
 ## Breaking changes
 
-- **List nodes are being removed.** Loading a snapshot that contains list nodes will crash master-server. Enable `alert_on_list_node_load` in the dynamic config to detect them in advance; list nodes will be removed completely in the next major version, [f70bb80](https://github.com/ytsaurus/ytsaurus/commit/f70bb80cbb6c4f0287bdedf39ca3ef8130bd670c).
+- **List nodes have been completely removed.** Loading a snapshot that contains list nodes will crash master-server. To ensure that no list nodes exist before the update, the following steps can be taken:
+1. If `alert_on_list_node_load` option in the master dynamic config is set to `true`, then validation should have produced an alert when loading from snapshot in 25.2 and a crash in 25.3. If no alerts or crashes were observed, then it should be safe to update.
+2. Otherwise, it is advised to use the dry-run option `--validate-snapshot` with the master-server binary version 25.4 to validate that the snapshot can be loaded before updating, [0abb6d3](https://github.com/ytsaurus/ytsaurus/commit/0abb6d394ae55f8025558d69b2100b4fa3d8eba2).
 
 - **Pool tree config cleanup.** Removed `enable_scheduling_tags` (the feature it disabled is no longer relevant) and `max_share_ratio` from pool config (it was used to limit guarantees pre-vector-HDRF), [d807f21](https://github.com/ytsaurus/ytsaurus/commit/d807f213201a3d8621670c9393a9b6eaa46a1437).
 
@@ -159,7 +161,7 @@ YTsaurus Server 25.4.0 is supported since [TODO: version/link]() version of the 
 - Refactoring around `ReplicasData` in chunk, [98021a1](https://github.com/ytsaurus/ytsaurus/commit/98021a1c2704112a0479959aff498a08f12f881c).
 - Skip node disposal when a node was restarted, [8616a6b](https://github.com/ytsaurus/ytsaurus/commit/8616a6b4c6b5c838956f933d53fc67e8baeb39eb).
 - Handle pending removal subjects, [c103151](https://github.com/ytsaurus/ytsaurus/commit/c10315133bdff36b9a0aedca6c977a8ca9028bfe).
-- Loading a snapshot containing list nodes will crash master-server. Enable `alert_on_list_node_load` in dynamic config to detect them; list nodes will be removed in the next major version, [f70bb80](https://github.com/ytsaurus/ytsaurus/commit/f70bb80cbb6c4f0287bdedf39ca3ef8130bd670c).
+- List nodes have been completely removed. Loading a snapshot containing list nodes will crash master-server, [0abb6d3](https://github.com/ytsaurus/ytsaurus/commit/0abb6d394ae55f8025558d69b2100b4fa3d8eba2).
 - "Lie" about `full_read` permission in authorization errors. When a user lacks even basic `read`, the error mentions only basic `read`, so they don't unnecessarily request `full_read`, [655e1a4](https://github.com/ytsaurus/ytsaurus/commit/655e1a468b9a90d3423dfca0253ae289c4697652).
 - Allow `expression` in ACEs (RLS). `full_read` now also grants row-wise full read (symmetric to columnar `full_read`) and lets users `copy`/`concatenate`/`remote_copy` the whole table. RLACEs are returned by `GetBasicAttributes` and `CheckPermission`; the client must `||` non-empty RLACE expressions and exclude rows that don't satisfy the result. A null RLACE vector means RLS is not in effect; an empty vector means the user cannot read any rows, [59b0f76](https://github.com/ytsaurus/ytsaurus/commit/59b0f76fad9c042297e0343e8c872a5ca4e2503b).
 - Removed duplicate alerts about misconfigured roles on master cells in multicell manager — alerts now only fire on the primary master, [1e5aeff](https://github.com/ytsaurus/ytsaurus/commit/1e5aeff33f4dd30bf58d619932a56dd47bb66549).
