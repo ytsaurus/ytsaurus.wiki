@@ -1,5 +1,3 @@
-# YTsaurus 25.4.0 Release Notes
-
 ## Overview
 
 This document summarizes the key changes, improvements, features, and bug fixes introduced in **YTsaurus 25.4.0**. Thank you to all contributors and maintainers for their work.
