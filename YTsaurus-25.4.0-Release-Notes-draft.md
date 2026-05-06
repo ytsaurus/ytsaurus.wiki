@@ -153,7 +153,6 @@ YTsaurus Server 25.4.0 is supported since [TODO: version/link]() version of the 
 
 ### Master Server
 #### New Features & Changes:
-- Tool to reconstruct Sequoia tables for a single-cell master, [ab72b5f](https://github.com/ytsaurus/ytsaurus/commit/ab72b5faaf75e6e1be0b323038fe32fe32b4d73b).
 - Constraints on table-schema columns. `create`/`alter-table` accept new `constrained_schema` and `constraints` parameters; tables expose `@constrained_schema` and `@constraints` attributes. Schemas without constraints continue to be deduplicated by `@schema_id`; constraint-set deduplication will follow in subsequent PRs, [9e20c35](https://github.com/ytsaurus/ytsaurus/commit/9e20c35bc4cf38dcf5ebb9175c5a5177053c2a9c).
 - Optionally allow renaming and removing fields of structs and variant structs, with separate options for static and dynamic tables. Chunk-reader support will land separately, [1a72f8a](https://github.com/ytsaurus/ytsaurus/commit/1a72f8aba43653418e055b4f7317e5bcdb2d9955).
 - Permission check during removal of expired nodes (authorized expiration). New attributes `expiration_time_user`, `expiration_timeout_user`, `expiration_time_last_reset_time`, `expiration_timeout_last_reset_time` and config entries `enable_authorized_expiration`, `expiration_attempt_limit`, `expiration_persist_period`, [5bc8e76](https://github.com/ytsaurus/ytsaurus/commit/5bc8e7615854d2775d329a591b970e13161b35c2).
@@ -176,7 +175,6 @@ YTsaurus Server 25.4.0 is supported since [TODO: version/link]() version of the 
 - Fix issuing leases for master cell, [c491979](https://github.com/ytsaurus/ytsaurus/commit/c491979f25173a6a161d876a3a9b609083954986).
 - Fix symlink resolution in `TObjectManager::ResolvePathToLocalObject`, [3ed3073](https://github.com/ytsaurus/ytsaurus/commit/3ed3073421b99c0cf29b2a632db65cba8711caf8).
 - Respect `chunk_merger_mode` attribute when chunk merger is disabled, [5ac986d](https://github.com/ytsaurus/ytsaurus/commit/5ac986de16d5844b23a5840b84f0a5c62e282c49).
-- Fix validation of revision paths differing from execution paths in cypress proxy, [88ce4c5](https://github.com/ytsaurus/ytsaurus/commit/88ce4c5a96070da78763870234f3c333eb6ecbf9).
 
 ### Node
 #### New Features & Changes:
