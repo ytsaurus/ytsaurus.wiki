@@ -3,7 +3,7 @@
 
 This document summarizes the key changes, improvements, features, and bug fixes introduced in **YTsaurus 25.4.0**. Thank you to all contributors and maintainers for their work.
 
-YTsaurus Server 25.4.0 is supported since [TODO: version/link]() version of the Kubernetes operator.
+YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/ytsaurus-k8s-operator/releases/tag/release%2F0.27.0) version of the Kubernetes operator.
 
 ## Significant changes
 
