@@ -11,8 +11,6 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **Bulk-insert under user transaction — now general use.** Introduced as experimental in 25.3 (the prerequisite for `REPLACE INTO //dynamic/table` in YQL), it is promoted to general availability in 25.4 — safe to use in production workloads.
 
-- **Column constraints in table schema.** Tables can declare per-column value constraints (e.g. `BETWEEN 0 AND 60`). `create`/`alter-table` accept `constrained_schema` and a separate `constraints` map; old clients keep working with plain `schema` without silently dropping constraints.
-
 - **Authorized node expiration.** Master now remembers who set `expiration_time`/`expiration_timeout` and, with `enable_authorized_expiration` on, runs the removal under that user. Prevents accidental cross-account deletions of shared subtrees and gives an auditable lifecycle for auto-expiring nodes.
 
 - **Inplace resharding for dynamic tables.** New `inplace_reshard` mode for tablet actions reassigns pivot keys without rewriting chunks; in-memory stores are provisionally flushed during the reshard, so resharding in-memory tables no longer requires a full re-preload.
