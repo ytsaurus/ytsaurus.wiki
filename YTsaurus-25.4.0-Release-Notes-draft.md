@@ -33,6 +33,8 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
   - Fetch join executed on proxy.
   - Array join with lists of composite and `any` values.
 
+Chunk filtration via input_query in path attributes — useful for read optimizations, [a12fb8b](https://github.com/ytsaurus/ytsaurus/commit/a12fb8b55619d57c13592d876263c2e05eedc5aa).
+
 ## Breaking changes
 
 - **List nodes have been completely removed.** Loading a snapshot that contains list nodes will crash master-server. To ensure that no list nodes exist before the update, the following steps can be taken:
