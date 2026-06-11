@@ -7,7 +7,11 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 ## Significant changes
 
-- **Row-Level Security (RLS) — end-to-end support.** ACEs now accept an `expression`, restricting access to individual rows; `full_read` is extended row-wise (covers `copy`/`concatenate`/`remote_copy`). Wired through master, proxy `read_table` and controller agent in operations; CHYT 2.18+ already supports it, SPYT 2.9.0 is required and YQL/QT — in upcoming releases. (TODO: выпустить YQL/QT, написать версию)
+- **Row-Level Security (RLS) — end-to-end support.** ACEs now accept an `expression`, restricting access to individual rows; `full_read` is extended row-wise (covers `copy`/`concatenate`/`remote_copy`). Wired through master, proxy `read_table` and controller agent in operations; CHYT 2.18+ already supports it, SPYT 2.9.0 is required and YQL/QT — in upcoming releases. 
+
+TODO: выпустить YQL/QT, написать версию!!!
+
+
 
 - **Bulk-insert under user transaction — now general use.** Introduced as experimental in 25.3 (the prerequisite for `REPLACE INTO //dynamic/table` in YQL), it is promoted to general availability in 25.4 — safe to use in production workloads.
 
@@ -25,6 +29,12 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **`list-job-traces` API and reworked `get_job_trace`.** `list-job-traces` enumerates all GPU traces of a job; `get_job_trace` now streams the trace in Perfetto-friendly format, so large traces open in Perfetto without conversion.
 
+- **Chunk filtration via `input_query` in path attributes.** Filters chunks based on a query directly in path attributes — useful for read optimizations, [a12fb8b](https://github.com/ytsaurus/ytsaurus/commit/a12fb8b55619d57c13592d876263c2e05eedc5aa).
+
+- **Compressed-data-size constraints for sorted operations.** Adds primary compressed-data-size limits and a `consider_only_primary_size` job-sizing option that accounts only for the primary size when slicing jobs, [1057b82](https://github.com/ytsaurus/ytsaurus/commit/1057b829c51b93680ae5a0db3a90e1ec317cc543).
+
+- **CPU overload handling on data node.** Integrates CPU overload handling into the data node; adds dynamic adjustment of pending-disk-read / pending-disk-write memory limits and the maximum session count, [5a4fe1f](https://github.com/ytsaurus/ytsaurus/commit/5a4fe1f315e49e7add5a3dcb7360899444de46eb).
+
 - **YTQL syntax v3 — expressivity upgrades.** Several long-standing limitations are lifted:
   - Expressions allowed in `IN` and `BETWEEN`.
   - Integer index in `GROUP BY` / `GROUP BY KEY` (`GROUP BY 1, 2`).
@@ -32,14 +42,6 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
   - Reads from tablet followers in `SELECT` queries.
   - Fetch join executed on proxy.
   - Array join with lists of composite and `any` values.
-
-TODO: переписать
-Chunk filtration via input_query in path attributes — useful for read optimizations, [a12fb8b](https://github.com/ytsaurus/ytsaurus/commit/a12fb8b55619d57c13592d876263c2e05eedc5aa).
-
-Compressed-data-size constraints for sorted operations, including primary compressed-data-size limits and a consider_only_primary_size job-sizing option, [1057b82](https://github.com/ytsaurus/ytsaurus/commit/1057b829c51b93680ae5a0db3a90e1ec317cc543).
-
-- Integrate CPU overload handling into data node; allow dynamic adjustment of pending-disk-read / pending-disk-write memory limits and the maximum session count, [5a4fe1f](https://github.com/ytsaurus/ytsaurus/commit/5a4fe1f315e49e7add5a3dcb7360899444de46eb).
-
 
 ## Breaking changes
 
