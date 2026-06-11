@@ -21,13 +21,9 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **Heavy hitters for lookup queries.** Dynamic tables expose raw and data-weighted heavy hitters for lookups, giving operators a first-class way to find the keys behind cache pressure, hot tablets and skewed read patterns.
 
-- **GPU discovery via `gpu-agent`.** A per-node `gpu-agent` sidecar reports GPU topology, health and assignment to the exec node — the recommended discovery method for open-source deployments and the one wired into the k8s operator.
-
 - **`check_operation_permission` API.** Lets users and orchestrators ask the scheduler whether a given user has a given permission on an operation, mirroring `check_permission` for Cypress objects.
 
 - **`list-job-traces` API and reworked `get_job_trace`.** `list-job-traces` enumerates all GPU traces of a job; `get_job_trace` now streams the trace in Perfetto-friendly format, so large traces open in Perfetto without conversion.
-
-- **Job API in job proxy.** User jobs get a programmatic interface to the job proxy over a Unix domain socket inside the container. First endpoint `OnProgressSaved` lets a job checkpoint and bump its preemptible-progress start time, so preemption restarts from the checkpoint.
 
 - **YTQL syntax v3 — expressivity upgrades.** Several long-standing limitations are lifted:
   - Expressions allowed in `IN` and `BETWEEN`.
