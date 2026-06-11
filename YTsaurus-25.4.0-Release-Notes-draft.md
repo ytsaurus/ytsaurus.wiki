@@ -37,6 +37,9 @@ Chunk filtration via input_query in path attributes — useful for read optimiza
 
 Compressed-data-size constraints for sorted operations, including primary compressed-data-size limits and a consider_only_primary_size job-sizing option, [1057b82](https://github.com/ytsaurus/ytsaurus/commit/1057b829c51b93680ae5a0db3a90e1ec317cc543).
 
+- Integrate CPU overload handling into data node; allow dynamic adjustment of pending-disk-read / pending-disk-write memory limits and the maximum session count, [5a4fe1f](https://github.com/ytsaurus/ytsaurus/commit/5a4fe1f315e49e7add5a3dcb7360899444de46eb).
+
+
 ## Breaking changes
 
 - **List nodes have been completely removed.** Loading a snapshot that contains list nodes will crash master-server. To ensure that no list nodes exist before the update, the following steps can be taken:
@@ -127,10 +130,8 @@ Compressed-data-size constraints for sorted operations, including primary compre
 
 ### Master Server
 #### New Features & Changes:
-- Constraints on table-schema columns. `create`/`alter-table` accept new `constrained_schema` and `constraints` parameters; tables expose `@constrained_schema` and `@constraints` attributes. Schemas without constraints continue to be deduplicated by `@schema_id`; constraint-set deduplication will follow in subsequent PRs, [9e20c35](https://github.com/ytsaurus/ytsaurus/commit/9e20c35bc4cf38dcf5ebb9175c5a5177053c2a9c).
-- Optionally allow renaming and removing fields of structs and variant structs, with separate options for static and dynamic tables. Chunk-reader support will land separately, [1a72f8a](https://github.com/ytsaurus/ytsaurus/commit/1a72f8aba43653418e055b4f7317e5bcdb2d9955).
+
 - Permission check during removal of expired nodes (authorized expiration). New attributes `expiration_time_user`, `expiration_timeout_user`, `expiration_time_last_reset_time`, `expiration_timeout_last_reset_time` and config entries `enable_authorized_expiration`, `expiration_attempt_limit`, `expiration_persist_period`, [5bc8e76](https://github.com/ytsaurus/ytsaurus/commit/5bc8e7615854d2775d329a591b970e13161b35c2).
-- Refactoring around `ReplicasData` in chunk, [98021a1](https://github.com/ytsaurus/ytsaurus/commit/98021a1c2704112a0479959aff498a08f12f881c).
 - Skip node disposal when a node was restarted, [8616a6b](https://github.com/ytsaurus/ytsaurus/commit/8616a6b4c6b5c838956f933d53fc67e8baeb39eb).
 - List nodes have been completely removed. Loading a snapshot containing list nodes will crash master-server, [0abb6d3](https://github.com/ytsaurus/ytsaurus/commit/0abb6d394ae55f8025558d69b2100b4fa3d8eba2).
 - "Lie" about `full_read` permission in authorization errors. When a user lacks even basic `read`, the error mentions only basic `read`, so they don't unnecessarily request `full_read`, [655e1a4](https://github.com/ytsaurus/ytsaurus/commit/655e1a468b9a90d3423dfca0253ae289c4697652).
@@ -142,7 +143,6 @@ Compressed-data-size constraints for sorted operations, including primary compre
 
 ### Node
 #### New Features & Changes:
-- Show `disk_manager` state in orchid, [5c206c3](https://github.com/ytsaurus/ytsaurus/commit/5c206c3a0971e462110872ad963c8fa6a79f41c9).
 - Option to skip waiting for preceding blocks in `PutBlocks` requests, [5b23e49](https://github.com/ytsaurus/ytsaurus/commit/5b23e496caee6e015fbe081fa453d762fb64dc64).
 - Metrics for huge-pages I/O operations, [320f828](https://github.com/ytsaurus/ytsaurus/commit/320f82816e7cf03ccba2e89e436ecd1f36cab818).
 - Integrate CPU overload handling into data node; allow dynamic adjustment of pending-disk-read / pending-disk-write memory limits and the maximum session count, [5a4fe1f](https://github.com/ytsaurus/ytsaurus/commit/5a4fe1f315e49e7add5a3dcb7360899444de46eb).
@@ -150,19 +150,9 @@ Compressed-data-size constraints for sorted operations, including primary compre
 #### Fixes & Optimizations:
 - Fix race in node lease handling: when a node is banned and its lease tx is aborted while a registration is in flight, the new registration could reuse the already-aborted lease, [fe7b03f](https://github.com/ytsaurus/ytsaurus/commit/fe7b03f06c0ee7230beec745a85cba68e9011204).
 
-### Query Tracker, CHYT and SPYT
-#### New Features & Changes:
-- Make `YqlAgent::StartQuery` timeout configurable (was hard-coded to one day), [c698cd2](https://github.com/ytsaurus/ytsaurus/commit/c698cd27d57ed32b1de3d14f5d3d7ae8442baabb).
-- SPYT 2.7.5 release, [57375cc](https://github.com/ytsaurus/ytsaurus/commit/57375ccd107e71f51e707ddc47861db33b06ecf1).
-- Added `--rpc-proxy-config` parameter to `run_local_cluster.sh` (SPYT), [5a182d3](https://github.com/ytsaurus/ytsaurus/commit/5a182d38f48edbe6b0257d4fe63cb5a64d5378b2).
-- CHYT-1337: add output table to runtime variables, [05cd02a](https://github.com/ytsaurus/ytsaurus/commit/05cd02ade583eaacd9ecf13cd8e27689e4bceefb).
-- CHYT post-review fixes, [1ea5952](https://github.com/ytsaurus/ytsaurus/commit/1ea595219ae94a04a60d453bfae299fcd06768db).
-
 ### Other
-#### New Features & Changes:
+
 - Make `TAsyncExpiringCache` sharded, [dd06cc5](https://github.com/ytsaurus/ytsaurus/commit/dd06cc5409adcd0e668795ce98b3ab14cd024a05).
 - Time at which a memory profile was collected and its collection duration are added to the profile dump, [9aa42a7](https://github.com/ytsaurus/ytsaurus/commit/9aa42a737b0e33efce5f368dcf0632dbe9a093ae).
-
-#### Fixes & Optimizations:
 - Fix extra trace contexts when reading columnar chunks outside the schemaless multi-chunk reader context, [f0f0103](https://github.com/ytsaurus/ytsaurus/commit/f0f01032254371a2ea8603cdab14dcc673ac4f78).
 - Fix races on memory guard (was not thread-safe, unlike memory tracker), [640e137](https://github.com/ytsaurus/ytsaurus/commit/640e137828c63b47da10eafb9e17ae079fde0911).
