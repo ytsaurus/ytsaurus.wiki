@@ -33,6 +33,7 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
   - Fetch join executed on proxy.
   - Array join with lists of composite and `any` values.
 
+TODO: переписать
 Chunk filtration via input_query in path attributes — useful for read optimizations, [a12fb8b](https://github.com/ytsaurus/ytsaurus/commit/a12fb8b55619d57c13592d876263c2e05eedc5aa).
 
 Compressed-data-size constraints for sorted operations, including primary compressed-data-size limits and a consider_only_primary_size job-sizing option, [1057b82](https://github.com/ytsaurus/ytsaurus/commit/1057b829c51b93680ae5a0db3a90e1ec317cc543).
