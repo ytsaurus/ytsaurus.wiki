@@ -9,7 +9,7 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **Row-Level Security (RLS) — end-to-end support.** ACEs now accept an `expression`, restricting access to individual rows; `full_read` is extended row-wise (covers `copy`/`concatenate`/`remote_copy`). Wired through master, proxy `read_table` and controller agent in operations; CHYT 2.18+ already supports it, SPYT 2.9.0 is required and YQL/QT — in upcoming releases. 
 
-TODO: выпустить YQL/QT, написать версию!!!
+TODO: release YQL/QT, set version!!!
 
 
 
