@@ -7,11 +7,7 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 ## Significant changes
 
-- **Row-Level Security (RLS) — end-to-end support.** ACEs now accept an `expression`, restricting access to individual rows; `full_read` is extended row-wise (covers `copy`/`concatenate`/`remote_copy`). Wired through master, proxy `read_table` and controller agent in operations; CHYT 2.18+ already supports it, SPYT 2.9.0 is required and YQL/QT — in upcoming releases. 
-
-TODO: release YQL/QT, set version!!!
-
-
+- **Row-Level Security (RLS) — end-to-end support.** ACEs now accept an `expression`, restricting access to individual rows; `full_read` is extended row-wise (covers `copy`/`concatenate`/`remote_copy`). Wired through master, proxy `read_table` and controller agent in operations; CHYT 2.18+ already supports it, SPYT 2.9.0 is required and YQL/QT — 0.4.1.
 
 - **Bulk-insert under user transaction — now general use.** Introduced as experimental in 25.3 (the prerequisite for `REPLACE INTO //dynamic/table` in YQL), it is promoted to general availability in 25.4 — safe to use in production workloads.
 
