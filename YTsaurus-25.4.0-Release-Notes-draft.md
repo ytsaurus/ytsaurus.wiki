@@ -21,8 +21,6 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **`check_operation_permission` API.** Lets users and orchestrators ask the scheduler whether a given user has a given permission on an operation, mirroring `check_permission` for Cypress objects.
 
-- **`list-job-traces` API and reworked `get_job_trace`.** `list-job-traces` enumerates all GPU traces of a job; `get_job_trace` now streams the trace in Perfetto-friendly format, so large traces open in Perfetto without conversion.
-
 - **Chunk filtration via `input_query` in path attributes.** Filters chunks based on a query directly in path attributes — useful for read optimizations, [a12fb8b](https://github.com/ytsaurus/ytsaurus/commit/a12fb8b55619d57c13592d876263c2e05eedc5aa).
 
 - **Compressed-data-size constraints for sorted operations.** Adds primary compressed-data-size limits and a `consider_only_primary_size` job-sizing option that accounts only for the primary size when slicing jobs, [1057b82](https://github.com/ytsaurus/ytsaurus/commit/1057b829c51b93680ae5a0db3a90e1ec317cc543).
