@@ -13,8 +13,6 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 - **Authorized node expiration.** Master now remembers who set `expiration_time`/`expiration_timeout` and, with `enable_authorized_expiration` on, runs the removal under that user. Prevents accidental cross-account deletions of shared subtrees and gives an auditable lifecycle for auto-expiring nodes.
 
-- **Inplace resharding for dynamic tables.** New `inplace_reshard` mode for tablet actions reassigns pivot keys without rewriting chunks; in-memory stores are provisionally flushed during the reshard, so resharding in-memory tables no longer requires a full re-preload.
-
 - **Distributed write protocol for files.** Files can now be written from many client processes in parallel, the same way tables already could. Removes the single-writer bottleneck for large artifacts and enables fan-out uploads from operations and pipelines.
 
 - **`transfer_bundle_resources` command.** Atomically moves resource quotas (tablet count, tablet static memory) between two tablet cell bundles in a single mutation, making bundle rebalancing safe for automation and the bundle controller.
@@ -85,10 +83,7 @@ YTsaurus Server 25.4.0 is supported since [0.27.0](https://github.com/ytsaurus/y
 
 ### Dynamic Tables
 #### New Features & Changes:
-- New `inplace_reshard` mode for tablet actions, [bb9f05c](https://github.com/ytsaurus/ytsaurus/commit/bb9f05cf30f8354637b9c8a7dcd46affa75cc45a).
-- Provisional flushing of in-memory tables during inplace resharding, [d35b0c2](https://github.com/ytsaurus/ytsaurus/commit/d35b0c2541b0584cb5edf3d74e15d01b6c18cd0e).
 - New `transfer_bundle_resources` command — atomically transfers resources between two tablet cell bundles, [e2479e2](https://github.com/ytsaurus/ytsaurus/commit/e2479e29e77ab9cf7bb68f5f40ec33827f754ecc).
-- Retain preloaded tablet stores after unmount, [c4ba896](https://github.com/ytsaurus/ytsaurus/commit/c4ba8969adebad0e8931f864c6f42c31a24967ad).
 - A configurable share of compaction tasks is reserved for the most starving `{table, compaction reason}` pairs, [5f2ad34](https://github.com/ytsaurus/ytsaurus/commit/5f2ad3481d1910205f46cd837d1aaff5656746e7).
 - Heavy hitters and data-weighted heavy hitters for lookup queries, [75e474e](https://github.com/ytsaurus/ytsaurus/commit/75e474ea0d0dc3663ccf8d6697b8c9cca07ce2c5).
 - YTQL `make_ngrams` function, [c848ed3](https://github.com/ytsaurus/ytsaurus/commit/c848ed3bf4ff9017e1a22189295b35373214b84e).
