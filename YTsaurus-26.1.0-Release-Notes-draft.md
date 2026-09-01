@@ -14,8 +14,6 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 
 - **Fair-share RPC proxy worker pools.** RPC proxy worker pools now use fair-share scheduling to isolate users and workloads more predictably, [74c922b](https://github.com/ytsaurus/ytsaurus/commit/74c922bea947adfda56151c58c340957e89334b9).
 
-- **Sequoia journal replica support.** Masters can store journal chunk replicas in Sequoia; replica validation and refresh were made safer and more scalable, [8ff3e46](https://github.com/ytsaurus/ytsaurus/commit/8ff3e46695f50dd78865d05558faa50574c9a999).
-
 - **YTQL performance and functionality.** Added the adaptive-sampling `uniq` function, join-table prefetching, lower-memory range inference and `ORDER BY`, and improved query memory tracking, [4ae0e93](https://github.com/ytsaurus/ytsaurus/commit/4ae0e935f89705d9d992c7cceced02606677c912).
 
 - **More robust RemoteCopy.** Erasure chunks are repaired by default during RemoteCopy operations, [a4d75d7](https://github.com/ytsaurus/ytsaurus/commit/a4d75d752279600c000bb40fe8c62978673a9791).
@@ -100,14 +98,11 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 #### New Features & Changes:
 - Drop indicies in multicell manager, [79a795c](https://github.com/ytsaurus/ytsaurus/commit/79a795c4babcfbcf03f927216e0432cc52fd5c69).
 - Added attributes to monitor chunk merger usage in account, [a33e301](https://github.com/ytsaurus/ytsaurus/commit/a33e301482abc1cb186b0e68d80948ad88226f71).
-- Support storing journal chunk replicas in Sequoia, [8ff3e46](https://github.com/ytsaurus/ytsaurus/commit/8ff3e46695f50dd78865d05558faa50574c9a999).
 - Refresh all node chunks when a node becomes online if `always_fetch_non_online_replicas` is disabled, [aaa1071](https://github.com/ytsaurus/ytsaurus/commit/aaa1071ab97006ff783137c3e3b41b10846bd75b).
 - Implemented a dynamically configurable limit on reshard operation complexity, preventing extremely long reshard mutations, [b1f56ad](https://github.com/ytsaurus/ytsaurus/commit/b1f56adee565ecff68c0f527580b8a4ad8a4cdc7).
 - Use replica states consistently during chunk-replica validation and restarted-node processing, [0051f38](https://github.com/ytsaurus/ytsaurus/commit/0051f38ef72c26ad16da5bb5cae600344ad67511).
-- Made Sequoia chunk refresh safer and faster by sharding it by cell tag and shard index and adding retries, [ada7443](https://github.com/ytsaurus/ytsaurus/commit/ada74435301178e1e6d22dc862f1d85b37af990a).
 - Added asynchronous journal sealing for distributed-write failure recovery, [0f91c3a](https://github.com/ytsaurus/ytsaurus/commit/0f91c3a63e245168bdff535e90832d2d0186e5a3).
 - Fetch chunk replicas for journal chunks only from chunk replica fetcher, [e1cc716](https://github.com/ytsaurus/ytsaurus/commit/e1cc716ad5c4fbfe4d037debd957c49667388e9f).
-- Allow separate Sequoia settings for different chunk types and configurable Sequoia storage percentages, [1145882](https://github.com/ytsaurus/ytsaurus/commit/1145882dcb556ef87620212398273eb3f1fe5e21).
 - Added profiling for MaxChunkListCountPerMergeSession & MaxJobsPerChunkList violated criteria in chunk merger, [550e0f0](https://github.com/ytsaurus/ytsaurus/commit/550e0f042d7eed163c40b42a79d617bbcd088fc5).
 #### Fixes & Optimizations:
 - Fix @last_seen_replicas being empty for erasure chunks, [efb2d2d](https://github.com/ytsaurus/ytsaurus/commit/efb2d2d8e888b75c18f44327a2e68782c5c32915).
