@@ -49,7 +49,6 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 - Added `queue_multi_consumer` as a create entity type. Use `create queue_multi_consumer` to create a multi-consumer queue table, [16c9776](https://github.com/ytsaurus/ytsaurus/commit/16c9776f137291624bb9faf5cb06c501cf4df87c).
 - Added automatic user addition into groups during YC authentication, [811a602](https://github.com/ytsaurus/ytsaurus/commit/811a602ad72fe4040345dd7b8b80bc2a7873e5ee).
 - Worker pool in rpc proxies is made fair-share, [74c922b](https://github.com/ytsaurus/ytsaurus/commit/74c922bea947adfda56151c58c340957e89334b9).
-- Introduce `FormattedTableReader` for reading table in format serialised on server-side, [3a8fbae](https://github.com/ytsaurus/ytsaurus/commit/3a8fbae5d72b47762b632317495ad659744193f7).
 #### Fixes & Optimizations:
 - Set missing X-Yt-Error in `/auth/whoami` handler, [1ddd80d](https://github.com/ytsaurus/ytsaurus/commit/1ddd80da548199823e2953ef35e25beec3bade76).
 - Fixed HTTP API for `pull_queue` and `pull_queue_consumer` commands to return `start_offset` in response parameters, matching RPC API behavior, [c95aa6f](https://github.com/ytsaurus/ytsaurus/commit/c95aa6f4bc47507879ffcba96da7a019d21780fd).
@@ -138,3 +137,7 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 - Change the grpc status that is sent in case of an error, [a5ff3cc](https://github.com/ytsaurus/ytsaurus/commit/a5ff3ccefba0eddab5f788c4b2e7f1e72da487e5).
 - Fixed off-by-one error in HyperLogLog structure when accessing BiasData, [a541c00](https://github.com/ytsaurus/ytsaurus/commit/a541c00f62959d08f52120e2a4659424489cea84).
 - Arrow string types should be represented as YT utf8 and arrow binary types as YT string, [91d8243](https://github.com/ytsaurus/ytsaurus/commit/91d824359f1c6b3568a89ba47439187c9d0e93d0).
+
+### SDK
+#### New Features & Changes:
+- Introduce `FormattedTableReader` in `yt/yt/client` for reading table in format serialised on server-side, [3a8fbae](https://github.com/ytsaurus/ytsaurus/commit/3a8fbae5d72b47762b632317495ad659744193f7).
