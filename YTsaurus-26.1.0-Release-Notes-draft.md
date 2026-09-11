@@ -47,7 +47,6 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 ### Proxy
 #### New Features & Changes:
 - Added `queue_multi_consumer` as a create entity type. Use `create queue_multi_consumer` to create a multi-consumer queue table, [16c9776](https://github.com/ytsaurus/ytsaurus/commit/16c9776f137291624bb9faf5cb06c501cf4df87c).
-- Add "debug_info" field to structured rpc_proxy logs, [e266982](https://github.com/ytsaurus/ytsaurus/commit/e266982c13cb951a42b651b111dd8e0902a3b0c1).
 - Added automatic user addition into groups during YC authentication, [811a602](https://github.com/ytsaurus/ytsaurus/commit/811a602ad72fe4040345dd7b8b80bc2a7873e5ee).
 - Worker pool in rpc proxies is made fair-share, [74c922b](https://github.com/ytsaurus/ytsaurus/commit/74c922bea947adfda56151c58c340957e89334b9).
 - Introduce `FormattedTableReader` for reading table in format serialised on server-side, [3a8fbae](https://github.com/ytsaurus/ytsaurus/commit/3a8fbae5d72b47762b632317495ad659744193f7).
