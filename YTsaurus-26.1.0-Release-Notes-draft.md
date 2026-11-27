@@ -137,7 +137,3 @@ The full changelog is based on structured changelog entries in `stable/26.1`. En
 - Change the grpc status that is sent in case of an error, [a5ff3cc](https://github.com/ytsaurus/ytsaurus/commit/a5ff3ccefba0eddab5f788c4b2e7f1e72da487e5).
 - Fixed off-by-one error in HyperLogLog structure when accessing BiasData, [a541c00](https://github.com/ytsaurus/ytsaurus/commit/a541c00f62959d08f52120e2a4659424489cea84).
 - Arrow string types should be represented as YT utf8 and arrow binary types as YT string, [91d8243](https://github.com/ytsaurus/ytsaurus/commit/91d824359f1c6b3568a89ba47439187c9d0e93d0).
-
-### SDK
-#### New Features & Changes:
-- Introduce `FormattedTableReader` in `yt/yt/client` for reading table in format serialised on server-side, [3a8fbae](https://github.com/ytsaurus/ytsaurus/commit/3a8fbae5d72b47762b632317495ad659744193f7).
